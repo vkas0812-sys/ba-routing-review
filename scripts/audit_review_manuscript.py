@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""12-Gate Strict Verification Audit for ba-routing-review (PRISMA, CSVs, MD, BibTeX, LaTeX PDF)."""
+"""13-Gate Strict Verification Audit for ba-routing-review (PRISMA, CSVs, Figs, MD, BibTeX, LaTeX PDF)."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import csv
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -316,13 +317,61 @@ def main() -> int:
     kw_count = len([k for k in kw_block.split(r"\sep") if k.strip()])
     g12_ok = (
         "elsarticle" in main_tex
+        and "3p" in main_tex
         and "authoryear" in main_tex
         and len(md_hls) == 5 and all(len(h) <= 85 for h in md_hls)
         and len(tex_hls) == 5 and all(len(h) <= 85 for h in tex_hls)
         and 150 <= abs_words <= 320
         and kw_count <= 6
     )
-    check_gate(results, "G12", g12_ok, f"md_hl_max={max(len(h) for h in md_hls)}, tex_hl_max={max(len(h) for h in tex_hls)}, abs_words={abs_words}, keywords={kw_count}")
+    check_gate(results, "G12", g12_ok, f"layout=elsarticle-3p-authoryear, md_hl_max={max(len(h) for h in md_hls)}, tex_hl_max={max(len(h) for h in tex_hls)}, abs_words={abs_words}, keywords={kw_count}")
+
+    # ------------------------------------------------------------------
+    # G13: Figure PDF & Compiled main.pdf Rendered Numeric Parity (via pdftotext / pdfinfo)
+    # ------------------------------------------------------------------
+    def _pdf_text(p: Path) -> str:
+        return subprocess.check_output(["pdftotext", str(p), "-"], text=True, errors="ignore")
+
+    f1_txt = _pdf_text(repo / "figures/fig1_temporal_asf_surge.pdf")
+    f2_txt = _pdf_text(repo / "figures/fig2_community_venue_divide.pdf")
+    f3_txt = _pdf_text(repo / "figures/fig3_four_axis_gap_heatmap.pdf")
+    main_pdf_txt = _pdf_text(pdf_path)
+    pdfinfo_out = subprocess.check_output(["pdfinfo", str(pdf_path)], text=True, errors="ignore")
+    pages_m = re.search(r"Pages:\s+(\d+)", pdfinfo_out)
+    n_pages = int(pages_m.group(1)) if pages_m else 0
+
+    f1_tokens = ["n = 87", "72/87 (82.8%)", "8.00/yr", "15 studies (1.15/yr)"]
+    f2_tokens = [
+        "(n=56)", "(n=18)", "(n=13)", "38", "15", "12",
+        "Asia-Pacific (n=29)", "Multi-Region (n=23)", "Europe (n=19)",
+        "North America (n=13)", "Latin America & MENA (n=3)",
+    ]
+    f3_tokens = [
+        "n = 83 Primary Studies", "65 Operations Research", "18 Veterinary Epidemiology",
+        "GAP 1:", "GAP 2:", "GAP 3:", "GAP 4*:", "GAP 5:", "gamchi2020novel",
+    ]
+    pdf_num_tokens = [
+        "207", "87", "83", "65", "18", "6.93x", "92.3%", "98.5%",
+        "78.156", "0.8575", "19.20", "4.5225", "10.",
+    ]
+    figs_text_ok = (
+        all(t in f1_txt for t in f1_tokens)
+        and all(t in f2_txt for t in f2_tokens)
+        and all(t in f3_txt for t in f3_tokens)
+    )
+    rendered_pdf_ok = (
+        n_pages >= 25
+        and "??" not in main_pdf_txt
+        and "**" not in main_pdf_txt
+        and all(t in main_pdf_txt for t in pdf_num_tokens)
+    )
+    g13_ok = figs_text_ok and rendered_pdf_ok
+    check_gate(
+        results,
+        "G13",
+        g13_ok,
+        f"figs_pdf_parity={figs_text_ok}, main_pdf_pages={n_pages}, zero_unresolved_qmarks={'??' not in main_pdf_txt}, rendered_nums={rendered_pdf_ok}",
+    )
 
     passed = sum(1 for _, ok, _ in results if ok)
     total = len(results)

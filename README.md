@@ -85,7 +85,7 @@ ba-routing-review/
     ├── build_section2_bibliometrics.py    # Reproducible Section 2 bibliometric CSV, figure & report generator
     ├── verify_section3_4_theory.py        # Exact rational counterexample verifier, Table 3.3 builder & manuscript auditor
     ├── build_latex_package.py             # Automated BibTeX (97 DOIs) & 44-row LaTeX table generator
-    └── audit_review_manuscript.py         # Strict 12-gate parity auditor (PRISMA, CSVs, MD, BibTeX, LaTeX PDF)
+    └── audit_review_manuscript.py         # Strict 13-gate parity auditor (PRISMA, CSVs, Figs, MD, BibTeX, LaTeX PDF)
 ```
 
 ---

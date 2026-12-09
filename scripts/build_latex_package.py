@@ -324,8 +324,9 @@ def build_master_latex_table(repo: Path) -> int:
         "% Auto-generated 44-row Master Classification Table (42 Flagships + 2 Companion Targets)",
         "\\begin{landscape}",
         "\\scriptsize",
-        "\\setlength{\\tabcolsep}{3.2pt}",
-        "\\begin{longtable}{lllp{2.8cm}lcccccccll}",
+        "\\setlength{\\tabcolsep}{2.6pt}",
+        "\\renewcommand{\\arraystretch}{1.08}",
+        "\\begin{longtable}{p{1.15cm}p{2.8cm}cp{2.3cm}p{2.1cm}cccccccp{4.8cm}}",
         "\\caption{Unified four-axis classification of the 42 flagship literature models across Streams 1--4 plus the two companion biosecurity routing targets (\\texttt{BA-VRP} and \\texttt{BA-LRP}).}\\label{tab:master44}\\\\",
         "\\toprule",
         "Stream & Study & Year & Domain & (D, N, O, U) & MD & HF & MC & TW & V\\textsubscript{sm} & C\\&D & SD & Solver / Paradigm \\\\",
@@ -337,7 +338,7 @@ def build_master_latex_table(repo: Path) -> int:
         "\\midrule",
         "\\endhead",
         "\\bottomrule",
-        "\\multicolumn{13}{r}{\\footnotesize Abbreviations: MD=Multi-Depot; HF=Heterogeneous Fleet; MC=Multi-Compartment; TW=Time Windows; V\\textsubscript{sm}=Rural road limits; C\\&D=Truck wash; SD=Split Delivery; Y=Yes; U=Unspecified.} \\\\",
+        "\\multicolumn{13}{p{19.5cm}}{\\footnotesize Abbreviations: MD=Multi-Depot; HF=Heterogeneous Fleet; MC=Multi-Compartment; TW=Time Windows; V\\textsubscript{sm}=Rural road limits; C\\&D=Truck wash; SD=Split Delivery; Y=Yes; U=Unspecified.} \\\\",
         "\\endlastfoot",
     ]
 
