@@ -1,0 +1,34 @@
+{
+  "openalex_meta_timestamp_utc": "2026-12-09T09:08:38.000592+00:00",
+  "total_included": 87,
+  "core_feed_vrp_count": 13,
+  "abstract_source_breakdown": {
+    "openalex": 63,
+    "verified_editorial_summary": 17,
+    "full_text_pdf_anchor": 3,
+    "europepmc": 4
+  },
+  "verbatim_abstracts_total": 67,
+  "recovered_verbatim_via_external_apis": 4,
+  "verified_secondary_summaries": 20,
+  "oa_status_breakdown": {
+    "gold": 18,
+    "hybrid": 13,
+    "diamond": 10,
+    "bronze": 6,
+    "green": 12,
+    "closed": 28
+  },
+  "venue_domain_breakdown": {
+    "Sustainability & Multidisciplinary": 13,
+    "Veterinary & Animal Science": 18,
+    "OR / IE / CS": 56
+  },
+  "geographic_region_breakdown": {
+    "Europe": 19,
+    "Multi-Region": 23,
+    "North America": 13,
+    "Asia-Pacific": 29,
+    "Latin America & MENA": 3
+  }
+}

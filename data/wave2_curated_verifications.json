@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "description": "Verified Wave-2 bibliographic refinements, web-verified closed-abstract OR/Vet summaries (never masquerading as verbatim abstracts), canonical citekeys, and deep 13-paper Core_Feed_VRP matrix attributes.",
+  "by_doi": {
+    "10.1016/j.cor.2025.107187": {
+      "authors": "Hanxing Cui; Qilan Zhao; Guowei Hua; Shiwei He; Jing-Xin Dong",
+      "verified_summary": "Verified via dblp/RePEc (2025, COR Vol. 183): Hazardous materials VRP with time-dependent arc capacities due to congestion and dynamic traffic constraints.",
+      "coding_patch": {
+        "axis2_architecture": "N1",
+        "axis3_risk_obj": "O1",
+        "exact_or_approx": "unspecified_in_abstract"
+      }
+    },
+    "10.1016/j.prevetmed.2025.106539": {
+      "verified_summary": "Verified via NIH/Surrey repository summary (2025, Prev. Vet. Med.): Network-epidemiological model using GPS movement and truck-wash logs in a 45-site US swine system; rigorous C&D drastically lowers PRRSV spread while lax C&D elevates sow/isolation farm infection risk."
+    },
+    "10.1016/j.prevetmed.2025.106650": {
+      "verified_summary": "Full-text PDF anchor (Galvis et al., 2025, Prev. Vet. Med.): Stochastic ABM + ranking-based vehicle rerouting and 0%-100% C&D efficacy in US swine movement networks."
+    },
+    "10.1016/j.prevetmed.2025.106598": {
+      "verified_summary": "Verbatim abstract recovered via EuropePMC (Sykes et al., 2025): PigSpread-ASF spatially explicit compartmental transmission simulation in US swine evaluating NRP standstill, contact tracing, and zone radii.",
+      "coding_patch": {
+        "dataset_scale": "Southeast US domestic swine population (PigSpread-ASF)",
+        "key_constraints_summary": "72h-90d standstill, 3-20km control/buffer/surveillance zones, depopulation & contact tracing",
+        "solution_method": "PigSpread-ASF spatially explicit stochastic compartmental simulation"
+      }
+    },
+    "10.1016/j.prevetmed.2024.106168": {
+      "verified_summary": "Verbatim abstract recovered via EuropePMC (Galvis & Machado, 2024): 1-year GPS logs of 823 vehicles (feed, pigs, crew) across 6,363 US swine farms; feed trucks connect up to 2,151 farms in Region 1; even 100% C&D retains broad contact connectivity.",
+      "coding_patch": {
+        "hetero_fleet": "yes",
+        "dataset_scale": "823 GPS-tracked vehicles, 6,363 swine farms (2 US regions)",
+        "key_constraints_summary": "Near-real-time vehicle sequences, pathogen stability decay, 0%-100% C&D efficacy",
+        "solution_method": "GPS contact-network reconstruction & stochastic ASFV transmission simulation"
+      }
+    },
+    "10.1016/j.eswa.2023.121035": {
+      "verified_summary": "Full-text PDF anchor (Wang et al., 2023, ESWA): Fixed-facility medical waste VRP balancing transport cost vs. Min-Max peak infectious risk via weighted eps-constraint A1, O(mn^4) split heuristic A2-A4, and NSGA-II A5."
+    },
+    "10.1016/j.asoc.2023.110854": {
+      "verified_summary": "Full-text PDF anchor (Ghosh & Roy, 2023, Appl. Soft Comput.): Closed-loop multi-objective waste VRP under single-valued neutrosophic hesitant fuzzy environment (NHFP, NLP, GCM, TOPSIS)."
+    },
+    "10.1016/j.cie.2023.109066": {
+      "verified_summary": "Verbatim abstract recovered via EuropePMC (Hassanpour et al., 2023, CIE): MILP stochastic LRPTW with chance-constrained service/transfer TW solved via Branch-and-Price + epsilon-constraint on Wuhan COVID-19 case.",
+      "coding_patch": {
+        "objectives_summary": "Bi-objective: Minimize total cost and pandemic waste threat/delay via epsilon-constraint",
+        "key_constraints_summary": "Pandemic severity scenarios, chance-constrained service times & transfer-facility TW",
+        "solution_method": "MILP LRPTW + Branch-and-Price (B&P) + epsilon-constraint",
+        "exact_or_approx": "exact",
+        "dataset_scale": "Wuhan COVID-19 outbreak case study (China)"
+      }
+    },
+    "10.1007/s41660-023-00339-6": {
+      "authors": "Farshid Riahi Dorcheh; Misagh Rahbari",
+      "verified_summary": "Verified via publisher/ResearchGate metadata (2023, Process Integr. Optim. Sustain. 7:1289-1317): Two-phase green supply chain network design and perishable poultry meat VRP minimizing GHG emissions and distribution cost in Tehran, Iran.",
+      "coding_patch": {
+        "axis2_architecture": "N4",
+        "dataset_scale": "Tehran poultry meat supply chain (Iran)"
+      }
+    },
+    "10.1016/j.prevetmed.2023.105962": {
+      "authors": "Abagael L. Sykes; Jason A. Galvis; Kathleen C. O'Hara; Cesar Corzo; Gustavo Machado",
+      "verified_summary": "Verified via PubMed/NIH (2023, Prev. Vet. Med. Vol. 217): Extends PigSpread spatially explicit stochastic compartmental model to assess ASF control and movement-restriction actions in US commercial swine.",
+      "coding_patch": {
+        "solution_method": "PigSpread spatially explicit stochastic compartmental model"
+      }
+    },
+    "10.1016/j.ejor.2022.06.007": {
+      "canonical_citekey": "zandieh2023comprehensive",
+      "year": "2023",
+      "authors": "Fatemeh Zandieh; Seyed Farid Ghannadpour",
+      "verified_summary": "Verified via RePEc/EJOR (2023, EJOR 305(2):685-707): Comprehensive risk assessment framework using an interval type-2 fuzzy controller for time-dependent HazMat vehicle routing."
+    },
+    "10.1016/j.jclepro.2021.128951": {
+      "authors": "Saeed Tasouji Hassanpour; Ginger Y. Ke; David M. Tulett",
+      "verified_summary": "Verified via Scilit/JCLP (2021, J. Clean. Prod. Vol. 322): Time-dependent location-routing problem for hazardous material transportation under temporal risk shifts, edge unavailability disruptions, and time windows."
+    },
+    "10.1016/j.cie.2021.107282": {
+      "authors": "N. Gholamian",
+      "verified_summary": "Verified via publisher/institutional summary (2021, CIE): Fuzzy MOMINLP for multi-period multi-echelon CLSC minimizing cost, CO2 emissions, and waiting times via lexicographic Min-Max fairness (DUM index) and interactive fuzzy solution.",
+      "coding_patch": {
+        "solution_method": "MOMINLP + interactive fuzzy + lexicographic Min-Max"
+      }
+    },
+    "10.1007/s00291-020-00609-6": {
+      "authors": "Nafiseh Shamsi Gamchi; S. Ali Torabi; Fariborz Jolai",
+      "verified_summary": "Verified via RePEc/OR Spectrum (2021, OR Spectrum 43:155-188): Bi-objective VRP with refrigerated vehicles integrating an SIR epidemic model to minimize social epidemiological cost and routing cost via weighted augmented eps-constraint, optimal control & DP.",
+      "coding_patch": {
+        "objectives_summary": "Bi-objective: Minimize SIR epidemiological social cost and refrigerated vehicle routing cost",
+        "solution_method": "Weighted augmented epsilon-constraint + optimal control + dynamic programming",
+        "exact_or_approx": "exact"
+      }
+    },
+    "10.1016/j.jclepro.2018.09.228": {
+      "authors": "Gustavo Alfredo Bula; Hasan Murat Afsar; Fabio González; Caroline Prodhon; Nubia M. Velasco",
+      "verified_summary": "Verified via HAL/PubMed (2019, J. Clean. Prod. 206:976-986): Heterogeneous-fleet hazmat VRP minimizing total transport cost and routing risk via multi-objective dominance search and eps-constraint metaheuristic (20 instances <= 100 customers).",
+      "coding_patch": {
+        "hetero_fleet": "yes",
+        "solution_method": "Dominance-based neighborhood search vs. epsilon-constraint metaheuristic",
+        "exact_or_approx": "approx",
+        "dataset_scale": "20 benchmark instances (up to 100 customers)"
+      }
+    },
+    "10.1016/j.swevo.2018.02.002": {
+      "authors": "Oumayma Bahri; El-Ghazali Talbi; Nahla Ben Amor",
+      "verified_summary": "Verified via dblp/ResearchGate (2018, Swarm Evol. Comput. 40:166-183): Native triangular fuzzy Pareto dominance multi-objective optimization framework preserving fuzzy objective vectors without premature defuzzification."
+    },
+    "10.1016/j.compag.2015.12.021": {
+      "authors": "Kanchana Sethanan; Rapeepan Pitakaso",
+      "verified_summary": "Verbatim abstract recovered via EuropePMC (2016, COMPAG 121:245-259): Raw milk multi-compartment VRP minimizing fuel plus truck/tank cleaning & sanitizing costs (dairy quality/hygiene cleaning, D0) via 5 modified Differential Evolution heuristics.",
+      "coding_patch": {
+        "hetero_fleet": "yes",
+        "multi_compartment": "yes",
+        "cd_wash": "yes",
+        "objectives_summary": "Minimize fuel cost + tank cleaning & sanitizing hygiene cost (D0 milk quality)",
+        "key_constraints_summary": "Heterogeneous compartments, collection-center tank separation, multi-route & tank cleaning",
+        "solution_method": "5 Modified Differential Evolution heuristics (reincarnation & survival)",
+        "exact_or_approx": "approx",
+        "notes": "Role=Livestock_Collection_VRP; tank cleaning cost is D0 dairy-hygiene sanitizing, not D3 infectious C&D"
+      }
+    },
+    "10.1007/s10845-015-1055-3": {
+      "authors": "Darat Dechampai; Ladda Tanwanichkul; Kanchana Sethanan; Rapeepan Pitakaso",
+      "verified_summary": "Verified via RePEc/ProQuest (2017/2015, J. Intell. Manuf. 28:1357-1376): Live pullet transport CVRP with mixed pickup/delivery and max route duration (G-Q-DVRP-FD) solved via DE and two-phase MESOM + DE clustering.",
+      "coding_patch": {
+        "objectives_summary": "Minimize poultry Q-DVRP-FD distribution cost under mixed pickup/delivery & route duration limit",
+        "key_constraints_summary": "Live pullet transfer, mixed pickup/delivery flexibility, max route duration",
+        "solution_method": "Differential Evolution (DE) + Two-Phase MESOM-DE",
+        "dataset_scale": "Thai live-pullet transport instances"
+      }
+    },
+    "10.1016/j.ejor.2015.01.019": {
+      "authors": "Luca Talarico; Kenneth Sörensen; Johan Springael",
+      "verified_summary": "Verified via EconBiz (2015, EJOR 244(1):129-140): Introduces the k-dissimilar VRP using a Min-Max edge-overlap similarity threshold and iterative metaheuristic for hazmat/security anti-exposure routes.",
+      "coding_patch": {
+        "axis3_risk_obj": "O2",
+        "solution_method": "Min-Max MILP + Iterative metaheuristic",
+        "exact_or_approx": "both",
+        "dataset_scale": "Standard CVRP benchmark instances"
+      }
+    },
+    "10.1007/s10479-013-1465-6": {
+      "canonical_citekey": "rodriguez2014operations",
+      "year": "2014",
+      "verified_summary": "Full-text verified in seed_references.bib (Rodríguez, Plà & Faulin, 2014, Ann. Oper. Res. 219:5-23): Pork supply chain OR survey pre-ASF."
+    },
+    "10.1016/j.cor.2009.09.014": {
+      "canonical_citekey": "oppen2010exact",
+      "year": "2010",
+      "authors": "Johan Oppen; Arne Løkketangen; Jacques Desrosiers",
+      "verified_summary": "Verified via dblp (2010, COR 37(7):1308-1317): Exact Column Generation for the Rich Livestock Collection Problem with inventory and welfare limits."
+    },
+    "10.1016/j.cor.2007.02.021": {
+      "authors": "Johan Oppen; Arne Løkketangen",
+      "verified_summary": "Verified via PubMed/COR (2008, COR 35(10):3213-3229): Live-animal collection from farms to slaughterhouses with inventory constraints solved via Tabu Search."
+    },
+    "10.1016/j.ejor.2006.03.042": {
+      "authors": "G. D. H. Claassen; T. H. B. Hendriks",
+      "verified_summary": "Verified via WUR/EJOR (2007, EJOR 180(2):754-769): Short/medium-term periodic raw milk collection balancing dairy supply and factory demand via Special Ordered Sets (SOS1) MILP."
+    },
+    "10.1016/j.ejor.2005.03.059": {
+      "authors": "Christos D. Tarantilis; Chris T. Kiranoudis",
+      "verified_summary": "Verified via dblp/EJOR (2007, EJOR 179(3):806-822): Flexible Adaptive Memory (AM) metaheuristic evaluated on real-life dairy sector distribution with tight schedules and construction transport."
+    },
+    "10.26650/jtl.2023.1101161": {
+      "canonical_citekey": "celikdin2023fleet",
+      "country_codes": ["TR"]
+    },
+    "10.12783/dtetr/apetc2017/11419": {
+      "authors": "Liping Liu; Rongxue Du; S. Li; Yifan Wu",
+      "country_codes": ["CN"],
+      "verified_summary": "Verified via DPI Proceedings / APETC 2017 metadata: Multimodal hazmat CVaR routing across highway/rail/waterway."
+    },
+    "10.13164/ma.2017.08": {
+      "country_codes": ["CZ", "NO"]
+    },
+    "10.1016/j.cor.2022.105806": {
+      "canonical_citekey": "brekke2022fish"
+    },
+    "10.1093/imaman/dpy010": {
+      "canonical_citekey": "guitian2019routing",
+      "year": "2019"
+    }
+  },
+  "core_feed_deep_by_doi": {
+    "10.1016/j.clrc.2026.100460": {
+      "country_case": "Thailand",
+      "feed_sector": "Terrestrial Animal Feed",
+      "routing_variant": "MD-MP-VRP-SB + 3PL Outsourcing",
+      "road_access_vsmall": "no",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "yes (selective backhauling + 3PL)",
+      "silo_inventory_coupling": "no",
+      "objective_function": "Min transport + outsourced carrier cost",
+      "exact_formulation": "MILP (small/medium)",
+      "heuristic_or_metaheuristic": "Hybrid PSO + Cheetah Optimizer (PSO-CO)",
+      "reported_saving": "-22.64% logistics spend; 98.66% near-optimal"
+    },
+    "10.1016/j.martra.2025.100139": {
+      "country_case": "Norway",
+      "feed_sector": "Aquaculture Fish Feed",
+      "routing_variant": "Maritime Inventory Routing (MIRP)",
+      "road_access_vsmall": "no (sea farms)",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "yes (farm safety stock)",
+      "objective_function": "Min maritime feed distribution cost",
+      "exact_formulation": "Discrete-time MIP",
+      "heuristic_or_metaheuristic": "Memetic Algorithm + LP quantity matheuristic",
+      "reported_saving": "Outperforms MIP on real Norwegian instances"
+    },
+    "10.1080/21681015.2024.2405113": {
+      "country_case": "Thailand",
+      "feed_sector": "Terrestrial Animal Feed",
+      "routing_variant": "MD-MP-VRP-SB + Precedence + Split",
+      "road_access_vsmall": "no",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "yes (selective backhauling + subcontractors)",
+      "silo_inventory_coupling": "no",
+      "objective_function": "Min internal + subcontractor transport cost",
+      "exact_formulation": "MILP benchmark reference",
+      "heuristic_or_metaheuristic": "Extended Adaptive Grey Wolf Optimizer (EAGWO)",
+      "reported_saving": "-38.1% over current practice; 97.6% toward opt"
+    },
+    "10.55003/eth.410304": {
+      "country_case": "Thailand",
+      "feed_sector": "Terrestrial Animal Feed (SME)",
+      "routing_variant": "Hybrid-Mission PDVRP + 3PL Rental",
+      "road_access_vsmall": "no",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "yes (raw-material pickup + 3PL rental)",
+      "silo_inventory_coupling": "no",
+      "objective_function": "Min transport & third-party rental cost",
+      "exact_formulation": "MILP (exact)",
+      "heuristic_or_metaheuristic": "None (exact MILP on experimental SME data)",
+      "reported_saving": "Up to -18.5% vs current practice"
+    },
+    "10.26650/jtl.2023.1101161": {
+      "country_case": "Turkey",
+      "feed_sector": "Terrestrial Livestock Feed",
+      "routing_variant": "FSMVRP + Multi-Day Production Leveling",
+      "road_access_vsmall": "no",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "no (mill daily leveling)",
+      "objective_function": "Min transport cost & max service level",
+      "exact_formulation": "Multi-day planning algorithm",
+      "heuristic_or_metaheuristic": "Adapted ALNS (vs SA, GA)",
+      "reported_saving": "+1.39% ALNS / +0.81% GA / +0.45% SA multi-day gain"
+    },
+    "10.1016/j.cor.2022.105806": {
+      "country_case": "Norway",
+      "feed_sector": "Aquaculture Salmon Feed",
+      "routing_variant": "Production-Routing (FFPRP) + TW",
+      "road_access_vsmall": "no (sea vessels)",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "no (factory line scheduling)",
+      "objective_function": "Min production, routing & unserved penalty cost",
+      "exact_formulation": "Discrete-time MIP (small)",
+      "heuristic_or_metaheuristic": "Decomposition-based ALNS",
+      "reported_saving": "Near-optimal on small; outperforms MIP on large"
+    },
+    "10.1287/inte.2021.1110": {
+      "country_case": "Spain / UK / Sweden",
+      "feed_sector": "Swine & Dairy Feed",
+      "routing_variant": "MD-MCVRP + Static Biosecurity Tiers",
+      "road_access_vsmall": "yes (farm road bans)",
+      "static_biosecurity_order": "yes (ascending D1 tier)",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "yes (RGB-D IoT silo forecast)",
+      "objective_function": "Min delivery cost (4 KPIs monitored)",
+      "exact_formulation": "None in operational engine",
+      "heuristic_or_metaheuristic": "Biased-Randomized Multi-Start 2-Stage Savings",
+      "reported_saving": "Real-world KPI improvement across ~325 bins"
+    },
+    "10.15282/jmmst.v6i1.6910": {
+      "country_case": "Indonesia",
+      "feed_sector": "Terrestrial Animal Feed",
+      "routing_variant": "CVRP",
+      "road_access_vsmall": "no",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "no",
+      "objective_function": "Min vehicle mileage",
+      "exact_formulation": "None",
+      "heuristic_or_metaheuristic": "Nearest Neighbor + Simulated Annealing (SA)",
+      "reported_saving": "-40.04% mileage, -75% time, -49.85% cost"
+    },
+    "10.1016/j.trpro.2021.11.052": {
+      "country_case": "Spain / Colombia",
+      "feed_sector": "Swine Feed (Raising Pigs)",
+      "routing_variant": "Rich MCVRP + Visit Priority + Road Bans",
+      "road_access_vsmall": "yes (large trucks banned)",
+      "static_biosecurity_order": "yes (farm visit priorities D1)",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "no",
+      "objective_function": "Min flat-tariff cost & travel distance",
+      "exact_formulation": "None",
+      "heuristic_or_metaheuristic": "Agile Reactive Biased-Randomized Savings",
+      "reported_saving": "Outperforms real supply chain cost & distance"
+    },
+    "10.1111/itor.12776": {
+      "country_case": "Spain",
+      "feed_sector": "Livestock Silo Feed",
+      "routing_variant": "Multi-Period Stochastic Silo IRP",
+      "road_access_vsmall": "no",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "yes (stochastic online silo consumption)",
+      "objective_function": "Min expected replenishment & stockout cost",
+      "exact_formulation": "None",
+      "heuristic_or_metaheuristic": "Reactive Biased-Randomized Simheuristic",
+      "reported_saving": "Outperforms non-reactive static IRP policies"
+    },
+    "10.1093/imaman/dpy010": {
+      "country_case": "Spain",
+      "feed_sector": "Cooperative Animal Feed",
+      "routing_variant": "MC-VRPTW + Farm Truck-Access Bans",
+      "road_access_vsmall": "yes (restricted farm access)",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "no",
+      "objective_function": "Max daily feed delivered; aux min cost",
+      "exact_formulation": "Mathematical programming formulation",
+      "heuristic_or_metaheuristic": "Insertion Heuristic + Simulated Annealing",
+      "reported_saving": "Validated with GUI on cooperative & simulated data"
+    },
+    "10.33133/jres-3-2018-178": {
+      "country_case": "Spain",
+      "feed_sector": "Concentrate Livestock Feed",
+      "routing_variant": "DSS + Demand Forecast + Route Management",
+      "road_access_vsmall": "no",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "yes (safety-stock reorder date)",
+      "objective_function": "Min km/tons & production leveling",
+      "exact_formulation": "None",
+      "heuristic_or_metaheuristic": "Spatial DSS + interactive route planner",
+      "reported_saving": "Savings driven mainly by order leveling"
+    },
+    "10.13164/ma.2017.08": {
+      "country_case": "Norway",
+      "feed_sector": "Aquaculture Salmon Feed (EWOS)",
+      "routing_variant": "MD-VRPTW + Multi-Use + Inter-Depot",
+      "road_access_vsmall": "no (sea vessels)",
+      "static_biosecurity_order": "no",
+      "backhauling_or_3pl": "no",
+      "silo_inventory_coupling": "no (rolling horizon)",
+      "objective_function": "Min traveled distance & fuel cost",
+      "exact_formulation": "Mathematical optimization model",
+      "heuristic_or_metaheuristic": "Rolling-horizon heuristics & metaheuristics",
+      "reported_saving": "-30% distance; 60% -> 95% vessel fill-rate"
+    }
+  }
+}

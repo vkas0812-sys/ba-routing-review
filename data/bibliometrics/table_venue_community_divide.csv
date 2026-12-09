@@ -1,0 +1,10 @@
+venue_domain,study_role,n_studies,d0_none,d1_d2_static_dist,d3_d4_path_abm,review_na,cd_wash_any_yes,biosecurity_cd_d3_d4,exact_or_both_solver,approx_only_solver,simulation_or_unspec
+OR / IE / CS,Core_Feed_VRP,11,9,2,0,0,0,0,2,9,0
+OR / IE / CS,Livestock_Collection_VRP,23,23,0,0,0,1,0,10,12,1
+OR / IE / CS,CrossDomain_Risk_Benchmark,20,6,13,1,0,0,0,14,4,2
+OR / IE / CS,Prior_Review,2,0,0,0,2,0,0,0,0,2
+Veterinary & Animal Science,Vet_Epi_CD_Calib,18,5,1,12,0,9,9,1,7,10
+Sustainability & Multidisciplinary,Core_Feed_VRP,2,2,0,0,0,0,0,1,1,0
+Sustainability & Multidisciplinary,Livestock_Collection_VRP,2,2,0,0,0,0,0,2,0,0
+Sustainability & Multidisciplinary,CrossDomain_Risk_Benchmark,7,3,4,0,0,0,0,4,2,1
+Sustainability & Multidisciplinary,Prior_Review,2,0,0,0,2,0,0,0,0,2
