@@ -35,11 +35,11 @@
 
 | Venue Domain | Total Studies | `D0` (No Biosecurity) | `D1–D2` (Static / Distance Risk) | `D3–D4` (Path Memory / ABM C&D) | Review (`N/A`) | Infectious C&D (`D3/D4` + Wash) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **OR / IE / CS** | **56** | 38 | 16 | 0 | 2 | 0 |
+| **OR / IE / CS** | **56** | 38 | 15 | 1 | 2 | 0 |
 | **Veterinary & Animal Science** | **18** | 5 | 1 | 12 | 0 | 9 |
 | **Sustainability & Multidisciplinary** | **13** | 7 | 4 | 0 | 2 | 0 |
 
-- **Quantitative Silo Finding:** Per [`taxonomy/four_axis_schema.md`](../taxonomy/four_axis_schema.md) (`D3` = discrete clean/dirty vehicle state; `D4` = continuous path-dependent carryover $\rho \in [0,1]$ with imperfect C&D $\delta_h > 0$), **`12/12` (`100.0%`)** of all `D3–D4` vehicle-contamination and C&D studies reside exclusively inside `Veterinary & Animal Science` (led by *Preventive Veterinary Medicine* and *Transboundary and Emerging Diseases*) using agent-based or network simulations rather than mathematical VRP/LRP solvers. Conversely, **`65/65` (`100.0%`)** of mathematical VRP/LRP optimization studies (`OR / IE / CS` + `Sustainability`) remain confined to `D0–D2` (`D0 = 45`, `D1–D2 = 20`, including `gamchi2020novel` which couples population-level SIR vaccine demand rather than vehicle fomite carryover), **`0/65`** model `D3` discrete or `D4` continuous path-dependent contamination memory (`rho` with `delta_h > 0`), and `1/65` (`sethanan2016differential`) prices fixed `D0` dairy-tank sanitizing cost without infectious risk propagation.
+- **Quantitative Silo Finding:** Under the harmonized four-axis schema (`D3` = path-dependent vehicle carryover $\rho \in [0,1]$ with imperfect C&D $\delta_w > 0$; `D4` = coupled multi-farm/population ABM or SIR outbreak dynamics), **`12/13` (`92.3%`)** of all `D3–D4` contamination-carryover and epidemic-network studies reside inside `Veterinary & Animal Science` (led by *Preventive Veterinary Medicine* and *Transboundary and Emerging Diseases*) using agent-based or empirical network models rather than mathematical VRP/LRP solvers. Conversely, **`64/65` (`98.5%`)** of mathematical VRP/LRP optimization studies (`OR / IE / CS` + `Sustainability`) remain confined to `D0–D2` (`D0 = 45`, `D1–D2 = 19`), only `1/65` (`gamchi2020novel`, population SIR vaccine VRP without C&D) touches `D4`, **`0/65`** model `D3` vehicle-level contamination carryover (`rho` with `delta_w > 0`), and `1/65` (`sethanan2016differential`) prices fixed `D0` dairy-tank sanitizing cost without infectious risk propagation.
 - **Top Contributing Journals:** *Preventive Veterinary Medicine* (`9`), *European Journal of Operational Research* (`5`), *Computers & Operations Research* (`4`), *Computers & Industrial Engineering* (`2`), *Computers and Electronics in Agriculture* (`2`), *International Journal of Logistics Systems and Management* (`2`), *IEEE Access* (`2`), *Transboundary and Emerging Diseases* (`2`).
 - **Geographic & Emerging-Market Skew:** `Asia-Pacific` (`29`, `33.3%`), `Multi-Region` (`23`, `26.4%`), `Europe` (`19`, `21.8%`), `North America` (`13`, `14.9%`), `Latin America & MENA` (`3`, `3.4%`). Crucially, European bulk-silo VRP studies (`Spain`, `Norway`) lead feed routing and static `D1` tiers (`raba2022digital`, `tordecilla2021agile`, `guitian2019routing`), whereas Southeast Asian feed VRP (`Thailand`, `Indonesia`: `buttayothee2026sustainability`, `sessomboon2025multi`, `sessomboon2024pickup`, `sriwana2022design`) focuses heavily on backhauling and 3PL rentals (`3PL/backhaul`) but completely omits biosecurity and C&D despite high endemic ASF incidence (`gebhardt2021sampling` / *tbed.14335* in Vietnam).
 
@@ -63,7 +63,7 @@
 | `amiama2018spatial` | 2018 | Spain | DSS + Demand Forecast + Route Management | `(D0,N1,O0,U0)` | no | no | no | Spatial DSS + interactive route planner | Savings driven mainly by order leveling |
 | `branda2017downstream` | 2017 | Norway | MD-VRPTW + Multi-Use + Inter-Depot | `(D0,N2,O0,U0)` | no (sea vessels) | no | no | Rolling-horizon heuristics & metaheuristics | -30% distance; 60% -> 95% vessel fill-rate |
 
-**Core Feed VRP Aggregate Takeaways (`n = 13`):** `11/13` (`84.6%`) omit biosecurity completely (`D0`); only `2/13` (`raba2022digital`, `tordecilla2021agile`) enforce static visit ordering (`D1`); **`0/13`** model path-dependent contamination carryover (`D3–D4`); **`0/13`** model C&D wash stations (`cd_wash = yes`); **`13/13` (`100%`)** optimize purely economic objectives (`O0`); and **`3/13`** model rural road-width truck restrictions (`road_access_vsmall`).
+**Core Feed VRP Aggregate Takeaways (`n = 13`):** `11/13` (`84.6%`) omit biosecurity completely (`D0`); only `2/13` (`raba2022digital`, `tordecilla2021agile`) enforce static visit ordering (`D1`); **`0/13`** model `D3` vehicle contamination carryover (`rho` + imperfect C&D); **`0/13`** model C&D wash stations (`cd_wash = yes`); **`13/13` (`100%`)** optimize purely economic objectives (`O0`); and **`3/13`** model rural road-width truck restrictions (`road_access_vsmall`).
 
 ---
 
@@ -71,13 +71,13 @@
 
 ![4-Axis Community Research Gap Heatmap](../figures/fig3_four_axis_gap_heatmap.png)
 
-- **OR Baseline Distribution (`n = 65`):** `D0 = 45`, `D1–D2 = 20`, `D3 = 0`, `D4 = 0`; Min-Max bottleneck risk `O2 = 5` (`gholamian2021hybridization`, `talarico2015kdissimilar`, `wang2017biobjective`, `wang2023routing`, `zhang2018biobjective`; **`1`** pair `O2` with `U2` fuzzy modeling in `N5` (`gholamian2021hybridization`), while **`0`** pair `O1–O3` with `D3–D4`).
+- **OR Baseline Distribution (`n = 65`):** `D0 = 45`, `D1–D2 = 19`, `D3 = 0`, `D4 = 1` (`gamchi2020novel` SIR vaccine VRP); Min-Max bottleneck risk `O2 = 5` (`gholamian2021hybridization`, `talarico2015kdissimilar`, `wang2017biobjective`, `wang2023routing`, `zhang2018biobjective`; **`1`** pair `O2` with `U2a` fuzzy modeling in `N5` (`gholamian2021hybridization`), while **`0`** pair `O1–O3` with `D3–D4`).
 - **Five Community-Wide Open Research Gaps Below the `D2 | D3` Epidemiological Frontier:**
   1. **`GAP 1` (`D3/D4 × N4` — Endogenous C&D Location-Routing):** **`0`** studies across all `83` primary papers.
-  2. **`GAP 2` (`D3/D4 × Exact / Branch-and-Price`):** **`0`** studies across all `83` primary papers (all `12` `D3–D4` studies rely on Vet-Epi simulation or empirical analysis).
+  2. **`GAP 2` (`D3 × Exact / Branch-and-Price`):** **`0`** studies across all `83` primary papers (the sole `D4` exact paper is `gamchi2020novel`, a non-C&D vaccine SIR-VRP).
   3. **`GAP 3` (`D3/D4 × N5` — Two-Echelon Transfer Hubs & Multi-Period 24–72h Downtime):** **`0`** studies across all `83` primary papers.
   4. **`GAP 4*` (`D3/D4 × U1` — Spatially Correlated Stochastic OR Optimization):** **`0`** OR optimization studies (versus `8` Vet-Epi Monte Carlo simulations).
-  5. **`GAP 5` (`D3/D4 × U2–U4` — Epistemic Fuzzy / Neutrosophic Biosecurity Routing):** **`0`** studies across all `83` primary papers (and **`0`** in the `D4 × O2 × U2–U4` intersection).
+  5. **`GAP 5` (`D3/D4 × U2a–U2c` — Epistemic Fuzzy / Neutrosophic Biosecurity Routing):** **`0`** studies across all `83` primary papers (`U2b` conservative $\alpha$-cut + ex-post audit = `0/83` overall, and **`0`** in `D3 × O2 × U2`).
 
 ---
 
