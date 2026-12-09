@@ -4,7 +4,7 @@
 \subsection{Solver Landscape Across the 65 OR Optimization Studies}
 \label{sec:algo_landscape}
 
-Across the 65 primary OR optimization studies (13 \texttt{Core\_Feed\_VRP} + 25 \texttt{Livestock\_Collection\_VRP} + 27 \texttt{CrossDomain\_Risk\_Benchmark}), Table~\ref{tab:solver_dist} classifies algorithmic paradigms verified in \texttt{taxonomy/wave2\_coded\_studies.csv}.
+Across the 65 primary OR optimization studies (13 \texttt{Core\_\allowbreak Feed\_\allowbreak VRP} + 25 \texttt{Livestock\_\allowbreak Collection\_\allowbreak VRP} + 27 \texttt{CrossDomain\_\allowbreak Risk\_\allowbreak Benchmark}), Table~\ref{tab:solver_dist} classifies algorithmic paradigms verified in \texttt{taxonomy/\allowbreak wave2\_\allowbreak coded\_\allowbreak studies.csv}.
 
 \begin{table}[htbp]
 \centering
@@ -19,7 +19,7 @@ Solver Classification & Feed (13) & Livestk (25) & Cross (27) & Total (65) & Sha
 \texttt{exact} (Global / Exact Pareto) & 1 & 9 & 9 & \textbf{19} & 29.2\% & MILP \citep{sessomboon2024pickup,yldrm2026heterogeneous,louati2021mixed}; B\&P \citep{oppen2010exact,hassanpour2023infectious}; AUGMECON \citep{rowley2025homehealthcare,govindan2022green} \\
 \texttt{both} (Exact Small + Heuristic) & 2 & 3 & 9 & \textbf{14} & 21.5\% & $\varepsilon$-MIP + NSGA-II/split/ALNS/ILS \citep{wang2023routing,wang2017biobjective,zhang2023routing,feyzli2025sustainable,brekke2022fish} \\
 \texttt{approx} (Heuristic / Metaheuristic) & 10 & 12 & 6 & \textbf{28} & 43.1\% & Biased-randomized savings \citep{raba2022digital,tordecilla2021agile,raba2020reactive}; ALNS/VNS \citep{celikdin2023fleet,gheisariha2023scheduling}; DE/PSO/GWO \citep{buttayothee2026sustainability,sessomboon2025multi}; TOPSIS \citep{ghosh2023closed} \\
-\texttt{unspecified\_in\_abstract} & 0 & 1 & 3 & \textbf{4} & 6.2\% & Formulation without named solver \citep{dorcheh2023greenhouse,cui2025hazardous,hassanpour2021timedependent,liu2017routing} \\
+\texttt{unspecified\_\allowbreak in\_\allowbreak abstract} & 0 & 1 & 3 & \textbf{4} & 6.2\% & Formulation without named solver \citep{dorcheh2023greenhouse,cui2025hazardous,hassanpour2021timedependent,liu2017routing} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -69,4 +69,4 @@ tightens integer gaps when tracked via non-robust parity state bits inside ESPPR
 \subsection{Machine-Verified Formulations}
 \label{sec:algo_verify}
 
-Embedding rational counterexamples in automated regression scripts (\texttt{verify\_section3\_4\_theory.py}) alongside Lean~4 formal invariance proofs ensures $\rho \in [0,1]$, $\alpha$-cut antitone duality, and acyclic wash-layer properties hold unconditionally before solver engineering begins.
+Embedding rational counterexamples in automated regression scripts (\texttt{verify\_\allowbreak section3\_\allowbreak 4\_\allowbreak theory.py}) alongside Lean~4 formal invariance proofs ensures $\rho \in [0,1]$, $\alpha$-cut antitone duality, and acyclic wash-layer properties hold unconditionally before solver engineering begins.

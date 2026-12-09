@@ -219,6 +219,17 @@ VERIFIED_FULL_AUTHORS_OVERRIDE: dict[str, str] = {
     "ghosh2023closed": "Shyamali Ghosh; Sankar Kumar Roy",
     "wang2023routing": "Nengmin Wang; Wei Cui; Meng Zhang; Qi Jiang",
     "raba2022digital": "David Raba; Rafael D. Tordecilla; Pedro Copado; Angel Alejandro Juan; Daniel Mount",
+    "guitian2019routing": "{Guiti\u00e1n de Frutos}, Roque M.; Balbina {Casas-M\u00e9ndez}",
+}
+
+
+VERIFIED_JOURNAL_OVERRIDE: dict[str, str] = {
+    "yldrm2026heterogeneous": "Gazi University Journal of Science",
+    "kasanah2024integration": "Jurnal Infotel",
+    "szmelterjarosz2021neutrosophic": "Journal of Risk and Financial Management",
+    "tordecilla2021agile": "Transportation Research Procedia",
+    "yoo2021transmission": "Emerging Infectious Diseases",
+    "amiama2018spatial": "Journal of Research in Engineering Sciences",
 }
 
 
@@ -269,7 +280,8 @@ def build_bibtex(repo: Path) -> int:
         year = str(row.get("year") or "").strip()
         authors = format_authors(row.get("authors") or "", ck)
         title = to_latex_text(row.get("title") or "", is_title=True)
-        journal = to_latex_text(row.get("journal") or "") or "Working Paper / Preprint"
+        journal_raw = VERIFIED_JOURNAL_OVERRIDE.get(ck, row.get("journal") or "")
+        journal = to_latex_text(journal_raw) or "Working Paper / Preprint"
         volume = to_latex_text(str(row.get("volume") or ""))
         issue = to_latex_text(str(row.get("issue") or ""))
         pages = format_pages(str(row.get("pages") or ""))
@@ -324,9 +336,9 @@ def build_master_latex_table(repo: Path) -> int:
         "% Auto-generated 44-row Master Classification Table (42 Flagships + 2 Companion Targets)",
         "\\begin{landscape}",
         "\\scriptsize",
-        "\\setlength{\\tabcolsep}{2.6pt}",
-        "\\renewcommand{\\arraystretch}{1.08}",
-        "\\begin{longtable}{p{1.15cm}p{2.8cm}cp{2.3cm}p{2.1cm}cccccccp{4.8cm}}",
+        "\\setlength{\\tabcolsep}{2.5pt}",
+        "\\renewcommand{\\arraystretch}{1.05}",
+        "\\begin{longtable}{>{\\raggedright\\arraybackslash}p{1.2cm}>{\\raggedright\\arraybackslash}p{3.15cm}c>{\\raggedright\\arraybackslash}p{2.65cm}lccccccc>{\\raggedright\\arraybackslash}p{5.55cm}}",
         "\\caption{Unified four-axis classification of the 42 flagship literature models across Streams 1--4 plus the two companion biosecurity routing targets (\\texttt{BA-VRP} and \\texttt{BA-LRP}).}\\label{tab:master44}\\\\",
         "\\toprule",
         "Stream & Study & Year & Domain & (D, N, O, U) & MD & HF & MC & TW & V\\textsubscript{sm} & C\\&D & SD & Solver / Paradigm \\\\",
@@ -338,7 +350,7 @@ def build_master_latex_table(repo: Path) -> int:
         "\\midrule",
         "\\endhead",
         "\\bottomrule",
-        "\\multicolumn{13}{p{19.5cm}}{\\footnotesize Abbreviations: MD=Multi-Depot; HF=Heterogeneous Fleet; MC=Multi-Compartment; TW=Time Windows; V\\textsubscript{sm}=Rural road limits; C\\&D=Truck wash; SD=Split Delivery; Y=Yes; U=Unspecified.} \\\\",
+        "\\multicolumn{13}{p{21.0cm}}{\\footnotesize Abbreviations: MD=Multi-Depot; HF=Heterogeneous Fleet; MC=Multi-Compartment; TW=Time Windows; V\\textsubscript{sm}=Rural road limits; C\\&D=Truck wash; SD=Split Delivery; Y=Yes; U=Unspecified.} \\\\",
         "\\endlastfoot",
     ]
 
@@ -350,7 +362,7 @@ def build_master_latex_table(repo: Path) -> int:
         else:
             label = f"\\citet{{{ck}}}"
         yr = r["year"]
-        dom = tex_esc_cell(r["domain_species"])
+        dom = tex_esc_cell(r["domain_species"].replace("_", " "))
         u_short = r["axis4_uncertainty"].split(" ", 1)[0]
         dnou = tex_esc_cell(f"({r['axis1_dynamics']}, {r['axis2_architecture']}, {r['axis3_risk_obj']}, {u_short})")
         flags = " & ".join(yn_map[r[k]] for k in (
