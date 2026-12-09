@@ -82,6 +82,8 @@ Axis 2 captures depot multiplicity and intermediate facility decisions (`N1 = 45
 - **`N4` — Endogenous Location-Routing (`15/83`: `15` OR, `0` Vet):** Jointly selects which stations/hubs $w \in \mathcal{W}$ to build or activate ($y_w \in \{0,1\}$, annualized capital cost $f_w y_w$) and routes vehicles through open facilities (`rahbari2021novel`, `hassanpour2023infectious`, `feyzli2025sustainable`, `jiang2026multimodal`). In `ba_lrp_target`, replacing $\bar{y}_w$ in (3.4) with binary $y_w$ yields an aggregate linking cut $\sum_{r \in \mathcal{R}} b_{wr} \lambda_r \le \kappa_w y_w$, whose LP relaxation suffers severe fractional weakness ($y_w^{\text{LP}} = b/\kappa_w \ll 1$) unless tightened by **disaggregated single-route/farm-station variable upper bounds** and **zero-state Subset-Row inequalities**.
 - **`N5` — Multi-Echelon Closed-Loop Reverse Networks (`2/83`: `2` OR, `0` Vet):** Synchronizes forward product/supply distribution and reverse waste recovery/remanufacturing across $4$–$5$ facility layers (`gholamian2021hybridization`, `ghosh2023closed`), typically formulated as large-scale multi-objective MILPs without path-level biosecurity states.
 
+![Geometric Network Echelons and Continuous D3 Trajectory](../figures/fig4_network_d3_trajectory.png)
+
 ---
 
 ## 3.3 Axis 3 — Risk Functional & Multi-Objective Structure (`O0–O4`)

@@ -270,8 +270,23 @@ def main() -> int:
     # ------------------------------------------------------------------
     # G11: Vector PDF figures, compiled main.pdf, log cleanliness & prose/LaTeX hygiene
     # ------------------------------------------------------------------
-    figs = ["fig1_temporal_asf_surge.pdf", "fig2_community_venue_divide.pdf", "fig3_four_axis_gap_heatmap.pdf"]
-    figs_ok = all((repo / "figures" / f).exists() and (repo / "figures" / f).stat().st_size > 10_000 and f in tex_secs["sec2"] for f in figs)
+    figs = [
+        "fig0_prisma2020_flow.pdf",
+        "fig1_temporal_asf_surge.pdf",
+        "fig2_community_venue_divide.pdf",
+        "fig3_four_axis_gap_heatmap.pdf",
+        "fig4_network_d3_trajectory.pdf",
+        "fig5_pitfalls_quantitative_proof.pdf",
+        "fig6_algorithmic_bp_pareto.pdf",
+        "fig7_sea_hybrid_3f_agenda.pdf",
+    ]
+    all_sec_tex = "\n".join(tex_secs.values())
+    ga_pdf = repo / "figures/graphical_abstract.pdf"
+    figs_ok = (
+        all((repo / "figures" / f).exists() and (repo / "figures" / f).stat().st_size > 10_000 and f in all_sec_tex for f in figs)
+        and ga_pdf.exists()
+        and ga_pdf.stat().st_size > 10_000
+    )
     pdf_path = repo / "manuscript/latex/main.pdf"
     pdf_ok = pdf_path.exists() and pdf_path.stat().st_size > 100_000 and pdf_path.read_bytes()[:5] == b"%PDF-"
     log_path = repo / "manuscript/latex/main.log"
@@ -332,14 +347,21 @@ def main() -> int:
     def _pdf_text(p: Path) -> str:
         return subprocess.check_output(["pdftotext", str(p), "-"], text=True, errors="ignore")
 
+    f0_txt = _pdf_text(repo / "figures/fig0_prisma2020_flow.pdf")
     f1_txt = _pdf_text(repo / "figures/fig1_temporal_asf_surge.pdf")
     f2_txt = _pdf_text(repo / "figures/fig2_community_venue_divide.pdf")
     f3_txt = _pdf_text(repo / "figures/fig3_four_axis_gap_heatmap.pdf")
+    f4_txt = _pdf_text(repo / "figures/fig4_network_d3_trajectory.pdf")
+    f5_txt = _pdf_text(repo / "figures/fig5_pitfalls_quantitative_proof.pdf")
+    f6_txt = _pdf_text(repo / "figures/fig6_algorithmic_bp_pareto.pdf")
+    f7_txt = _pdf_text(repo / "figures/fig7_sea_hybrid_3f_agenda.pdf")
+    ga_txt = _pdf_text(repo / "figures/graphical_abstract.pdf")
     main_pdf_txt = _pdf_text(pdf_path)
     pdfinfo_out = subprocess.check_output(["pdfinfo", str(pdf_path)], text=True, errors="ignore")
     pages_m = re.search(r"Pages:\s+(\d+)", pdfinfo_out)
     n_pages = int(pages_m.group(1)) if pages_m else 0
 
+    f0_tokens = ["207", "171", "54", "120", "87", "n_primary = 83", "65 OR Optimization", "18 Vet-Epi"]
     f1_tokens = ["n = 87", "72/87 (82.8%)", "8.00/yr", "15 studies (1.15/yr)"]
     f2_tokens = [
         "(n=56)", "(n=18)", "(n=13)", "38", "15", "12",
@@ -350,14 +372,25 @@ def main() -> int:
         "n = 83 Primary Studies", "65 Operations Research", "18 Veterinary Epidemiology",
         "GAP 1:", "GAP 2:", "GAP 3:", "GAP 4*:", "GAP 5:", "gamchi2020novel",
     ]
+    f4_tokens = ["N3:", "N4:", "N5:", "0.836", "0.075", "0.068"]
+    f5_tokens = ["78.156", "72.00", "20.00", "0.8575", "13.075", "19.20", "4.50", "4.5225"]
+    f6_tokens = ["n = 65", "19", "14", "28", "A2-CG-SR", "A2-Profile"]
+    f7_tokens = ["OP1", "OP2", "OP3", "OP4", "OP5", "OP6", "OP7", "46.2%", "66.7%", "33.3%"]
+    ga_tokens = ["207", "87", "6.93x", "92.3%", "OP1-7"]
     pdf_num_tokens = [
         "207", "87", "83", "65", "18", "6.93x", "92.3%", "98.5%",
         "78.156", "0.8575", "19.20", "4.5225", "10.",
     ]
     figs_text_ok = (
-        all(t in f1_txt for t in f1_tokens)
+        all(t in f0_txt for t in f0_tokens)
+        and all(t in f1_txt for t in f1_tokens)
         and all(t in f2_txt for t in f2_tokens)
         and all(t in f3_txt for t in f3_tokens)
+        and all(t in f4_txt for t in f4_tokens)
+        and all(t in f5_txt for t in f5_tokens)
+        and all(t in f6_txt for t in f6_tokens)
+        and all(t in f7_txt for t in f7_tokens)
+        and all(t in ga_txt for t in ga_tokens)
     )
     rendered_pdf_ok = (
         n_pages >= 25

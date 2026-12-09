@@ -67,7 +67,14 @@ Axis~3 partitions objectives into Economic/Green ($O0$: 43/83 [43 OR, 0 Vet]), A
 \begin{equation}
 \min \;\Omega \qquad \text{s.t.}\quad R_e\bigl(\rho^{\text{arr}}_e\bigr) \le \Omega \qquad \forall e \in \bigcup_{r:\lambda_r=1} r \label{eq:minmax_obj}
 \end{equation}
-under an $\varepsilon$-constraint cap $\Omega \le \varepsilon$ decouples risk column-by-column: each column $r \in \mathcal{R}$ is admissible iff $\Omega_r \le \varepsilon$, adding \emph{zero} continuous risk constraints to the Set-Partitioning Master LP and enabling exact $O(1)$ label pruning inside ESPPRC pricing.
+under an $\varepsilon$-constraint cap $\Omega \le \varepsilon$ decouples risk column-by-column: each column $r \in \mathcal{R}$ is admissible iff $\Omega_r \le \varepsilon$, adding \emph{zero} continuous risk constraints to the Set-Partitioning Master LP and enabling exact $O(1)$ label pruning inside ESPPRC pricing. Figure~\ref{fig:network_d3} illustrates the geometric separation across $N3$, $N4$, and $N5$ alongside the continuous $D3$ contamination trajectory~\eqref{eq:transit_decay}--\eqref{eq:hybrid_update}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig4_network_d3_trajectory.pdf}
+\caption{(a) Geometric network echelons comparing fixed-station \texttt{BA-VRP} ($N3$), endogenous C\&D location-routing \texttt{BA-LRP} ($N4$), and two-echelon bag-transfer cross-docking ($N5$); (b) continuous path-dependent $D3$ surface pathogen load $\rho(t) \in [0,1]$ under exponential decay and imperfect washing ($\delta_w > 0$).}
+\label{fig:network_d3}
+\end{figure}
 
 \subsection{Axis 4: Uncertainty and Defuzzification Paradigms (\texorpdfstring{$U0$--$U2$}{U0-U2})}
 \label{sec:taxonomy_u}

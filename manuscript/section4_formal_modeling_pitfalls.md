@@ -158,7 +158,9 @@ Pitfall 4 explains why naive arc-flow MILPs cannot scale to realistic fixed-stat
 
 ## 4.5 Diagnostic Synthesis Across the Four Pitfalls
 
-**Table 4.1** consolidates the four formulation traps, observed numerical failure magnitudes, formal mathematical repairs, and downstream solver impacts bridged to Section 5.
+**Table 4.1** and the 2×2 quantitative proof chart below consolidate the four formulation traps, observed numerical failure magnitudes, formal mathematical repairs, and downstream solver impacts bridged to Section 5.
+
+![Quantitative Counterexamples for Pitfalls 1-4](../figures/fig5_pitfalls_quantitative_proof.png)
 
 ### Table 4.1 — Unified Diagnostic Summary of Structural Modeling Pitfalls
 

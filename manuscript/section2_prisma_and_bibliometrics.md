@@ -26,6 +26,8 @@ Combining database queries (`171` raw records) with curated BibTeX seeds (`19` r
 | **Role 5:** `Prior_Review` | — | Comparative survey positioning | **4** (`4.6%`) | Adjacent 2014–2026 reviews excluded from primary `n = 83` tallies |
 | **Primary Quantitative Corpus (`1–4`)** | — | `65` OR optimization + `18` Vet-Epi | **83** (`95.4%`) | Denominator for all `D × N × O × U` contingency matrices |
 
+![PRISMA 2020 Two-Track Screening Flow Diagram](../figures/fig0_prisma2020_flow.png)
+
 ---
 
 ## 2.2 Wave-2 Metadata Enrichment, Provenance Hygiene, and Temporal ASF Surge

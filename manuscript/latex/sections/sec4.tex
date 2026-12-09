@@ -138,7 +138,14 @@ Summing~\eqref{eq:mtz} around the $L$-arc sub-walk $(w=v_0, \dots, v_L=w)$ teles
 \subsection{Diagnostic Synthesis Across the Four Pitfalls}
 \label{sec:pitfalls_table}
 
-Table~\ref{tab:pitfalls} summarizes all four modeling pitfalls, verified failure magnitudes, closed-form repairs, and algorithmic implications for Section~\ref{sec:algorithms}.
+Table~\ref{tab:pitfalls} and Figure~\ref{fig:pitfalls_quant} consolidate all four modeling pitfalls, verified rational counterexample magnitudes, closed-form repairs, and algorithmic implications for Section~\ref{sec:algorithms}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig5_pitfalls_quantitative_proof.pdf}
+\caption{Quantitative counterexample proofs across all four modeling pitfalls: (a) Pitfall~1 additive masking ($78.156 < 80.00$ hiding a $72.00$ GGP spike); (b) Pitfall~2 non-monotone green-farm washing ($0.45$ / $0.05$ vs.\ repaired $0.8575$ and forced wash $0.13075$); (c) Pitfall~3 right $\alpha$-cut sign reversal ($7.20$ vs.\ $19.20$ at $\alpha=0.40$, $2.67\times$ error); (d) Pitfall~4 single-node MTZ cycle collapse vs.\ acyclic wash-slot / ESPPRC DAG.}
+\label{fig:pitfalls_quant}
+\end{figure}
 
 \begin{table}[htbp]
 \centering

@@ -65,7 +65,7 @@ ba-routing-review/
 │   ├── prisma_screened_corpus.csv         # Audited Wave-1 PRISMA decisions (87 included / 120 excluded)
 │   ├── wave2_enriched_corpus.csv          # Wave-2 multi-API metadata + EuropePMC abstracts + curated verifications
 │   └── bibliometrics/                     # Machine-readable Section 2 tables (temporal, venue, geo, 4-axis joint)
-├── figures/                               # Publication-grade PDF + 300-DPI PNG figures for Section 2
+├── figures/                               # 9 manuscript PDF/PNG figures (fig0..fig7) + Elsevier graphical_abstract.{pdf,png}
 ├── taxonomy/
 │   ├── four_axis_schema.md                # Harmonized 4-axis classification schema (D0-D4, N1-N5, O0-O4, U0-U2)
 │   ├── coding_matrix_template.csv         # Structured extraction template for PRISMA full-text coding
@@ -83,6 +83,7 @@ ba-routing-review/
     ├── screen_prisma_corpus.py            # Deterministic PRISMA screening & Wave-1 taxonomy pipeline
     ├── enrich_wave2_corpus.py             # Multi-API Wave-2 enrichment, Scopus/WoS importer & deep feed matrix builder
     ├── build_section2_bibliometrics.py    # Reproducible Section 2 bibliometric CSV, figure & report generator
+    ├── build_q1_review_figures.py         # Complete Q1 visual suite generator (fig0, fig4..fig7 + Graphical Abstract)
     ├── verify_section3_4_theory.py        # Exact rational counterexample verifier, Table 3.3 builder & manuscript auditor
     ├── build_latex_package.py             # Automated BibTeX (97 DOIs) & 44-row LaTeX table generator
     └── audit_review_manuscript.py         # Strict 13-gate parity auditor (PRISMA, CSVs, Figs, MD, BibTeX, LaTeX PDF)
@@ -94,6 +95,7 @@ ba-routing-review/
 
 ```bash
 python3 scripts/fetch_openalex_corpus.py --out data/openalex_raw_corpus.csv
+/opt/homebrew/opt/python@3.14/bin/python3.14 scripts/build_q1_review_figures.py
 python3 scripts/build_latex_package.py && make -C manuscript/latex
 python3 scripts/audit_review_manuscript.py --strict
 ```

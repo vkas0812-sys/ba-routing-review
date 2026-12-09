@@ -36,7 +36,14 @@ By contrast, reformulating the master problem as a route-based \textbf{Set-Parti
 \subsection{Set-Partitioning, ESPPRC Pricing, Subset-Row Cuts, and Pareto Sweeps}
 \label{sec:algo_bp_pareto}
 
-Table~\ref{tab:algo_blueprint} contrasts compact MILPs against exhaustive route-profile enumeration (\texttt{A2-Profile} + \texttt{TC-Exact}, \texttt{BA-VRP}) and Column Generation with Subset-Row cuts (\texttt{A2-CG-SR}, \texttt{BA-LRP}).
+Table~\ref{tab:algo_blueprint} and Figure~\ref{fig:algo_bp_pareto} contrast compact MILPs against exhaustive route-profile enumeration (\texttt{A2-Profile} + \texttt{TC-Exact}, \texttt{BA-VRP}) and Column Generation with Subset-Row cuts (\texttt{A2-CG-SR}, \texttt{BA-LRP}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig6_algorithmic_bp_pareto.pdf}
+\caption{(a) Distribution of exact vs.\ approximate solution engines across all $65$ primary OR studies; (b) Big-$M$-free Set-Partitioning (\texttt{A2-CG-SR}) decomposition between linear RMP and monotone $D3$ ESPPRC pricing; (c) exact $\varepsilon$-constraint capture of non-convex wash-trigger Pareto points missed by weighted scalarizations.}
+\label{fig:algo_bp_pareto}
+\end{figure}
 
 \begin{table}[htbp]
 \centering

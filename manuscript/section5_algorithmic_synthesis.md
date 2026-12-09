@@ -32,7 +32,9 @@ For standard memoryless routing (`D0`) or additive distance hazards (`D2`), comp
 
 ## 5.3 Decomposition Strategies: Set-Partitioning, ESPPRC Pricing, Subset-Row Cuts, and TC-Exact Dominance
 
-To operationalize route-based exact optimization for `D3 × N3/N4 × O2 × U2b`, four algorithmic building blocks emerge directly from the synthesis of Cross-Domain B&P and recent biosecurity-routing engineering (**Table 5.2**):
+To operationalize route-based exact optimization for `D3 × N3/N4 × O2 × U2b`, four algorithmic building blocks emerge directly from the synthesis of Cross-Domain B&P and recent biosecurity-routing engineering (**Table 5.2** and the architectural synthesis chart below):
+
+![OR Solver Distribution, Big-M-Free Column Generation, and Non-Convex Pareto Frontier](../figures/fig6_algorithmic_bp_pareto.png)
 
 ### Table 5.2 Comparative Architectural Blueprint: Compact MILP vs. Route-Based Column Generation Under `D3` Contamination Memory
 

@@ -28,7 +28,9 @@ Under these hybrid conditions, naïve static visit tiers (`D1`: visiting all Gre
 
 ## 6.3 Seven Open Research Problems (`OP1–OP7`)
 
-Synthesizing the quantitative gaps (`GAP 1–5` from **Section 2.5**), four formal modeling failures (**Section 4**), and emerging-market constraints (**Table 6.1**), **Table 6.2** outlines a structured seven-problem research agenda (`OP1–OP7`) for operations researchers and veterinary modelers.
+Synthesizing the quantitative gaps (`GAP 1–5` from **Section 2.5**), four formal modeling failures (**Section 4**), and emerging-market constraints (**Table 6.1**), the contrast-and-intervention map below and **Table 6.2** outline a structured seven-problem research agenda (`OP1–OP7`) for operations researchers and veterinary modelers.
+
+![Western Bulk-Silo vs. Southeast Asian Hybrid 3F Smallholder Agenda](../figures/fig7_sea_hybrid_3f_agenda.png)
 
 ### Table 6.2 Priority Research Agenda (`OP1–OP7`) for Biosecurity-Aware Routing & Siting
 
