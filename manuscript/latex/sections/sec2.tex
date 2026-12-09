@@ -1,0 +1,103 @@
+\section{PRISMA Methodology and Quantitative Bibliometric Landscape}
+\label{sec:prisma}
+
+\subsection{PRISMA 2020 Search, Deduplication, and Screening Protocol}
+\label{sec:prisma_protocol}
+
+To capture fragmented literature across agricultural operations research, hazardous/infectious-waste routing, and veterinary epidemiology without venue survivorship bias, we executed a systematic review adhering strictly to PRISMA 2020 guidelines \citep{page2021prisma}. Four boolean search streams (\texttt{S1--S4}) were queried programmatically via the OpenAlex REST API (2005--2026), supplemented by manual BibTeX seed harvesting and bidirectional snowballing:
+\begin{itemize}
+\item \textbf{Stream \texttt{S1} (Animal \& Aquaculture Feed VRP/IRP):} Feed mill, livestock feed, and aquafeed routing with multi-compartment, inventory, or location-routing constraints ($n = 25$ raw OpenAlex hits).
+\item \textbf{Stream \texttt{S2} (Livestock, Live-Animal, Milk, \& Agro-Industrial Routing):} Swine, cattle, poultry, dairy milk collection, and veterinary field-service routing ($n = 75$ raw hits).
+\item \textbf{Stream \texttt{S3} (Veterinary Epidemiology \& C\&D Transport Calibration):} Empirical contact networks, fomite transmission, truck washing, cleaning and disinfection, and biosecurity compliance ($n = 42$ raw hits).
+\item \textbf{Stream \texttt{S4} (Cross-Domain Risk, Hazmat, Min-Max, \& Neutrosophic Benchmarks):} Methodological benchmarks featuring bottleneck risk caps, infectious-waste LRP hubs, Branch-and-Price, and SVNS/fuzzy epistemic optimization ($n = 29$ raw hits).
+\end{itemize}
+
+Combining database queries (171 raw records) with curated BibTeX seeds (19 records) and citation snowballing (35 records; 54 external records) yielded 225 gross records. Exact DOI and normalized-title deduplication removed 18 duplicates ($171 + 54 - 18 = 207$ unique records screened). Applying four exclusion rules excluded 120 records: \texttt{EC1} = 35 (non-transport biology/nutrition); \texttt{EC2} = 27 (non-routing agricultural supply/policy without vehicle paths); \texttt{EC3} = 46 (off-domain passenger/urban VRPs lacking infectious risk, feed compartments, or epistemic uncertainty); and \texttt{EC4} = 12 (unverified metadata or late duplicates). Exactly \textbf{87 studies} passed full eligibility screening ($207 - 120 = 87$), partitioned into five analytical roles in Table~\ref{tab:prisma_ledger}.
+
+\begin{table}[htbp]
+\centering
+\caption{PRISMA 2020 screening ledger and corpus partition ($n = 87$).}
+\label{tab:prisma_ledger}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l r l r p{5.0cm}}
+\toprule
+PRISMA Stage / Stream Role & Screened & Breakdown & Included & Function in Taxonomy \& Synthesis \\
+\midrule
+Database queries (\texttt{S1--S4}) & 171 & \texttt{S1}=25, \texttt{S2}=75, \texttt{S3}=42, \texttt{S4}=29 & --- & Algorithmic recall across OR \& veterinary domains \\
+Seed BibTeX + Snowballing & 54 & 19 seeds + 35 snowball & --- & Closes indexing gaps (e.g., \textit{INFORMS J.\ Appl.\ Anal.}) \\
+Deduplicated screened pool & \textbf{207} & $-18$ exact DOI/title duplicates & --- & Wave-1 title/abstract screening corpus \\
+Excluded records (\texttt{EC1--EC4}) & $-120$ & \texttt{EC1}=35, \texttt{EC2}=27, \texttt{EC3}=46, \texttt{EC4}=12 & --- & Deterministic audit logged in PRISMA ledger \\
+\midrule
+Role 1: \texttt{Core\_Feed\_VRP} & --- & Deep-coded 13-study matrix & \textbf{13} (14.9\%) & Animal/fish feed VRP \& IRP (2017--2026) \\
+Role 2: \texttt{Livestock\_Collection\_VRP} & --- & Agricultural MCVRP/collection & \textbf{25} (28.7\%) & Live-animal, milk, \& multi-compartment OR models \\
+Role 3: \texttt{Vet\_Epi\_CD\_Calib} & --- & Fomite \& C\&D calibration & \textbf{18} (20.7\%) & ASF/PRRS/PEDV contact networks \& swab trials \\
+Role 4: \texttt{CrossDomain\_Risk\_Benchmark} & --- & Exact \& fuzzy OR benchmarks & \textbf{27} (31.0\%) & Hazmat, medical-waste LRP, Min-Max, B\&P, SVNS \\
+Role 5: \texttt{Prior\_Review} & --- & Comparative survey positioning & \textbf{4} (4.6\%) & Excluded from primary $n=83$ tallies \\
+\midrule
+\textbf{Primary Quantitative Corpus (1--4)} & --- & 65 OR opt.\ + 18 Vet-Epi & \textbf{83} (95.4\%) & Denominator for all $D \times N \times O \times U$ matrices \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Wave-2 Metadata Provenance and Temporal ASF Acceleration}
+\label{sec:prisma_temporal}
+
+Because several publishers withhold abstracts from OpenAlex, Wave~2 enriched all 87 included records via EuropePMC and verified publisher sources: (i) 67/87 (77.0\%) verbatim API abstracts (63 OpenAlex inverted-index reconstructions plus 4 EuropePMC recoveries: \citealp{galvis2024role,sykes2025identifying,hassanpour2023infectious,sethanan2016differential}); (ii) 3/87 (3.4\%) full-text PDF anchors \citep{galvis2025mitigating,wang2023routing,ghosh2023closed}; and (iii) 17/87 (19.5\%) curated publisher/RePEc secondary notes, with 87/87 (100.0\%) affiliation coverage and 59/87 (67.8\%) Open Access status. Zero synthetic abstracts were generated.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{../../figures/fig1_temporal_asf_surge.pdf}
+\caption{Annual and cumulative publication trajectory across all five corpus streams (2005--2026, $n = 87$), highlighting the 6.93x publication acceleration following the 2018 global African Swine Fever emergence.}
+\label{fig:temporal_surge}
+\end{figure}
+
+Figure~\ref{fig:temporal_surge} quantifies a sharp epidemiological inflection around 2018:
+\begin{itemize}
+\item \textbf{Pre-ASF Era (2005--2017, 13 years):} Only 15 studies appeared (1.15 papers/year; 17.2\% of corpus), led by European deterministic livestock routing \citep{tarantilis2005flexible,claassen2006application,gribkovskaia2006optimization,oppen2007tabu,oppen2010exact,pasha2014hybrid,dechampai2015differential} alongside \citet{rodriguez2014operations}, \citet{talarico2015kdissimilar}, \citet{park2016properties}, \citet{sethanan2016differential}, \citet{branda2017downstream}, \citet{liu2017routing}, \citet{thakur2017modelling}, and \citet{wang2017biobjective}.
+\item \textbf{Post-ASF Era (2018--2026, 9 years):} Volume jumped to 72 studies (8.00 papers/year; 82.8\% of corpus)---a \textbf{6.93x} annual rate increase, with 57 studies (65.5\%) appearing during 2021--2026 and peaking at 13 publications in 2025 \citep{buttayothee2026sustainability,bjelland2025maritime,galvis2025mitigating,feyzli2025sustainable,rowley2025homehealthcare}.
+\end{itemize}
+
+\subsection{Disciplinary Silos, Complete Core Feed Coverage, and Gap Map}
+\label{sec:prisma_silos}
+
+Across publication outlets and domains (Table~\ref{tab:venue_silo} and Figure~\ref{fig:venue_divide}), OR optimization authors and veterinary epidemiologists remain partitioned across non-overlapping journals and incompatible mathematical abstractions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../../figures/fig2_community_venue_divide.pdf}
+\caption{Disciplinary publication divide (OR/IE/CS and Sustainability vs.\ Veterinary \& Animal Science) and regional skew ($n = 87$).}
+\label{fig:venue_divide}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Disciplinary silo between OR optimization and veterinary epidemiology ($n = 87$).}
+\label{tab:venue_silo}
+\scriptsize
+\begin{tabular}{l r r r r r r}
+\toprule
+Venue Domain & Total & $D0$ (None) & $D1$--$D2$ (Static/Dist) & $D3$--$D4$ (Path/C\&D) & Review & $D3/D4$ + Wash \\
+\midrule
+OR / IE / CS & \textbf{56} & 38 & 15 & 1 & 2 & 0 \\
+Veterinary \& Animal Science & \textbf{18} & 5 & 1 & 12 & 0 & 9 \\
+Sustainability \& Multidisciplinary & \textbf{13} & 7 & 4 & 0 & 2 & 0 \\
+\midrule
+\textbf{Total Corpus} & \textbf{87} & \textbf{50} & \textbf{20} & \textbf{13} & \textbf{4} & \textbf{9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three structural conclusions follow directly from Table~\ref{tab:venue_silo} and Figure~\ref{fig:gap_heatmap}:
+\begin{enumerate}
+\item \textbf{The Venue--Dynamics Dichotomy:} Under the harmonized four-axis schema ($D3$ = path-dependent vehicle carryover $\rho \in [0,1]$ with imperfect C\&D $\delta_w > 0$; $D4$ = coupled multi-farm ABM or SIR outbreak dynamics), 12/13 (92.3\%) of all $D3$--$D4$ studies---and 6/6 (100.0\%) of $D3$ vehicle-carryover models plus 9/9 (100.0\%) of $D3$--$D4$ + Wash studies---reside exclusively inside Veterinary \& Animal Science journals, spanning field surveillance, GPS contact graphs, and experimental disinfection trials \citep{thakur2017modelling,sterchi2019pig,gebhardt2021sampling,galvis2022modelling,sykes2022estimating,galvis2024role,martinez2025truck,parker2025evaluation,galvis2025mitigating,sykes2025identifying,urbaniec2025disinfection,bolo2025decontamination}, alongside $D0$/$D2$ veterinary network studies \citep{park2016properties,yoo2021dynamics,yoo2021transmission,prezioso2024network,foroutan2025gis,galvis2026multinetwork}. Meanwhile, 64/65 (98.5\%) OR optimization studies stop at $D0$--$D2$ ($D0=45, D1=2, D2=17$), only 1/65 (\citealp{gamchi2020novel}) couples population-level SIR vaccine demand ($D4, O4$) without C\&D, and \citet{sethanan2016differential} models fixed $D0$ sanitizing fees. Zero OR studies formulate $D3$ vehicle carryover $\rho_{vk} \in [0,1]$ attenuated by $\delta_w \in (0,1)$.
+\item \textbf{Economic Tunnel Vision in \texttt{Core\_Feed\_VRP} ($n = 13$):} All 13 feed-routing papers \citep{branda2017downstream,amiama2018spatial,guitian2019routing,raba2020reactive,tordecilla2021agile,brekke2022fish,raba2022digital,sriwana2022design,celikdin2023fleet,sessomboon2024pickup,bjelland2025maritime,sessomboon2025multi,buttayothee2026sustainability} optimize purely economic objectives ($O0$ = 13/13); 11/13 ignore biosecurity ($D0$), only 2/13 enforce static $D1$ ordering \citep{tordecilla2021agile,raba2022digital}, 0/13 include C\&D stations or $D3$ carryover, and only 3/13 model narrow-road vehicle bans (\texttt{V\_small}). Complementing them, the 25 \texttt{Livestock\_Collection\_VRP} papers span European/Middle-Eastern/Asian dairy, livestock, and agricultural collection networks \citep{tarantilis2005flexible,claassen2006application,gribkovskaia2006optimization,oppen2007tabu,oppen2010exact,pasha2014hybrid,dechampai2015differential,sethanan2016differential,firouzi2018rich,frisk2018route,jabir2020environmental,rahbari2020modeling,louati2021mixed,rahbari2021novel,rinaldi2021vehicle,kasanah2022solving,moonsri2022novel,worasan2022multiproduct,dorcheh2023greenhouse,gheisariha2023scheduling,lpezcastro2023environmental,nunes2023transportation,kasanah2024integration,neroni2025supply,yldrm2026heterogeneous}---yet likewise score $0/25$ on $D3$--$D4$ pathogen carryover. Similarly, the 27 \texttt{CrossDomain\_Risk\_Benchmark} papers furnish essential $O1$--$O3$, $N4$, and $U2$ tools \citep{talarico2015kdissimilar,liu2017routing,wang2017biobjective,bahri2018generic,bula2018biobjective,zhang2018biobjective,gamchi2020novel,jiang2020integrated,sun2020fuzzy,gholamian2021hybridization,hassanpour2021timedependent,szmelterjarosz2021neutrosophic,zhou2021half,govindan2022green,luo2022collaborative,ghosh2023closed,hassanpour2023infectious,wang2023routing,zandieh2023comprehensive,zhang2023routing,liu2024route,qian2024biobjective,cui2025hazardous,feyzli2025sustainable,rowley2025homehealthcare,jiang2026multimodal,liu2026timedependent}, without feed-compartment or livestock C\&D constraints.
+\item \textbf{Empty Intersections in the 4-Axis Gap Matrix ($n = 83$):} Cross-tabulating Figure~\ref{fig:gap_heatmap} reveals five empty cells below the $D2 \mid D3$ frontier: \texttt{GAP~1} ($D3/D4 \times N4$ LRP = 0), \texttt{GAP~2} ($D3 \times$ Exact B\&P = 0, whereas \citealp{gamchi2020novel} is non-C\&D $D4$ vaccine SIR-VRP), \texttt{GAP~3} ($D3/D4 \times N5$ 2E-hubs = 0), \texttt{GAP~4*} ($D3/D4 \times U1$ OR optimization = 0 vs.\ 8 Vet-Epi simulations), and \texttt{GAP~5} ($D3/D4 \times U2a$--$U2c$ = 0, including $D3 \times O2 \times U2$ = 0).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../../figures/fig3_four_axis_gap_heatmap.pdf}
+\caption{Empirical four-axis community gap heatmap ($n = 83$ primary studies), isolating the structural void below the $D2 \mid D3$ epidemiological frontier (\texttt{GAP~1--5}).}
+\label{fig:gap_heatmap}
+\end{figure}
