@@ -28,7 +28,9 @@ Under these hybrid conditions, naïve static visit tiers (`D1`: visiting all Gre
 
 ## 6.3 Seven Open Research Problems (`OP1–OP7`)
 
-Synthesizing the quantitative gaps (`GAP 1–5` from **Section 2.5**), four formal modeling failures (**Section 4**), and emerging-market constraints (**Table 6.1**), **Table 6.2** outlines a structured seven-problem research agenda (`OP1–OP7`) for operations researchers and veterinary modelers.
+Synthesizing the quantitative gaps (`GAP 1–5` from **Section 2.5**), four formal modeling failures (**Section 4**), and emerging-market constraints (**Table 6.1**), the contrast-and-intervention map below and **Table 6.2** outline a structured seven-problem research agenda (`OP1–OP7`) for operations researchers and veterinary modelers.
+
+![Western Bulk-Silo vs. Southeast Asian Hybrid 3F Smallholder Agenda](../figures/fig7_sea_hybrid_3f_agenda.png)
 
 ### Table 6.2 Priority Research Agenda (`OP1–OP7`) for Biosecurity-Aware Routing & Siting
 
@@ -44,6 +46,16 @@ Synthesizing the quantitative gaps (`GAP 1–5` from **Section 2.5**), four form
 
 ---
 
-## 6.4 Concluding Synthesis
+## 6.4 Quantitative Policy Tradeoff Simulation on Hybrid 3F–Smallholder Networks
+
+To quantify the economic and biosecurity tradeoffs of `OP1–OP4` prior to full empirical deployment, **Figure 27** evaluates Equations `(3.1)–(3.3)` and `O2` bottleneck risk across a canonical 10-node Southeast Asian hybrid `3F + Smallholder` cluster (`1` feed mill, `1` `GGP` nucleus with $\nu = 100, s = 0$, `2` `GP/PS` multipliers with $\nu = 40, s = 0.05$, `6` `V_small`-restricted smallholder farms with $\nu = 10, s_{\text{SH}} \in [0.20, 0.90]$, `1` candidate C&D station $\delta_w = 0.08$, and `1` perimeter bag-transfer hub) under four intervention regimes:
+- **Failure of Cost-Only (`P0`) and Cross-Shift Static Order (`P1`) at $s_{\text{SH}} = 0.60$:** Minimizing routing spend alone (`P0`, `Cost = 100`) yields severe nucleus exposure (`GGP = 69.14`, `GP = 30.24`), whereas imposing static `D1` clean-to-dirty visit order without intermediate C&D resets (`P1`, `Cost = 126`) still transmits cross-shift fomite carryover to `GGP` nuclei (`56.16`) and `GP/PS` sites (`20.22`).
+- **Fixed C&D `BA-VRP` (`P2`) vs. Perimeter Bag-Transfer `2E-BA-LRP` (`P3`):** Adding endogenous route-based C&D (`P2`, `OP1`, `Cost = 148`) slashes `GGP` arrival risk by **`90.3%`** (`69.14 -> 6.74`) and `GP/PS` risk by `94.3%` (`30.24 -> 1.73`). However, Panel (b) proves that once smallholder background prevalence exceeds $s_{\text{SH}} > 0.33$, even washed direct-entry trucks under `P2` exceed a strict nucleus tolerance cap ($\varepsilon = 5.0$). Only two-echelon perimeter bag-transfer cross-docking paired with C&D siting (`P3`, `OP2 + OP4`, `Cost = 164`) structurally decouples the `3F` breeding pyramid from village fomite buildup (`GGP = 0.36`, `-99.5%` vs. `P0`, completely invariant to $s_{\text{SH}} \in [0.20, 0.90]$).
+
+![Quantitative Policy Tradeoff Simulation on SEA Hybrid 3F-Smallholder Cluster](../figures/fig27_sea_policy_intervention_simulation.png)
+
+---
+
+## 6.5 Concluding Synthesis
 
 This systematic review demonstrates that transport-mediated epidemic control in livestock and feed supply chains is no longer constrained primarily by computing hardware—it is constrained by a **structural translation gap**. Veterinary scientists already quantify imperfect C&D attenuation and fomite transmission paths (`D3–D4`), while operations researchers already master multi-compartment routing, Column Generation, Subset-Row cuts, Min-Max $\varepsilon$-constraint optimization, and neutrosophic uncertainty (`N1–N5`, `O1–O2`, `U2`). By uniting both fields under a single `D × N × O × U` algebraic grammar, proving and repairing four subtle formulation pitfalls that invalidate naïve MILPs, and anchoring future algorithm design (`OP1–OP7`) to the infrastructural realities of emerging livestock economies, the research community can finally transform mathematical vehicle routing into an actionable frontline barrier against transboundary animal disease.

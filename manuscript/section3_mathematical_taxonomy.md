@@ -82,6 +82,8 @@ Axis 2 captures depot multiplicity and intermediate facility decisions (`N1 = 45
 - **`N4` — Endogenous Location-Routing (`15/83`: `15` OR, `0` Vet):** Jointly selects which stations/hubs $w \in \mathcal{W}$ to build or activate ($y_w \in \{0,1\}$, annualized capital cost $f_w y_w$) and routes vehicles through open facilities (`rahbari2021novel`, `hassanpour2023infectious`, `feyzli2025sustainable`, `jiang2026multimodal`). In `ba_lrp_target`, replacing $\bar{y}_w$ in (3.4) with binary $y_w$ yields an aggregate linking cut $\sum_{r \in \mathcal{R}} b_{wr} \lambda_r \le \kappa_w y_w$, whose LP relaxation suffers severe fractional weakness ($y_w^{\text{LP}} = b/\kappa_w \ll 1$) unless tightened by **disaggregated single-route/farm-station variable upper bounds** and **zero-state Subset-Row inequalities**.
 - **`N5` — Multi-Echelon Closed-Loop Reverse Networks (`2/83`: `2` OR, `0` Vet):** Synchronizes forward product/supply distribution and reverse waste recovery/remanufacturing across $4$–$5$ facility layers (`gholamian2021hybridization`, `ghosh2023closed`), typically formulated as large-scale multi-objective MILPs without path-level biosecurity states.
 
+![Geometric Network Echelons and Continuous D3 Trajectory](../figures/fig4_network_d3_trajectory.png)
+
 ---
 
 ## 3.3 Axis 3 — Risk Functional & Multi-Objective Structure (`O0–O4`)
@@ -178,3 +180,27 @@ Reading Table 3.3 vertically exposes why no single prior stream resolves biosecu
 - **Stream 4** supplies the algorithmic building blocks needed to bridge the gap—exact `O2` Min–Max $\varepsilon$-constraint formulations (`talarico2015kdissimilar`, `wang2017biobjective`, `zhang2018biobjective`, `wang2023routing`), Branch-and-Price LRP (`hassanpour2023infectious`), and Neutrosophic/Fuzzy `U2` operators (`ghosh2023closed`, `sun2020fuzzy`, `bahri2018generic`)—but lacks `D3` path-dependent contamination state and C&D wash-revisit dynamics.
 
 Transferring Stream 4 exact decomposition into Stream 1/2 `D3` biosecurity without falling into structural formulation errors is nontrivial: naive combinations trigger the four mathematical pitfalls dissected in Section 4.
+
+---
+
+## 3.6 Multi-Era Taxonomic Shift, Feature Orthogonality, Core Feed KPIs, and Alluvial Flow
+
+Stratifying the `83` primary studies across three historical eras—Pre-ASF (`2005–2017`, `n = 14`), ASF Shock (`2018–2021`, `n = 25`), and Recent (`2022–2026`, `n = 44`)—reveals how optimization architectures evolved asymmetrically after the 2018 ASF panzootic (**Figure 16**):
+- **Network Complexity Grew Faster Than Contamination Memory:** Multi-depot and C&D-eligible network tiers surged—`N3` climbed from `7.1%` (`1/14`) and `4.0%` (`1/25`) to `22.7%` (`10/44`) in `2022–2026`, while `N4` location-routing climbed from `7.1%` to `20.0%–20.5%` (`N1` fell from `78.6%` to `38.6%`). Yet on Axis 1, `D3` path-dependent carryover stagnated near `7%` (`7.1% -> 8.0% -> 6.8%`, `100%` inside veterinary venues), while `D4` veterinary outbreak simulation expanded (`0% -> 4.0% -> 13.6%`).
+- **Peak-Risk Regression & Uncertainty Expansion:** While stochastic optimization (`U1`) rose from `8.0%` (`2018–2021`) to `27.3%` (`12/44` in `2022–2026`) and fuzzy/neutrosophic models (`U2`) reached `9.1%–16.0%`, Axis 3 `O2` Min–Max bottleneck objectives actually *contracted* in relative share (`14.3% -> 8.0% -> 2.3%`) as recent studies reverted toward additive `O1` exposure sums (`0% -> 16.0% -> 20.5%`), magnifying susceptibility to **Pitfall 1** catastrophe masking.
+
+![Four-Axis Temporal Evolution Across Pre-ASF, ASF-Shock, and Recent Eras](../figures/fig16_temporal_4axis_evolution.png)
+
+A `6 × 6` pairwise co-occurrence and Jaccard audit over the `83` primary studies (**Figure 17**) formalizes the operational isolation of biosecurity constraints:
+- **Structural Zero Intersections (`C&D` Isolated):** Out of `10` studies incorporating wash stops (`cd_wash = yes`), **`0/10` co-occur with Multi-Depot (`MD ∩ C&D = 0`)**, **`0/10` co-occur with Time Windows (`TW ∩ C&D = 0`)**, **`0/10` co-occur with Split Delivery (`SD ∩ C&D = 0`)**, and only `1/10` co-occurs with `MC` (as non-pathogen cost in `sethanan2016differential`). Across the `42` flagship entries in Table 3.3, narrow-road `V_small` vehicle bans (`3/33` OR) and `C&D` (`6/9` Vet-Epi) exhibit `0%` overlap (`V_small ∩ C&D = 0`).
+- **Strictly Nested OR Feature Clusters:** By contrast, OR routing capabilities cluster strongly (`MD ∩ HF = 11`, Jaccard `28%`; `HF ∩ TW = 11`, Jaccard `24%`; `MC ⊆ HF` at `8/8 = 100%`).
+
+![Constraint Co-Occurrence Matrix and Target Requirement Gap](../figures/fig17_constraint_cooccurrence_matrix.png)
+
+Zooming into all `13` `Core_Feed_VRP` papers (`2017–2026`; **Figure 18**) exposes the sharp gap between economic KPI success and biosecurity blindness: five studies quantify substantial `O0` cost or mileage reductions (`sriwana2022design` `-49.85%` cost / `-40.04%` mileage, `sessomboon2025multi` `-38.1%`, `branda2017downstream` `-30.0%` distance with vessel fill-rate lifted `60% -> 95%`, `buttayothee2026sustainability` `-22.64%` spend, `sessomboon2024pickup` `-18.5%`), yet across all `13` feed-VRP models, C&D stations (`0/13`) and dynamic pathogen state (`0/13`) are uniformly absent.
+
+![Core Feed VRP 13-Study Empirical KPIs and Capability Matrix](../figures/fig18_core_feed_13_deep_synthesis.png)
+
+Finally, tracing every primary study across all five structural dimensions via an alluvial ribbon diagram (**Figure 19**) renders the main thesis visual in one glance: OR streams (`65`) flow predominantly along `(D0/D2 -> N1/N4 -> O0/O1 -> U0/U1)`, veterinary studies (`18`) flow along `(D3/D4 -> N3/N1 -> O4 -> U0/U1)`, and the target synthesis corridor **`(OR -> D3 -> N3/N4 -> O2 -> U2b)` remains completely unpopulated (`0/83`)**.
+
+![Multi-Axis Alluvial Ribbon Flow Across All 83 Primary Studies](../figures/fig19_four_axis_alluvial_ribbons.png)

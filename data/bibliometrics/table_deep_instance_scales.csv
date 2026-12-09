@@ -1,0 +1,15 @@
+citekey,year,study_role,exact_or_approx,nodes_numeric,scale_note,solver_group
+galvis2024role,2024,Vet_Epi_CD_Calib,approx,6363,"6,363 swine farms / 823 vehicles",Vet Simulation
+prezioso2024network,2024,Vet_Epi_CD_Calib,N/A,455,"455 farms, 320,001 trips",Vet Surveillance
+raba2022digital,2022,Core_Feed_VRP,approx,325,325 bins (ES/UK/SE),Heuristic/Sim
+branda2017downstream,2017,Core_Feed_VRP,approx,300,"300 fish farms, 3 depots",Heuristic/Sim
+wang2023routing,2023,CrossDomain_Risk_Benchmark,both,101,12 Solomon instances (11-101 nodes),Hybrid Exact+Approx
+bula2018biobjective,2018,CrossDomain_Risk_Benchmark,approx,100,20 benchmarks (up to 100 cust.),Heuristic/Sim
+galvis2026multinetwork,2026,Vet_Epi_CD_Calib,N/A,50,50 farms + multi-network,Vet Simulation
+martinez2025truck,2025,Vet_Epi_CD_Calib,approx,45,"45 swine sites, 7 trucks",Vet Simulation
+govindan2022green,2022,CrossDomain_Risk_Benchmark,exact,19,19 nodes (6 hosp+13 facilities),Exact
+szmelterjarosz2021neutrosophic,2021,CrossDomain_Risk_Benchmark,exact,19,19 hospital/CLSC nodes,Exact
+kasanah2022solving,2022,Livestock_Collection_VRP,approx,16,16 poultry customers,Heuristic/Sim
+ghosh2023closed,2023,CrossDomain_Risk_Benchmark,approx,15,15 nodes (8 src+2 TS+5 plants),Heuristic/Sim
+parker2025evaluation,2025,Vet_Epi_CD_Calib,N/A,3,"3 C&D sites (2,004 swabs)",Vet Field Trial
+foroutan2025gis,2025,Vet_Epi_CD_Calib,exact,2,2 O-D pairs (Oklahoma),Exact GIS

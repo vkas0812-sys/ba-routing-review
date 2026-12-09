@@ -1,0 +1,88 @@
+citekey,year,study_role,venue_domain,cited_by_count,citation_velocity,referenced_works_count,axis1
+govindan2022green,2022,CrossDomain_Risk_Benchmark,Sustainability & Multidisciplinary,136,27.2,43,D0
+ostermeier2020multicompartment,2020,Prior_Review,OR / IE / CS,108,15.429,87,N/A (Review)
+hassanpour2023infectious,2023,CrossDomain_Risk_Benchmark,OR / IE / CS,53,13.25,42,D0
+szmelterjarosz2021neutrosophic,2021,CrossDomain_Risk_Benchmark,Sustainability & Multidisciplinary,68,11.333,60,D0
+wang2023routing,2023,CrossDomain_Risk_Benchmark,OR / IE / CS,41,10.25,48,D2
+galvis2024role,2024,Vet_Epi_CD_Calib,Veterinary & Animal Science,28,9.333,61,D4
+galvis2022modelling,2022,Vet_Epi_CD_Calib,Veterinary & Animal Science,46,9.2,60,D4
+yoo2021transmission,2021,Vet_Epi_CD_Calib,Veterinary & Animal Science,54,9.0,19,D0
+zandieh2023comprehensive,2023,CrossDomain_Risk_Benchmark,OR / IE / CS,36,9.0,85,D2
+bula2018biobjective,2018,CrossDomain_Risk_Benchmark,Sustainability & Multidisciplinary,79,8.778,25,D2
+sethanan2016differential,2016,Livestock_Collection_VRP,OR / IE / CS,96,8.727,37,D0
+ghosh2023closed,2023,CrossDomain_Risk_Benchmark,OR / IE / CS,34,8.5,36,D0
+gamchi2020novel,2020,CrossDomain_Risk_Benchmark,OR / IE / CS,58,8.286,51,D4
+luo2022collaborative,2022,CrossDomain_Risk_Benchmark,Sustainability & Multidisciplinary,41,8.2,59,D0
+louati2021mixed,2021,Livestock_Collection_VRP,OR / IE / CS,47,7.833,29,D0
+sykes2022estimating,2022,Vet_Epi_CD_Calib,Veterinary & Animal Science,38,7.6,82,D4
+parker2025evaluation,2025,Vet_Epi_CD_Calib,Veterinary & Animal Science,14,7.0,24,D3
+hassanpour2021timedependent,2021,CrossDomain_Risk_Benchmark,Sustainability & Multidisciplinary,41,6.833,44,D2
+raba2022digital,2022,Core_Feed_VRP,OR / IE / CS,33,6.6,21,D1
+liu2024route,2024,CrossDomain_Risk_Benchmark,OR / IE / CS,19,6.333,68,D2
+wang2017biobjective,2017,CrossDomain_Risk_Benchmark,OR / IE / CS,60,6.0,47,D2
+dechampai2015differential,2015,Livestock_Collection_VRP,OR / IE / CS,68,5.667,32,D0
+oppen2010exact,2010,Livestock_Collection_VRP,OR / IE / CS,96,5.647,14,D0
+jiang2020integrated,2020,CrossDomain_Risk_Benchmark,OR / IE / CS,39,5.571,50,D2
+cui2025hazardous,2025,CrossDomain_Risk_Benchmark,OR / IE / CS,11,5.5,38,D2
+martinez2025truck,2025,Vet_Epi_CD_Calib,Veterinary & Animal Science,11,5.5,37,D4
+bahri2018generic,2018,CrossDomain_Risk_Benchmark,OR / IE / CS,48,5.333,42,D0
+gebhardt2021sampling,2021,Vet_Epi_CD_Calib,Veterinary & Animal Science,31,5.167,29,D3
+yoo2021dynamics,2021,Vet_Epi_CD_Calib,Veterinary & Animal Science,31,5.167,30,D0
+rodriguez2014operations,2014,Prior_Review,OR / IE / CS,65,5.0,69,N/A (Review)
+rahbari2021novel,2021,Livestock_Collection_VRP,OR / IE / CS,30,5.0,63,D0
+zhang2018biobjective,2018,CrossDomain_Risk_Benchmark,OR / IE / CS,44,4.889,46,D2
+rahbari2020modeling,2020,Livestock_Collection_VRP,OR / IE / CS,34,4.857,44,D0
+gholamian2021hybridization,2021,CrossDomain_Risk_Benchmark,OR / IE / CS,29,4.833,80,D0
+tarantilis2005flexible,2005,Livestock_Collection_VRP,OR / IE / CS,105,4.773,22,D0
+moonsri2022novel,2022,Livestock_Collection_VRP,Sustainability & Multidisciplinary,23,4.6,55,D0
+oppen2007tabu,2007,Livestock_Collection_VRP,OR / IE / CS,91,4.55,17,D0
+zhou2021half,2021,CrossDomain_Risk_Benchmark,OR / IE / CS,27,4.5,36,D2
+talarico2015kdissimilar,2015,CrossDomain_Risk_Benchmark,OR / IE / CS,49,4.083,32,D2
+sun2020fuzzy,2020,CrossDomain_Risk_Benchmark,OR / IE / CS,28,4.0,45,D2
+galvis2025mitigating,2025,Vet_Epi_CD_Calib,Veterinary & Animal Science,8,4.0,48,D4
+sterchi2019pig,2019,Vet_Epi_CD_Calib,Veterinary & Animal Science,31,3.875,34,D3
+raba2020reactive,2020,Core_Feed_VRP,OR / IE / CS,27,3.857,76,D0
+jabir2020environmental,2020,Livestock_Collection_VRP,OR / IE / CS,25,3.571,82,D0
+frisk2018route,2018,Livestock_Collection_VRP,Sustainability & Multidisciplinary,32,3.556,54,D0
+claassen2006application,2006,Livestock_Collection_VRP,OR / IE / CS,71,3.381,13,D0
+gribkovskaia2006optimization,2006,Livestock_Collection_VRP,OR / IE / CS,63,3.0,11,D0
+brekke2022fish,2022,Core_Feed_VRP,OR / IE / CS,15,3.0,41,D0
+dorcheh2023greenhouse,2023,Livestock_Collection_VRP,OR / IE / CS,12,3.0,74,D0
+zhang2023routing,2023,CrossDomain_Risk_Benchmark,OR / IE / CS,12,3.0,29,D2
+sykes2025identifying,2025,Vet_Epi_CD_Calib,Veterinary & Animal Science,6,3.0,82,D4
+worasan2022multiproduct,2022,Livestock_Collection_VRP,OR / IE / CS,13,2.6,41,D0
+lpezcastro2023environmental,2023,Livestock_Collection_VRP,OR / IE / CS,9,2.25,59,D0
+neroni2025supply,2025,Livestock_Collection_VRP,OR / IE / CS,4,2.0,113,D0
+sessomboon2025multi,2025,Core_Feed_VRP,OR / IE / CS,4,2.0,48,D0
+bublik2026optimisation,2026,Prior_Review,Sustainability & Multidisciplinary,2,2.0,100,N/A (Review)
+gheisariha2023scheduling,2023,Livestock_Collection_VRP,OR / IE / CS,7,1.75,41,D0
+kasanah2022solving,2022,Livestock_Collection_VRP,OR / IE / CS,8,1.6,17,D0
+urbaniec2025disinfection,2025,Vet_Epi_CD_Calib,Veterinary & Animal Science,3,1.5,23,D3
+guitian2019routing,2019,Core_Feed_VRP,OR / IE / CS,11,1.375,29,D0
+rinaldi2021vehicle,2021,Livestock_Collection_VRP,OR / IE / CS,8,1.333,44,D0
+thakur2017modelling,2017,Vet_Epi_CD_Calib,Veterinary & Animal Science,13,1.3,37,D3
+prezioso2024network,2024,Vet_Epi_CD_Calib,Veterinary & Animal Science,3,1.0,44,D0
+feyzli2025sustainable,2025,CrossDomain_Risk_Benchmark,Sustainability & Multidisciplinary,2,1.0,46,D2
+foroutan2025gis,2025,Vet_Epi_CD_Calib,Veterinary & Animal Science,2,1.0,52,D2
+rowley2025homehealthcare,2025,CrossDomain_Risk_Benchmark,OR / IE / CS,2,1.0,20,D0
+buttayothee2026sustainability,2026,Core_Feed_VRP,Sustainability & Multidisciplinary,1,1.0,64,D0
+liu2026timedependent,2026,CrossDomain_Risk_Benchmark,Sustainability & Multidisciplinary,1,1.0,19,D2
+tordecilla2021agile,2021,Core_Feed_VRP,OR / IE / CS,5,0.833,22,D1
+cislaghi2023live,2023,Prior_Review,Sustainability & Multidisciplinary,3,0.75,35,N/A (Review)
+pasha2014hybrid,2014,Livestock_Collection_VRP,OR / IE / CS,9,0.692,16,D0
+qian2024biobjective,2024,CrossDomain_Risk_Benchmark,OR / IE / CS,2,0.667,14,D0
+celikdin2023fleet,2023,Core_Feed_VRP,OR / IE / CS,2,0.5,29,D0
+sriwana2022design,2022,Core_Feed_VRP,OR / IE / CS,2,0.4,4,D0
+firouzi2018rich,2018,Livestock_Collection_VRP,OR / IE / CS,3,0.333,0,D0
+kasanah2024integration,2024,Livestock_Collection_VRP,OR / IE / CS,1,0.333,33,D0
+park2016properties,2016,Vet_Epi_CD_Calib,Veterinary & Animal Science,3,0.273,0,D0
+liu2017routing,2017,CrossDomain_Risk_Benchmark,OR / IE / CS,1,0.1,3,D2
+galvis2026multinetwork,2026,Vet_Epi_CD_Calib,Veterinary & Animal Science,0,0.0,52,D0
+jiang2026multimodal,2026,CrossDomain_Risk_Benchmark,OR / IE / CS,0,0.0,72,D2
+yldrm2026heterogeneous,2026,Livestock_Collection_VRP,OR / IE / CS,0,0.0,10,D0
+bjelland2025maritime,2025,Core_Feed_VRP,OR / IE / CS,0,0.0,31,D0
+bolo2025decontamination,2025,Vet_Epi_CD_Calib,Veterinary & Animal Science,0,0.0,39,D3
+sessomboon2024pickup,2024,Core_Feed_VRP,Sustainability & Multidisciplinary,0,0.0,22,D0
+nunes2023transportation,2023,Livestock_Collection_VRP,OR / IE / CS,0,0.0,0,D0
+amiama2018spatial,2018,Core_Feed_VRP,OR / IE / CS,0,0.0,9,D0
+branda2017downstream,2017,Core_Feed_VRP,OR / IE / CS,0,0.0,27,D0

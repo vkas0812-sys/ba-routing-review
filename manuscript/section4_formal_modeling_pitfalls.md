@@ -158,7 +158,9 @@ Pitfall 4 explains why naive arc-flow MILPs cannot scale to realistic fixed-stat
 
 ## 4.5 Diagnostic Synthesis Across the Four Pitfalls
 
-**Table 4.1** consolidates the four formulation traps, observed numerical failure magnitudes, formal mathematical repairs, and downstream solver impacts bridged to Section 5.
+**Table 4.1** and the 2×2 quantitative proof chart below consolidate the four formulation traps, observed numerical failure magnitudes, formal mathematical repairs, and downstream solver impacts bridged to Section 5.
+
+![Quantitative Counterexamples for Pitfalls 1-4](../figures/fig5_pitfalls_quantitative_proof.png)
 
 ### Table 4.1 — Unified Diagnostic Summary of Structural Modeling Pitfalls
 
@@ -168,3 +170,24 @@ Pitfall 4 explains why naive arc-flow MILPs cannot scale to realistic fixed-stat
 | **2. Green-Farm Washing** | Memoryless reset $\rho = s_j$ or convex average $\theta\rho + (1-\theta)s_j$ | Clean farm reduces apparent $\rho$ by `47.1%` (`0.45`) or `94.1%` (`0.05`) vs. true `0.8575` | Monotone algebraic sum $\rho \oplus s_j = s_j + (1-s_j)\rho$ (Proposition 2) | Restores monotone dominance in ESPPRC dynamic programming; enforces physical C&D necessity |
 | **3. $\alpha$-Cut Sign Reversal** | Applying $U_\alpha(\cdot)$ uniformly to wash efficacy $\tilde{e}_w$ | Naive $\delta = 0.09 \implies 7.20$ risk vs. true $\delta = 0.24 \implies 19.20$ (`2.67x` error) | Dual residual $\tilde{\delta}_w = 1 - \tilde{e}_w$, $U_\alpha(\tilde{\delta}_w) = 1 - L_\alpha(\tilde{e}_w)$ + 3-pt TFN audit (Proposition 3) | Preserves linear reduced-cost pricing under conservative tails without `U2c` nonlinear heuristics |
 | **4. Single-Node MTZ Collapse** | Standard arc-flow MTZ $u_v \ge u_u + 1 - M(1-x_{uv})$ on single $w$ | Revisit walk `w->F2->F3->w` yields contradiction $u_w \ge u_w + 3$ (false infeasibility) | Slot copies $w^{(m)}$ (MILP) or ESPPRC Set-Partitioning columns $b_{wr}$ (Proposition 4) | Motivates transition from weak Big-M arc-flow MILPs to exact Set-Partitioning / Branch-and-Price |
+
+---
+
+## 4.6 Parametric Sensitivity Surfaces, Phase Boundaries, and Formulation Scaling Laws
+
+While Propositions 1–4 isolate single-point counterexamples, routing practitioners require global parameter domains determining where naive approximations break down and how operational parameters govern feasibility:
+- **`D3` Wash-vs-Decay Feasibility Phase Diagram (`Figure 20`):** Solving $R_{\text{GGP}}(\lambda d, \delta_w) = \nu_{\text{GGP}} e^{-\lambda d} \delta_w \rho^{\text{arr}}_w \le \varepsilon$ at $\nu_{\text{GGP}} = 100, \rho^{\text{arr}}_w = 0.85, \varepsilon = 15.0$ partitions the $(\lambda d, \delta_w)$ space along $\delta_w \le 15 / (85 e^{-\lambda d})$. At zero transit bio-decay ($\lambda d = 0$), feasibility enforces $\delta_w \le 15/85 \approx 0.176$, proving that cold-water rinsing ($\delta_w = 0.30$) cannot enter a nucleus farm immediately (`R = 25.5 > 15.0`) unless paired with $\lambda d > 0.53$, whereas standard foaming disinfectant ($\delta_w = 0.10$) and TADD thermal-assisted drying ($\delta_w = 0.02$) remain robust across zero-decay short corridors. Concurrently, Panel (b) confirms that unwashed cumulative contamination $\rho^{(k)} = 1 - (1 - s)^k$ approaches saturation after just `2–4` high-shedding stops ($s \ge 0.50$), confirming that static single-stop rules rapidly lose discriminating power without C&D resets.
+
+![D3 Wash Efficacy vs. Decay Phase Diagram and Unwashed Saturation](../figures/fig20_d3_phase_diagram_wash_decay.png)
+
+- **Parametric Growth of Additive Masking and Green-Farm Washing (`Figure 21`):** Extending Section 4.1 across route lengths $m \in [3, 16]$ and pyramid asymmetry $\nu_{\text{GGP}} / \nu_{\text{fin}} \in [5, 100]$ shows that the masking boundary expands linearly with $m$: longer mixed routes absorb larger `GGP` infection spikes ($3.60\times$ at Section 4.1's $m=4, \nu_{\text{GGP}}/\nu_{\text{fin}}=20$, scaling past $10\times$ for $m \ge 11$) under a smaller additive risk sum. Extending Section 4.2 over convex averaging weights $\theta \in [0, 1]$ and $g \in \{1, 2, 3, 4\}$ clean stops proves that risk underestimation deepens monotonically with $g$ (`-47.5%` illusion at $\theta = 0.5, g = 1$, widening past `-85%` when two or more green farms precede a `GGP` stop at low $\theta$).
+
+![Parametric Sensitivity Domains for Pitfalls 1 and 2](../figures/fig21_pitfall1_pitfall2_parametric_surfaces.png)
+
+- **Epistemic Sign-Reversal Multiplier Surface (`Figure 22`):** Sweeping truth certainty $\alpha \in [0, 1]$ and epistemic disinfection spread $\Delta e_w = e_w^R - e_w^L \in [0.06, 0.44]$ shows that naive right-$\alpha$-cut errors diverge superlinearly in low-$\alpha$, high-indeterminacy corridors (`19.20 vs. 7.20 = 2.67x` at $\alpha = 0.40, \Delta e_w = 0.25$, exceeding `4.0x` when $\Delta e_w \ge 0.35$ and $\alpha \le 0.30$). Panel (b) contrasts `U2a` expected-value blindness (`13.00` independent of $\alpha$, violating $\varepsilon = 16.0$ for all $\alpha < 0.67$) against Proposition 3's monotone dual cut $80 \cdot [1 - L_\alpha(\tilde{e}_w)]$.
+
+![SVNS Epistemic Underestimation Surface and Dual Cut Envelope](../figures/fig22_pitfall3_svns_epistemic_surface.png)
+
+- **Wash-Slot Arc Explosion vs. Set-Partitioning Scaling (`Figure 23`):** Under Proposition 4's repairs, binary arc variables $x_{ij}$ in slot-replicated MILPs grow quadratically as $(n + 1 + |\mathcal{W}|\kappa)(n + |\mathcal{W}|\kappa)$—already `4,970` binary arcs plus $\mathcal{O}(\kappa^2 |\mathcal{W}|^2)$ Big-$M$ wash precedence couplings at $n = 50, |\mathcal{W}| = 5, \kappa = 4$—whereas `A2-CG-SR` Set-Partitioning maintains $\mathcal{O}(n)$ master rows strictly invariant to $\kappa$. Across biosecurity cap $\varepsilon \in (4.5225, 90.0)$, repeated station visits become mandatory and single-node MTZ breaks identically.
+
+![Wash-Slot MILP Scaling vs. Set-Partitioning and MTZ Collapse Regime](../figures/fig23_pitfall4_mtz_vs_bp_scaling.png)

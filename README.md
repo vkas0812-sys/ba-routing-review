@@ -30,11 +30,11 @@
 
 1. **PRISMA 2020 Cross-Community Synthesis (`4` Integrated Streams):** Bridges two disconnected research communities—**Operations Research (VRP/MCVRP/LRP)** and **Veterinary Epidemiology (transport rerouting & imperfect C&D)**—alongside cross-domain transfers from infectious-waste and hazmat routing.
 2. **Unified 4-Axis Mathematical Taxonomy ([`taxonomy/four_axis_schema.md`](taxonomy/four_axis_schema.md)):** Classifies every formulation along:
-   - *Axis 1 — Contamination & Transmission Dynamics:* Static arc-risk vs. continuous path-dependent carryover ($\rho \in [0,1]$, imperfect C&D $\delta_h > 0$).
+   - *Axis 1 — Contamination & Transmission Dynamics:* Static arc-risk vs. continuous path-dependent carryover ($\rho \in [0,1]$, imperfect C&D $\delta_w > 0$).
    - *Axis 2 — Network & Facility Architecture:* Fixed-station VRP ($y_w = \bar{y}$) vs. endogenous C&D / transfer-hub LRP ($y_w \in \{0,1\}$) vs. two-echelon/multi-period networks.
    - *Axis 3 — Risk Functional & Multi-Objective Structure:* Additive ($\sum R$) vs. catastrophe-avoiding bottleneck ($\max R$) vs. joint survival probability ($1 - \prod (1 - p_e)$).
    - *Axis 4 — Uncertainty & Defuzzification Paradigm:* Deterministic vs. epistemic fuzzy/neutrosophic pre-/post-defuzzification vs. stochastic/robust spatial risk.
-3. **Formal Structural Modeling Critique ([`pitfalls/formal_modeling_pitfalls.md`](pitfalls/formal_modeling_pitfalls.md)):** Documents **4 recurring mathematical formulation pitfalls** with explicit counterexamples and formal repairs (sum-vs-max masking, "green-farm washing" non-monotonicity, right $\alpha$-cut sign-reversal on C&D effectiveness vs. residual $\delta_h$, and MTZ subtour breakage under repeated C&D wash visits).
+3. **Formal Structural Modeling Critique ([`pitfalls/formal_modeling_pitfalls.md`](pitfalls/formal_modeling_pitfalls.md)):** Documents **4 recurring mathematical formulation pitfalls** with explicit counterexamples and formal repairs (sum-vs-max masking, "green-farm washing" non-monotonicity, right $\alpha$-cut sign-reversal on C&D effectiveness vs. residual $\delta_w$, and MTZ subtour breakage under repeated C&D wash visits).
 4. **Emerging-Market Biosecurity Research Agenda:** Contrasts Western bulk-silo infrastructure against Southeast Asian / Vietnamese smallholder-and-3F networks (narrow rural road restrictions, bagged + bulk mixed loads, scarce shared C&D stations).
 
 ---
@@ -64,8 +64,8 @@ ba-routing-review/
 │   ├── openalex_raw_corpus.csv            # Wave-1 OpenAlex harvest (n=207 deduplicated records)
 │   ├── prisma_screened_corpus.csv         # Audited Wave-1 PRISMA decisions (87 included / 120 excluded)
 │   ├── wave2_enriched_corpus.csv          # Wave-2 multi-API metadata + EuropePMC abstracts + curated verifications
-│   └── bibliometrics/                     # Machine-readable Section 2 tables (temporal, venue, geo, 4-axis joint)
-├── figures/                               # Publication-grade PDF + 300-DPI PNG figures for Section 2
+│   └── bibliometrics/                     # 18 machine-readable Section 2-6 tables (4 core + 14 deep analytics CSVs)
+├── figures/                               # 28 manuscript Matplotlib PDF/PNG figures (fig0..fig27) + TikZ + graphical_abstract.{pdf,png}
 ├── taxonomy/
 │   ├── four_axis_schema.md                # Harmonized 4-axis classification schema (D0-D4, N1-N5, O0-O4, U0-U2)
 │   ├── coding_matrix_template.csv         # Structured extraction template for PRISMA full-text coding
@@ -83,6 +83,8 @@ ba-routing-review/
     ├── screen_prisma_corpus.py            # Deterministic PRISMA screening & Wave-1 taxonomy pipeline
     ├── enrich_wave2_corpus.py             # Multi-API Wave-2 enrichment, Scopus/WoS importer & deep feed matrix builder
     ├── build_section2_bibliometrics.py    # Reproducible Section 2 bibliometric CSV, figure & report generator
+    ├── build_q1_review_figures.py         # Core Q1 visual suite generator (fig0, fig4..fig7 + Graphical Abstract)
+    ├── build_deep_analytics_20_figures.py # Deep 20-figure & 14-CSV analytical atlas generator (fig8..fig27)
     ├── verify_section3_4_theory.py        # Exact rational counterexample verifier, Table 3.3 builder & manuscript auditor
     ├── build_latex_package.py             # Automated BibTeX (97 DOIs) & 44-row LaTeX table generator
     └── audit_review_manuscript.py         # Strict 13-gate parity auditor (PRISMA, CSVs, Figs, MD, BibTeX, LaTeX PDF)
@@ -94,6 +96,7 @@ ba-routing-review/
 
 ```bash
 python3 scripts/fetch_openalex_corpus.py --out data/openalex_raw_corpus.csv
+/opt/homebrew/opt/python@3.14/bin/python3.14 scripts/build_q1_review_figures.py
 python3 scripts/build_latex_package.py && make -C manuscript/latex
 python3 scripts/audit_review_manuscript.py --strict
 ```

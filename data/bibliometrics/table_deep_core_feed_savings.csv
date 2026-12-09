@@ -1,0 +1,14 @@
+citekey,year,country_case,feed_sector,reported_saving,max_pct_reduction
+branda2017downstream,2017,Norway,Aquaculture Salmon Feed (EWOS),-30% distance; 60% -> 95% vessel fill-rate,30.0
+amiama2018spatial,2018,Spain,Concentrate Livestock Feed,Savings driven mainly by order leveling,0.0
+guitian2019routing,2019,Spain,Cooperative Animal Feed,Validated with GUI on cooperative & simulated data,0.0
+raba2020reactive,2020,Spain,Livestock Silo Feed,Outperforms non-reactive static IRP policies,0.0
+tordecilla2021agile,2021,Spain / Colombia,Swine Feed (Raising Pigs),Outperforms real supply chain cost & distance,0.0
+sriwana2022design,2022,Indonesia,Terrestrial Animal Feed,"-40.04% mileage, -75% time, -49.85% cost",49.85
+raba2022digital,2022,Spain / UK / Sweden,Swine & Dairy Feed,Real-world KPI improvement across ~325 bins,0.0
+brekke2022fish,2022,Norway,Aquaculture Salmon Feed,Near-optimal on small; outperforms MIP on large,0.0
+celikdin2023fleet,2023,Turkey,Terrestrial Livestock Feed,+1.39% ALNS / +0.81% GA / +0.45% SA multi-day gain,0.0
+sessomboon2024pickup,2024,Thailand,Terrestrial Animal Feed (SME),Up to -18.5% vs current practice,18.5
+sessomboon2025multi,2025,Thailand,Terrestrial Animal Feed,-38.1% over current practice; 97.6% toward opt,38.1
+bjelland2025maritime,2025,Norway,Aquaculture Fish Feed,Outperforms MIP on real Norwegian instances,0.0
+buttayothee2026sustainability,2026,Thailand,Terrestrial Animal Feed,-22.64% logistics spend; 98.66% near-optimal,22.64

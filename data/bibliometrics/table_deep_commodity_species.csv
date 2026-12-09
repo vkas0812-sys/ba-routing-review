@@ -1,0 +1,8 @@
+commodity_group,n_studies,D0,D1,D2,D3,D4,MD_pct,HF_pct,MC_pct,TW_pct,CD_pct,SD_pct
+Cross-Domain Hazmat / Medical Waste,27,9,0,17,0,1,22.2,25.9,0.0,25.9,0.0,7.4
+Swine & Pig-Feed Chains,18,5,2,0,5,6,5.6,44.4,16.7,11.1,44.4,0.0
+Dairy & Milk Collection,11,11,0,0,0,0,9.1,54.5,18.2,27.3,9.1,0.0
+Terrestrial Animal Feed,8,8,0,0,0,0,25.0,62.5,12.5,12.5,0.0,25.0
+Cattle & Multi-Species Livestock,8,6,0,1,1,0,25.0,62.5,12.5,50.0,12.5,0.0
+Poultry & Broiler Chains,8,8,0,0,0,0,12.5,12.5,0.0,37.5,0.0,0.0
+Aquaculture / Fish Feed,3,3,0,0,0,0,100.0,100.0,33.3,66.7,0.0,33.3

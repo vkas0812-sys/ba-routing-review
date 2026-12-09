@@ -138,7 +138,14 @@ Summing~\eqref{eq:mtz} around the $L$-arc sub-walk $(w=v_0, \dots, v_L=w)$ teles
 \subsection{Diagnostic Synthesis Across the Four Pitfalls}
 \label{sec:pitfalls_table}
 
-Table~\ref{tab:pitfalls} summarizes all four modeling pitfalls, verified failure magnitudes, closed-form repairs, and algorithmic implications for Section~\ref{sec:algorithms}.
+Table~\ref{tab:pitfalls} and Figure~\ref{fig:pitfalls_quant} consolidate all four modeling pitfalls, verified rational counterexample magnitudes, closed-form repairs, and algorithmic implications for Section~\ref{sec:algorithms}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig5_pitfalls_quantitative_proof.pdf}
+\caption{Quantitative counterexample proofs across all four modeling pitfalls: (a) Pitfall~1 additive masking ($78.156 < 80.00$ hiding a $72.00$ GGP spike); (b) Pitfall~2 non-monotone green-farm washing ($0.45$ / $0.05$ vs.\ repaired $0.8575$ and forced wash $0.13075$); (c) Pitfall~3 right $\alpha$-cut sign reversal ($7.20$ vs.\ $19.20$ at $\alpha=0.40$, $2.67\times$ error); (d) Pitfall~4 single-node MTZ cycle collapse vs.\ acyclic wash-slot / ESPPRC DAG.}
+\label{fig:pitfalls_quant}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
@@ -156,3 +163,38 @@ Pitfall & Naive Pattern & Verified Failure & Formal Repair & Solver Consequence 
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Parametric Sensitivity Surfaces, Phase Boundaries, and Formulation Scaling Laws}
+\label{sec:pitfalls_parametric}
+
+Beyond point counterexamples, four continuous parametric surfaces quantify the operating domains where naive models fail (Figures~\ref{fig:d3_phase}--\ref{fig:pitfall4_scaling}). First, evaluating the $D3$ nucleus-arrival threshold $R_{\mathrm{GGP}}(\lambda d, \delta_w) = \nu_{\mathrm{GGP}} e^{-\lambda d}\delta_w \rho_w^{\mathrm{arr}} \le \varepsilon$ at $\nu_{\mathrm{GGP}} = 100, \rho_w^{\mathrm{arr}} = 0.85, \varepsilon = 15.0$ (Figure~\ref{fig:d3_phase}a) yields a zero-decay wash requirement $\delta_w \le 15/85 \approx 0.176$: cold water ($\delta_w = 0.30$) cannot protect short-haul nucleus arrivals without $\lambda d > 0.53$, whereas standard foaming disinfection ($\delta_w = 0.10$) and TADD ($\delta_w = 0.02$) retain margin; concurrently, unwashed multi-stop contamination $\rho^{(k)} = 1 - (1-s)^k$ saturates within $2\text{--}4$ high-shedding stops (Figure~\ref{fig:d3_phase}b). Second, sweeping route stop count $m \in [3, 16]$ and pyramid ratio $\nu_{\mathrm{GGP}}/\nu_{\mathrm{fin}} \in [5, 100]$ shows the Pitfall~1 masking threshold widens linearly with $m$ (amplifying masked spikes beyond $10\times$ for $m \ge 11$), while Pitfall~2 underestimation deepens with multiple intervening green visits $g$ (Figure~\ref{fig:pitfall12_surfaces}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig20_d3_phase_diagram_wash_decay.pdf}
+\caption{$D3$ wash residual versus transit decay phase boundary ($R_{\mathrm{GGP}} = \varepsilon = 15$) and multi-stop algebraic-sum contamination saturation $\rho^{(k)}$.}
+\label{fig:d3_phase}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig21_pitfall1_pitfall2_parametric_surfaces.pdf}
+\caption{Parametric sensitivity domains of Pitfall~1 additive catastrophe masking across route length $m$ and pyramid vulnerability ratio, and Pitfall~2 green-farm risk underestimation across convex mixing weight $\theta$.}
+\label{fig:pitfall12_surfaces}
+\end{figure}
+
+Third, mapping Pitfall~3 across certainty cut $\alpha \in [0, 1]$ and epistemic disinfection spread $\Delta e_w = e_w^R - e_w^L \in [0.06, 0.44]$ reveals superlinear false feasibility above $4.0\times$ in high-indeterminacy, low-$\alpha$ regimes, while $U2a$ expected-value defuzzification ($13.00$) violates $\varepsilon = 16.0$ throughout $\alpha < 0.67$ (Figure~\ref{fig:pitfall3_surface}). Fourth, scaling Pitfall~4 repairs shows Wash-Slot arc MILPs expand quadratically to $4{,}970$ binary arcs at $n = 50, |\mathcal{W}| = 5, \kappa = 4$, whereas \texttt{A2-CG-SR} maintains $\mathcal{O}(n)$ master rows independent of $\kappa$ across the entire single-node MTZ breakdown interval $\varepsilon \in [4.5225, 90.0)$ (Figure~\ref{fig:pitfall4_scaling}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig22_pitfall3_svns_epistemic_surface.pdf}
+\caption{Epistemic error multiplier surface $R^{\mathrm{true}}/R^{\mathrm{naive}}$ across $(\alpha, \Delta e_w)$ and comparison of $U2a$ expected-value collapse, naive right $\alpha$-cut, and Proposition~3 $U2b$ dual bounds.}
+\label{fig:pitfall3_surface}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig23_pitfall4_mtz_vs_bp_scaling.pdf}
+\caption{Variable growth of Wash-Slot arc-flow MILPs versus $\kappa$-invariant \texttt{A2-CG-SR} Set-Partitioning rows, alongside the single-node MTZ infeasibility window across $\varepsilon$.}
+\label{fig:pitfall4_scaling}
+\end{figure}

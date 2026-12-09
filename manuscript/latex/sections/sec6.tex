@@ -27,7 +27,14 @@ Observability & Dense GPS \& PCR logs \citep{galvis2026multinetwork,galvis2024ro
 \subsection{Seven Open Research Problems (\texttt{OP1--OP7})}
 \label{sec:agenda_ops}
 
-Synthesizing empirical gaps \texttt{GAP~1--5}, formal pitfalls (Section~\ref{sec:pitfalls}), and Southeast Asian constraints (Table~\ref{tab:sea_contrast}), Table~\ref{tab:agenda} defines a structured seven-problem research agenda (\texttt{OP1--OP7}).
+Synthesizing empirical gaps \texttt{GAP~1--5}, formal pitfalls (Section~\ref{sec:pitfalls}), and Southeast Asian constraints (Table~\ref{tab:sea_contrast}), Figure~\ref{fig:sea_agenda} and Table~\ref{tab:agenda} map a structured seven-problem research agenda (\texttt{OP1--OP7}) directly onto emerging-market operational bottlenecks.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig7_sea_hybrid_3f_agenda.pdf}
+\caption{Operational mismatch between Western industrial bulk-silo routing and Southeast Asian hybrid 3F plus smallholder networks, mapping open research frontiers \texttt{OP1--OP7} directly onto physical supply-chain interfaces.}
+\label{fig:sea_agenda}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
@@ -48,6 +55,18 @@ ID & Frontier & Gap Anchor & Core Modeling Challenge & Target Methodology \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Quantitative Policy Tradeoff Simulation on Hybrid 3F--Smallholder Networks}
+\label{sec:agenda_policy_sim}
+
+Evaluating Equations~(1)--(3) and $O2$ bottleneck risk over a canonical 10-node Southeast Asian hybrid \texttt{3F}--smallholder cluster ($1$ feed mill, $1$ \texttt{GGP} nucleus $\nu = 100, s = 0$, $2$ \texttt{GP/PS} multipliers $\nu = 40, s = 0.05$, $6$ \texttt{V\_small}-restricted smallholders $\nu = 10, s_{\mathrm{SH}} \in [0.20, 0.90]$, $1$ C\&D station $\delta_w = 0.08$, and $1$ perimeter bag-transfer hub) quantifies why operational interventions must co-evolve with biosecurity dynamics (Figure~\ref{fig:sea_policy_sim}). At baseline shedding $s_{\mathrm{SH}} = 0.60$, economic cost minimization (\texttt{P0}, $\text{Cost}=100$) triggers severe nucleus risk ($\mathrm{GGP}=69.14$, $\mathrm{GP}=30.24$), while static $D1$ ordering without C\&D resets (\texttt{P1}, $\text{Cost}=126$) still passes $\mathrm{GGP}=56.16$ across shifts. Enforcing $D3$ path-dependent C\&D inside \texttt{BA-VRP} (\texttt{P2}, \texttt{OP1}, $\text{Cost}=148$) cuts nucleus arrival risk by $90.3\%$ ($6.74$), yet once village shedding exceeds $s_{\mathrm{SH}} > 0.33$, direct-entry trucks breach a strict cap $\varepsilon = 5.0$. Combining endogenous C\&D siting with two-echelon perimeter bag-transfer cross-docking (\texttt{P3}, \texttt{OP2}+\texttt{OP4}, $\text{Cost}=164$) structurally isolates the nucleus ($\mathrm{GGP}=0.36$, $-99.5\%$ relative to \texttt{P0}) independently of endemic prevalence.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig27_sea_policy_intervention_simulation.pdf}
+\caption{Exact tier-specific arrival risk versus logistics cost across four hybrid \texttt{3F}--smallholder policies ($s_{\mathrm{SH}} = 0.60, \delta_w = 0.08$) and outbreak prevalence sensitivity across $s_{\mathrm{SH}} \in [0.20, 0.90]$.}
+\label{fig:sea_policy_sim}
+\end{figure}
 
 \subsection{Concluding Synthesis}
 \label{sec:agenda_conclusion}

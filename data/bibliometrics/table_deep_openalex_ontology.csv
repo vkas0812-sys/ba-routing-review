@@ -1,0 +1,88 @@
+citekey,study_role,openalex_field,openalex_subfield,primary_topic,axis1_dynamics
+bublik2026optimisation,Prior_Review,Social Sciences,Transportation,Logistics and Infrastructure Analysis,N/A (Review)
+buttayothee2026sustainability,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+galvis2026multinetwork,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D0
+jiang2026multimodal,CrossDomain_Risk_Benchmark,Engineering,"Safety, Risk, Reliability and Quality",Risk and Safety Analysis,D2
+liu2026timedependent,CrossDomain_Risk_Benchmark,Engineering,"Safety, Risk, Reliability and Quality",Risk and Safety Analysis,D2
+yldrm2026heterogeneous,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+bjelland2025maritime,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+bolo2025decontamination,Vet_Epi_CD_Calib,Engineering,Electrical and Electronic Engineering,Aerosol Filtration and Electrostatic Precipitation,D3
+cui2025hazardous,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+feyzli2025sustainable,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+foroutan2025gis,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D2
+galvis2025mitigating,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D4
+martinez2025truck,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D4
+neroni2025supply,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+parker2025evaluation,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D3
+rowley2025homehealthcare,CrossDomain_Risk_Benchmark,"Business, Management and Accounting",Strategy and Management,Sustainable Supply Chain Management,D0
+sessomboon2025multi,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+sykes2025identifying,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D4
+urbaniec2025disinfection,Vet_Epi_CD_Calib,Medicine,Microbiology (medical),Antibiotic Resistance in Bacteria,D3
+galvis2024role,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D4
+kasanah2024integration,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+liu2024route,CrossDomain_Risk_Benchmark,Engineering,"Safety, Risk, Reliability and Quality",Risk and Safety Analysis,D2
+prezioso2024network,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D0
+qian2024biobjective,CrossDomain_Risk_Benchmark,Medicine,"Public Health, Environmental and Occupational Health",Healthcare and Environmental Waste Management,D0
+sessomboon2024pickup,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+celikdin2023fleet,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+cislaghi2023live,Prior_Review,Agricultural and Biological Sciences,Food Science,Food Supply Chain Traceability,N/A (Review)
+dorcheh2023greenhouse,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+gheisariha2023scheduling,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+ghosh2023closed,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+hassanpour2023infectious,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+lpezcastro2023environmental,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+nunes2023transportation,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+wang2023routing,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+zandieh2023comprehensive,CrossDomain_Risk_Benchmark,Engineering,"Safety, Risk, Reliability and Quality",Risk and Safety Analysis,D2
+zhang2023routing,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+brekke2022fish,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+galvis2022modelling,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D4
+govindan2022green,CrossDomain_Risk_Benchmark,Medicine,"Public Health, Environmental and Occupational Health",Healthcare and Environmental Waste Management,D0
+kasanah2022solving,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+luo2022collaborative,CrossDomain_Risk_Benchmark,Medicine,"Public Health, Environmental and Occupational Health",Healthcare and Environmental Waste Management,D0
+moonsri2022novel,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+raba2022digital,Core_Feed_VRP,Decision Sciences,Management Science and Operations Research,Supply Chain and Inventory Management,D1
+sriwana2022design,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+sykes2022estimating,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D4
+worasan2022multiproduct,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+gebhardt2021sampling,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D3
+gholamian2021hybridization,CrossDomain_Risk_Benchmark,"Business, Management and Accounting",Strategy and Management,Sustainable Supply Chain Management,D0
+hassanpour2021timedependent,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+louati2021mixed,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+rahbari2021novel,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+rinaldi2021vehicle,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+szmelterjarosz2021neutrosophic,CrossDomain_Risk_Benchmark,"Business, Management and Accounting",Strategy and Management,Sustainable Supply Chain Management,D0
+tordecilla2021agile,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D1
+yoo2021dynamics,Vet_Epi_CD_Calib,Medicine,Epidemiology,Influenza Virus Research Studies,D0
+yoo2021transmission,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D0
+zhou2021half,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+gamchi2020novel,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D4
+jabir2020environmental,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+jiang2020integrated,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+ostermeier2020multicompartment,Prior_Review,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,N/A (Review)
+raba2020reactive,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+rahbari2020modeling,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+sun2020fuzzy,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+guitian2019routing,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+sterchi2019pig,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D3
+amiama2018spatial,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+bahri2018generic,CrossDomain_Risk_Benchmark,Computer Science,Computational Theory and Mathematics,Advanced Multi-Objective Optimization Algorithms,D0
+bula2018biobjective,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+firouzi2018rich,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+frisk2018route,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+zhang2018biobjective,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+branda2017downstream,Core_Feed_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+liu2017routing,CrossDomain_Risk_Benchmark,Engineering,"Safety, Risk, Reliability and Quality",Risk and Safety Analysis,D2
+thakur2017modelling,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D3
+wang2017biobjective,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+park2016properties,Vet_Epi_CD_Calib,Agricultural and Biological Sciences,Animal Science and Zoology,Animal Disease Management and Epidemiology,D0
+sethanan2016differential,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+dechampai2015differential,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+talarico2015kdissimilar,CrossDomain_Risk_Benchmark,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D2
+pasha2014hybrid,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+rodriguez2014operations,Prior_Review,Agricultural and Biological Sciences,Animal Science and Zoology,Livestock Farming and Management,N/A (Review)
+oppen2010exact,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+oppen2007tabu,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+claassen2006application,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+gribkovskaia2006optimization,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
+tarantilis2005flexible,Livestock_Collection_VRP,Engineering,Industrial and Manufacturing Engineering,Vehicle Routing Optimization Methods,D0
