@@ -53,6 +53,8 @@ Any solver minimizing `O1` strictly rejects the uniformly safe plan $P_{\text{sa
 >
 > *Proof.* Part (i) follows directly by choosing $\varepsilon = \Omega(P_{\text{safe}}) = 20.00$: then $\max_j R_j(P_{\text{safe}}) = 20.00 \le \varepsilon$, whereas $R_{F_2}(P_{\text{mask}}) = 72.00 > \varepsilon$. Part (ii) is established constructively by the 4-farm instance above, where $Z_{\text{risk}}^{\text{sum}}(P_{\text{mask}}) = 78.156 < 80.00 = Z_{\text{risk}}^{\text{sum}}(P_{\text{safe}})$ while $\Omega(P_{\text{mask}}) = 72.00$. $\square$
 
+*Remark (Mitigating "Tyranny of the Max" via Lexicographic Tie-Breaking).* A pure Min–Max objective `O2` guards against single-arc catastrophes but can become indifferent among non-bottleneck legs whenever one unavoidable red-farm transition pins $\Omega$: for instance, two plans with peaks $35.0$ and remaining legs $(1, 1, 1)$ versus $(34.9, 34.9, 34.9)$ share identical $\Omega = 35.0$ despite sharply different cumulative outbreak probabilities $1 - \prod_e (1 - p_e)$. In deployment, `O2` should therefore serve as the primary catastrophe ceiling ($\Omega \le \varepsilon$), optionally coupled with a small lexicographic secondary term $\epsilon_{\text{lex}} \sum_j R_j$ (or log-survival $-\sum_e \ln(1 - p_e)$) to compress residual tail risk across non-bottleneck legs.
+
 ### Algorithmic Implications
 Only `5/83` primary studies (`talarico2015kdissimilar`, `wang2017biobjective`, `zhang2018biobjective`, `gholamian2021hybridization`, `wang2023routing`) enforce `O2` minimax risk. Beyond preventing catastrophe masking, `O2` enables **exact label pruning inside ESPPRC pricing** (`ba_vrp_target`, `ba_lrp_target`): any partial route reaching $R_j(\rho^{\text{arr}}_j) > \varepsilon$ is pruned immediately without waiting for downstream compensation, whereas additive `O1` requires Big-M coupling or weak weighted sums (`wang2023routing`) that suffer $\theta$-scaling distortion on non-convex Pareto frontiers.
 
@@ -65,7 +67,7 @@ When translating contamination from static arc risk (`D2`) to sequential routes,
 1. **Memoryless Last-Node Reset:** $\rho^{\text{dep}}_j = s_j$ (truck inherits the health tier of the most recent farm).
 2. **Convex-Combination / Exponential Moving Average:** $\rho^{\text{dep}}_j = \theta\, \rho^{\text{arr}}_j + (1 - \theta)\, s_j$ with $\theta \in (0, 1)$, mimicking mixing or dilution across stops.
 
-Both forms fail fundamental physical monotonicity whenever a dirty truck visits a clean ("green") farm with $s_j < \rho^{\text{arr}}_j$.
+Both forms fail fundamental physical monotonicity whenever a dirty truck visits a clean ("green") farm with $s_j < \rho^{\text{arr}}_j$. A closely related static-model variant—**direct-arc depot-ban laundering**—forbids only direct returns $x_{i,0} = 0$ from high-risk farms $i \in \mathcal{F}_{\text{high}}$ to depot $0$, allowing a contaminated truck to return unwashed simply by inserting a clean farm ($0 \to F_{\text{red}} \to F_{\text{green}} \to 0$) unless an inductive binary dirty-state flag $z_k \in \{0,1\}$ propagates across non-wash stops (machine-checked in `ba-vrp` Lean 4 Theorems 3–4).
 
 ### Worked Numerical Counterexample (Verified in `verify_section3_4_theory.py`)
 Consider $1$ truck ($\lambda = 0$) starting at depot $0$ with path choices to serve Red Farm $F_1$ ($s_1 = 0.85$), Green Farm $F_2$ ($s_2 = 0.05$, $\nu_2 = 10$), and high-value GGP Sow Farm $F_3$ ($s_3 = 0$, $\nu_3 = 100$) under bottleneck cap $\varepsilon = 50.0$. A physical C&D station $w$ offers $\delta_w = 0.10$ ($90\%$ pathogen removal) at detour cost $+15$.
@@ -86,7 +88,7 @@ Consider $1$ truck ($\lambda = 0$) starting at depot $0$ with path choices to se
 > *Proof.* For (i), $\rho^{\text{dep}}_j - \rho^{\text{arr}}_j = (1-\theta)(s_j - \rho^{\text{arr}}_j) < 0$ since $1-\theta > 0$ and $s_j < \rho^{\text{arr}}_j$. For (ii), $\rho^{\text{dep}}_j - \rho^{\text{arr}}_j = s_j(1 - \rho^{\text{arr}}_j) \ge 0$, $\rho^{\text{dep}}_j - s_j = \rho^{\text{arr}}_j(1 - s_j) \ge 0$, and $1 - \rho^{\text{dep}}_j = (1 - s_j)(1 - \rho^{\text{arr}}_j) \ge 0$. $\square$
 
 ### Algorithmic Implications
-Because $\rho^{\text{dep}}_j$ is non-decreasing across every farm stop, contamination forms a valid **monotone ESPPRC resource** (`desrochers`-style label dominance): if partial path $P_1$ dominates $P_2$ at node $v$ on cost, time, visited set, and arrival load $\rho^{\text{arr}}(P_1) \le \rho^{\text{arr}}(P_2)$, dominance persists safely through all shared clean and dirty suffixes. Non-monotone convex averaging breaks dominance validity in label-setting algorithms whenever downstream decay or clean visits invert relative load rankings.
+Because $\rho^{\text{dep}}_j$ is non-decreasing across every farm stop, contamination forms a valid **monotone ESPPRC resource** (Desrochers-style label dominance): if partial path $P_1$ dominates $P_2$ at node $v$ on cost, time, visited set, and arrival load $\rho^{\text{arr}}(P_1) \le \rho^{\text{arr}}(P_2)$, dominance persists safely through all shared clean and dirty suffixes. Non-monotone convex averaging breaks dominance validity in label-setting algorithms whenever downstream decay or clean visits invert relative load rankings.
 
 ---
 
@@ -124,15 +126,15 @@ $$u_v \ge u_u + 1 - M(1 - x_{uv}) \qquad \forall (u, v) \in (\mathcal{F} \cup \m
 with $t_v \ge t_u + \text{serv}_u + \tau_{uv} - M(1 - x_{uv})$ tracking arrival timestamps on every vertex $v \in \mathcal{F} \cup \mathcal{W}$. Whenever each C&D station $w \in \mathcal{W}$ is modeled as a **single graph vertex**, both in-degree $\le 1$ and MTZ ordering implicitly assume every intermediate facility can be visited **at most once across a route—or at most once globally**.
 
 ### Worked Numerical Counterexample (Verified in `verify_section3_4_theory.py`)
-Consider $1$ truck ($\lambda = 0$) serving $4$ farms with strict time windows (`solomon1987`-style scheduling, unit travel/service duration $= 1$ per leg/stop) and a single provincial C&D wash station $w$ ($\delta_w = 0.05$, peak farm risk cap $\varepsilon = 10.0$):
+Consider $1$ truck ($\lambda = 0$) serving $4$ farms with strict time windows (`solomon1987`-style scheduling: uniform travel time $\tau_{uv} = 1$ on every arc, farm service time $\text{serv}_f = 0$, and C&D wash duration $\text{serv}_w = 1$ at station $w$) and a single provincial C&D wash station $w$ ($\delta_w = 0.05$, peak farm risk cap $\varepsilon = 10.0$):
 - Red Farm $F_1$: $TW = [1, 2]$, $s_1 = 0.90$, $\nu_1 = 5$
 - Clean Farm $F_2$: $TW = [4, 5]$, $s_2 = 0.00$, $\nu_2 = 100$
-- Red Farm $F_3$: $TW = [6, 7]$, $s_3 = 0.90$, $\nu_3 = 5$
-- Clean Farm $F_4$: $TW = [9, 10]$, $s_4 = 0.00$, $\nu_4 = 100$
+- Red Farm $F_3$: $TW = [5, 6]$, $s_3 = 0.90$, $\nu_3 = 5$
+- Clean Farm $F_4$: $TW = [8, 9]$, $s_4 = 0.00$, $\nu_4 = 100$
 
 Check the **unique biosecure schedule** visiting shared C&D station $w$ twice within the same shift:
 $$r^* = (0 \to F_1 \to w \to F_2 \to F_3 \to w \to F_4 \to 0).$$
-1. **Temporal Feasibility:** Depart $0$ at $t=0 \implies t_{F_1}=1$ (depart $2$), arrive $w$ at $t=3$? With travel $=1$ and service $=0$ or integer stop index $u$ incrementing by $+1$ per visit (exact unit leg+service timestamps: $t_{F_1}=1 \to t_{w,1}=2$, depart $w$ at $3 \to t_{F_2}=4$, depart $5 \to t_{F_3}=6 \to t_{w,2}=7$, depart $8 \to t_{F_4}=9 \in [9,10]$): **every time window is satisfied!**
+1. **Temporal Feasibility:** Departing depot $0$ at $t_0 = 0$ with uniform travel $\tau_{uv} = 1$, $\text{serv}_f = 0$, and $\text{serv}_w = 1$ gives exact timestamps $t_{F_1} = 1 \in [1, 2] \to t_{w,1} = 2$ (wash $+1$, depart $3$) $\to t_{F_2} = 4 \in [4, 5] \to t_{F_3} = 5 \in [5, 6] \to t_{w,2} = 6$ (wash $+1$, depart $7$) $\to t_{F_4} = 8 \in [8, 9] \to t_{\text{end}} = 9$: **every time window is satisfied!**
 2. **Contamination & Peak Risk Feasibility:**
    - First wash $w$: $\rho^{\text{dep}}_{w,1} = 0.05(0.90) = 0.045 \implies R_{F_2} = 100(0.045) = \mathbf{4.50} \le 10.0$.
    - Red farm $F_3$: $\rho^{\text{dep}}_{F_3} = 0.90 + (1 - 0.90)(0.045) = \mathbf{0.9045}$.

@@ -225,23 +225,24 @@ def verify_pitfall_counterexamples() -> dict:
     rho_arr_4 = decay * rho_arr_3               # 0.5832 (s3=0)
 
     r_mask = [
-        Fraction(0),
         nu[1] * Fraction(0),
         nu[2] * rho_arr_2,
         nu[3] * rho_arr_3,
         nu[4] * rho_arr_4,
     ]
+    assert len(r_mask) == 4
     sum_mask = sum(r_mask)
     omega_mask = max(r_mask)
 
     r_safe = [Fraction(20), Fraction(20), Fraction(20), Fraction(20)]
+    assert len(r_safe) == 4
     sum_safe = sum(r_safe)
     omega_safe = max(r_safe)
 
     assert rho_arr_2 == Fraction(18, 25)        # 0.72
-    assert r_mask[2] == Fraction(72)            # 72.00
-    assert r_mask[3] == Fraction(81, 25)        # 3.24
-    assert r_mask[4] == Fraction(729, 250)      # 2.916
+    assert r_mask[1] == Fraction(72)            # 72.00 (F2 GGP spike)
+    assert r_mask[2] == Fraction(81, 25)        # 3.24 (F3)
+    assert r_mask[3] == Fraction(729, 250)      # 2.916 (F4)
     assert sum_mask == Fraction(19539, 250)     # 78.156
     assert sum_mask < sum_safe                  # 78.156 < 80.00 (additive picks masked tour!)
     assert omega_mask == Fraction(72)
@@ -314,8 +315,19 @@ def verify_pitfall_counterexamples() -> dict:
 
     # ------------------------------------------------------------------
     # Pitfall 4: Single-Node MTZ Collapse Under Repeated C&D Visits
-    # Schedule: 0 -> F1(t=1) -> w(arr=2,dep=3) -> F2(t=4,dep=5) -> F3(t=6) -> w(arr=7,dep=8) -> F4(t=9) -> 0
+    # Uniform travel=1, farm service=0, wash service=1:
+    # 0(t=0) -> F1(t=1 in [1,2]) -> w(arr=2,dep=3) -> F2(t=4 in [4,5])
+    #        -> F3(t=5 in [5,6]) -> w(arr=6,dep=7) -> F4(t=8 in [8,9]) -> 0(t=9)
     # ------------------------------------------------------------------
+    t_f1 = 0 + 1
+    t_w1_arr, t_w1_dep = t_f1 + 1, t_f1 + 2
+    t_f2 = t_w1_dep + 1
+    t_f3 = t_f2 + 1
+    t_w2_arr, t_w2_dep = t_f3 + 1, t_f3 + 2
+    t_f4 = t_w2_dep + 1
+    t_end = t_f4 + 1
+    assert (t_f1, t_w1_arr, t_w1_dep, t_f2, t_f3, t_w2_arr, t_w2_dep, t_f4, t_end) == (1, 2, 3, 4, 5, 6, 7, 8, 9)
+    assert 1 <= t_f1 <= 2 and 4 <= t_f2 <= 5 and 5 <= t_f3 <= 6 and 8 <= t_f4 <= 9
     delta_4 = Fraction(1, 20)   # 0.05
     s_r1, s_r3 = Fraction(9, 10), Fraction(9, 10)
     eps_4 = Fraction(10)

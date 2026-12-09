@@ -50,6 +50,7 @@ where $p_{ij}$ is an incident or aerosol dispersion rate and $\text{Pop}_{ij}$ i
 ### Tier `D3` — Path-Dependent Vehicle Carryover & Imperfect C&D (`6/83` primary: **`0` OR**, `6` Vet)
 Tier `D3` tracks cumulative vehicle surface contamination $\rho \in [0, 1]$ along an ordered vehicle sequence $r = (v_0, v_1, \dots, v_m, v_{m+1})$ with depot $v_0 = v_{m+1} \in \mathcal{D}$. After leaving node $i$ with departure load $\rho^{\text{dep}}_i$, pathogen decay during transit of distance $d_{ij}$ (or duration $\tau_{ij}$) yields arrival load:
 $$\rho^{\text{arr}}_j = e^{-\lambda d_{ij}}\, \rho^{\text{dep}}_i, \qquad \lambda \ge 0. \tag{3.1}$$
+*(Physically, viral inactivation on vehicle surfaces depends primarily on elapsed transit time $\tau_{ij}$, ambient temperature, and UV exposure; distance-based decay $e^{-\lambda d_{ij}}$ represents the standard constant-speed operational approximation.)*
 Risk incurred at farm $j \in \mathcal{F}$ depends jointly on incoming vehicle load and farm vulnerability:
 $$R_j\bigl(\rho^{\text{arr}}_j\bigr) = \nu_j\, \phi\bigl(\rho^{\text{arr}}_j\bigr), \quad \text{typically linear } R_j = \nu_j \rho^{\text{arr}}_j. \tag{3.2}$$
 Upon servicing farm $j$ (with shedding intensity $s_j \in [0,1]$) or undergoing cleaning and disinfection at station $w \in \mathcal{W}$ (with residual contamination fraction $\delta_w = 1 - e_w \in [0,1)$), the departure load updates via a **hybrid algebraic-sum / multiplicative attenuation operator**:
@@ -173,7 +174,7 @@ Crucially, the $8$ `U2` studies split into three mathematically distinct uncerta
 ### Cross-Stream Synthesis
 Reading Table 3.3 vertically exposes why no single prior stream resolves biosecure livestock feed logistics:
 - **Streams 1 & 2** contribute domain-faithful routing richness (`MD`, `HF`, `MC`, `TW`, `V_small` road access, and exact Column Generation in `oppen2010exact`), yet `38/38` studies remain stuck at `D0` (`36`) or static `D1` (`2`) with economic objective `O0`.
-- **Stream 3** establishes the empirical necessity and parameter calibration of `D3`/`D4` carryover and imperfect C&D (`\delta_w > 0`), yet relies on ex-post network descriptives and stochastic simulation rather than exact optimization.
+- **Stream 3** establishes the empirical necessity and parameter calibration of `D3`/`D4` carryover and imperfect C&D ($\delta_w > 0$), yet relies on ex-post network descriptives and stochastic simulation rather than exact optimization.
 - **Stream 4** supplies the algorithmic building blocks needed to bridge the gap—exact `O2` Min–Max $\varepsilon$-constraint formulations (`talarico2015kdissimilar`, `wang2017biobjective`, `zhang2018biobjective`, `wang2023routing`), Branch-and-Price LRP (`hassanpour2023infectious`), and Neutrosophic/Fuzzy `U2` operators (`ghosh2023closed`, `sun2020fuzzy`, `bahri2018generic`)—but lacks `D3` path-dependent contamination state and C&D wash-revisit dynamics.
 
 Transferring Stream 4 exact decomposition into Stream 1/2 `D3` biosecurity without falling into structural formulation errors is nontrivial: naive combinations trigger the four mathematical pitfalls dissected in Section 4.
