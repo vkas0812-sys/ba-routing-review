@@ -52,7 +52,9 @@ ba-routing-review/
 │   └── prisma_wave1_report.md             # Wave-1 PRISMA accounting, Mermaid flow diagram & Wave-2 checklist
 ├── manuscript/
 │   ├── outline.md                         # 6-section Q1 Review & Tutorial manuscript blueprint
-│   └── section2_bibliometrics_report.md   # Wave-2 enrichment audit, ASF surge, OR-vs-Vet silo & 4-axis gap report
+│   ├── section2_bibliometrics_report.md   # Wave-2 enrichment audit, ASF surge, OR-vs-Vet silo & 4-axis gap report
+│   ├── section3_mathematical_taxonomy.md  # Section 3 unified notation, 4-axis mathematical derivations & 44-row master table
+│   └── section4_formal_modeling_pitfalls.md # Section 4 formal critique: 4 structural pitfalls, counterexamples & proofs
 ├── data/
 │   ├── openalex_raw_corpus.csv            # Wave-1 OpenAlex harvest (n=207 deduplicated records)
 │   ├── prisma_screened_corpus.csv         # Audited Wave-1 PRISMA decisions (87 included / 120 excluded)
@@ -60,20 +62,22 @@ ba-routing-review/
 │   └── bibliometrics/                     # Machine-readable Section 2 tables (temporal, venue, geo, 4-axis joint)
 ├── figures/                               # Publication-grade PDF + 300-DPI PNG figures for Section 2
 ├── taxonomy/
-│   ├── four_axis_schema.md                # Unified 4-axis mathematical classification framework
+│   ├── four_axis_schema.md                # Harmonized 4-axis classification schema (D0-D4, N1-N5, O0-O4, U0-U2)
 │   ├── coding_matrix_template.csv         # Structured extraction template for PRISMA full-text coding
 │   ├── wave1_coded_studies.csv            # Frozen Wave-1 baseline taxonomy coding (n=87)
 │   ├── wave2_coded_studies.csv            # Enriched Wave-2 taxonomy coding (n=87)
-│   └── core_feed_vrp_deep_matrix.csv      # Deep 26-column synthesis of 13 Core Animal/Fish Feed VRP studies
+│   ├── core_feed_vrp_deep_matrix.csv      # Deep 26-column synthesis of 13 Core Animal/Fish Feed VRP studies
+│   └── master_classification_table.csv    # 44-row flagship cross-stream table + BA-VRP / BA-LRP targets
 ├── pitfalls/
-│   └── formal_modeling_pitfalls.md        # 4 formal formulation pitfalls, counterexamples & repairs
+│   └── formal_modeling_pitfalls.md        # 4 formal formulation pitfalls summary & Lean 4 reference index
 ├── references/
 │   └── seed_references.bib                # Verified-DOI seed bibliography (prior reviews + 4 streams)
 └── scripts/
     ├── fetch_openalex_corpus.py           # Reproducible OpenAlex PRISMA corpus harvester & deduplicator
     ├── screen_prisma_corpus.py            # Deterministic PRISMA screening & Wave-1 taxonomy pipeline
     ├── enrich_wave2_corpus.py             # Multi-API Wave-2 enrichment, Scopus/WoS importer & deep feed matrix builder
-    └── build_section2_bibliometrics.py    # Reproducible Section 2 bibliometric CSV, figure & report generator
+    ├── build_section2_bibliometrics.py    # Reproducible Section 2 bibliometric CSV, figure & report generator
+    └── verify_section3_4_theory.py        # Exact rational counterexample verifier, Table 3.3 builder & manuscript auditor
 ```
 
 ---
