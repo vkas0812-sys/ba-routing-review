@@ -1,2 +1,73 @@
-# ba-routing-review
-Theoretical Review &amp; Taxonomy Paper — Biosecurity-Aware Vehicle Routing and Location-Routing in Livestock &amp; Animal-Feed Supply Chains (PRISMA 2020, 4-Axis Mathematical Taxonomy &amp; Formal Modeling Pitfalls)
+# Biosecurity-Aware Vehicle Routing and Location-Routing in Livestock & Animal-Feed Supply Chains
+
+> **Theoretical Review & Mathematical Taxonomy Repository** — *Biosecurity-Aware Vehicle Routing and Location-Routing in Livestock and Animal-Feed Supply Chains: A Systematic Review, Unified Mathematical Taxonomy, and Structural Modeling Critique*  
+> **Author:** Vương Khả Anh Sơn (`vkas0812-sys`, IEM-IU, VNU-HCMC)  
+> **Keywords:** `biosecurity-aware vehicle routing`; `location-routing problem`; `livestock supply chain`; `animal-feed distribution`; `contamination dynamics`; `systematic review`
+
+| Companion Ecosystem | Role & Scope |
+| :--- | :--- |
+| **`vkas0812-sys/ba-routing-review` (This Repo — Review Paper)** | PRISMA 2020 systematic review (`100–130+` peer-reviewed studies across 4 integrated streams), **Unified 4-Axis Mathematical Taxonomy**, **4 Formal Formulation Pitfalls** (backed by machine-checked counterexamples), algorithmic synthesis, and an emerging-market biosecurity research agenda. |
+| **`vkas0812-sys/ba-vrp` (Paper 1 & M.Eng. Thesis)** | Fixed-Station Biosecurity-Aware VRP ($y_w = \bar{y}$), continuous contamination memory $\rho \in [0,1]$, SVNS $\to$ TFN $\to$ right $\alpha$-cut + ex-post TFN spread audit, exact zero-MILP **`A2-Profile`**, 64-bit **`A2-Beam-VRP`**, and 22 Lean 4 theorems. |
+| **`vkas0812-sys/ba-lrp` (Paper 2 Extension)** | Endogenous C&D Location-Routing Problem ($y_w \in \{0,1\}$), persistent-pool Column Generation with zero-state 3-farm Subset-Row cuts (**`A2-CG-SR`**), Exact Branch-and-Price, and **`A2-CG-Beam`**. |
+| **`vkas0812-sys/ba-vrp-thesis` (Original Archive)** | Original combined monorepo preserving full git history of both phases. |
+
+---
+
+## Target Q1 Venues & Positioning Against Prior Reviews
+
+**Primary Target Journals:** *Computers and Electronics in Agriculture* (Elsevier, Q1), *European Journal of Operational Research* (Elsevier, Q1), *Annals of Operations Research* (Springer), *Agricultural Systems* (Elsevier, Q1).
+
+| Prior Review | Venue & Year | DOI | Scope & Remaining Gap Closed by This Review |
+| :--- | :--- | :--- | :--- |
+| **Rodríguez, Plà, & Faulin** | *Annals of Operations Research* (2014) | [10.1007/s10479-013-1465-6](https://doi.org/10.1007/s10479-013-1465-6) | OR models across the pork supply chain — over 12 years old; predates the global 2018–2026 ASF pandemic wave and modern exact C&D/ESPPRC routing. |
+| **Ostermeier et al.** | *European Journal of Operational Research* (2021) | [10.1016/j.ejor.2020.11.009](https://doi.org/10.1016/j.ejor.2020.11.009) | Authoritative MCVRP survey treating animal feed as one application alongside fuel/waste; no quantitative biosecurity dynamics, no C&D stations, no LRP. |
+| **Cislaghi et al.** | *Rev. Adm. UFSM* (2023) | [10.5902/1983465973406](https://doi.org/10.5902/1983465973406) | Live-animal transport review focused on animal welfare and sustainability; lacks mathematical VRP/LRP optimization formulations and exact solver taxonomy. |
+| **Bublik & Hess** | *Agricultural Economics* (2026) | [10.17221/76/2025-AGRICECON](https://doi.org/10.17221/76/2025-AGRICECON) | Broad 63-paper survey of general agricultural logistics (harvesting, crops, produce); omits animal-feed biosecurity, pathogen carryover, and C&D location-routing. |
+
+---
+
+## Core Theoretical Contributions
+
+1. **PRISMA 2020 Cross-Community Synthesis (`4` Integrated Streams):** Bridges two disconnected research communities—**Operations Research (VRP/MCVRP/LRP)** and **Veterinary Epidemiology (transport rerouting & imperfect C&D)**—alongside cross-domain transfers from infectious-waste and hazmat routing.
+2. **Unified 4-Axis Mathematical Taxonomy ([`taxonomy/four_axis_schema.md`](taxonomy/four_axis_schema.md)):** Classifies every formulation along:
+   - *Axis 1 — Contamination & Transmission Dynamics:* Static arc-risk vs. continuous path-dependent carryover ($\rho \in [0,1]$, imperfect C&D $\delta_h > 0$).
+   - *Axis 2 — Network & Facility Architecture:* Fixed-station VRP ($y_w = \bar{y}$) vs. endogenous C&D / transfer-hub LRP ($y_w \in \{0,1\}$) vs. two-echelon/multi-period networks.
+   - *Axis 3 — Risk Functional & Multi-Objective Structure:* Additive ($\sum R$) vs. catastrophe-avoiding bottleneck ($\max R$) vs. joint survival probability ($1 - \prod (1 - p_e)$).
+   - *Axis 4 — Uncertainty & Defuzzification Paradigm:* Deterministic vs. epistemic fuzzy/neutrosophic pre-/post-defuzzification vs. stochastic/robust spatial risk.
+3. **Formal Structural Modeling Critique ([`pitfalls/formal_modeling_pitfalls.md`](pitfalls/formal_modeling_pitfalls.md)):** Documents **4 recurring mathematical formulation pitfalls** with explicit counterexamples and formal repairs (sum-vs-max masking, "green-farm washing" non-monotonicity, right $\alpha$-cut sign-reversal on C&D effectiveness vs. residual $\delta_h$, and MTZ subtour breakage under repeated C&D wash visits).
+4. **Emerging-Market Biosecurity Research Agenda:** Contrasts Western bulk-silo infrastructure against Southeast Asian / Vietnamese smallholder-and-3F networks (narrow rural road restrictions, bagged + bulk mixed loads, scarce shared C&D stations).
+
+---
+
+## Repository Architecture
+
+```text
+ba-routing-review/
+├── README.md                              # Overview, companion ecosystem, positioning
+├── AGENTS.md                              # Agent workflow, PR-only & citation integrity rules
+├── AI_POLICY.md                           # Transparency & human authorship policy
+├── .github/PULL_REQUEST_TEMPLATE.md       # Standardized PR checklist & AI disclosure
+├── protocol/
+│   └── prisma_protocol.md                 # PRISMA 2020 RQs, Boolean strings (Scopus/WoS/OpenAlex), IC/EC
+├── manuscript/
+│   └── outline.md                         # 6-section Q1 Review & Tutorial manuscript blueprint
+├── taxonomy/
+│   ├── four_axis_schema.md                # Unified 4-axis mathematical classification framework
+│   └── coding_matrix_template.csv         # Structured extraction matrix for PRISMA full-text coding
+├── pitfalls/
+│   └── formal_modeling_pitfalls.md        # 4 formal formulation pitfalls, counterexamples & repairs
+├── references/
+│   └── seed_references.bib                # Verified-DOI seed bibliography (prior reviews + 4 streams)
+└── scripts/
+    └── fetch_openalex_corpus.py           # Reproducible OpenAlex PRISMA corpus harvester & deduplicator
+```
+
+---
+
+## Quick Start — Harvest Initial OpenAlex PRISMA Corpus
+
+```bash
+python3 scripts/fetch_openalex_corpus.py --out data/openalex_raw_corpus.csv
+```
+
+All changes follow the **PR-only, human-merge-only** workflow defined in [`AGENTS.md`](AGENTS.md).
