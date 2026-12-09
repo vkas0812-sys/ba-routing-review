@@ -77,3 +77,29 @@ tightens integer gaps when tracked via non-robust parity state bits inside ESPPR
 \label{sec:algo_verify}
 
 Embedding rational counterexamples in automated regression scripts (\texttt{verify\_\allowbreak section3\_\allowbreak 4\_\allowbreak theory.py}) alongside Lean~4 formal invariance proofs ensures $\rho \in [0,1]$, $\alpha$-cut antitone duality, and acyclic wash-layer properties hold unconditionally before solver engineering begins.
+
+\subsection{Empirical Instance-Scale Ceilings, Method-Family Evolution, and Polyhedral Pricing Mechanics}
+\label{sec:algo_scales_families}
+
+Stratifying explicit dataset sizes reported across the $83$ primary studies confirms a sharp tractability ceiling for compact formulations alongside widespread scale-reporting omissions (Figure~\ref{fig:instance_scales}). Among $14$ corpus records stating unambiguous node or site totals, pure exact OR benchmarks cluster at $2\text{--}19$ nodes \citep{govindan2022green,szmelterjarosz2021neutrosophic} and hybrid exact+metaheuristic benchmarks hit MILP cutoffs near $20\text{--}55$ vertices within adapted Solomon $11\text{--}101$ testbeds \citep{wang2023routing}, whereas metaheuristics and simheuristics scale to $100\text{--}325$ nodes \citep{bula2018biobjective,branda2017downstream,raba2022digital} and veterinary network models cover $455\text{--}6{,}363$ swine farms \citep{prezioso2024network,galvis2024role}. Fully $57/83$ studies omit vertex counts in abstracts, underscoring \texttt{OP7}. Across all $65$ OR papers segmented into eight method families (Figure~\ref{fig:algo_families}), \texttt{Compact MILP} ($20$), \texttt{Exact $\varepsilon$-Constraint/AUGMECON} ($15$), and \texttt{Swarm/Physics} ($11$) dominate while \texttt{Exact B\&P/Column Gen.} appears in only $2/65$ studies \citep{oppen2010exact,hassanpour2023infectious}---and all eight families record $0$ models at $D3$. Geometrically (Figure~\ref{fig:espprc_polyhedral}), rank-1 \texttt{SR(S)} inequalities~\eqref{eq:sr_cut} slice off fractional 3-farm vertices ($0.5+0.5+0.5=1.5 > 1$) in \texttt{A2-CG-SR}, while nested Proposition~2 $\rho$-dominance, $O2$ cap fathoming ($\nu_j \rho_j^{\mathrm{arr}} > \varepsilon$), and \texttt{TC-Exact} compartment dominance prune exponential ESPPRC states as $\varepsilon$ tightens.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig24_instance_scale_vs_solver_ceiling.pdf}
+\caption{Empirical network scale versus solver regime across explicit numeric corpus anchors ($n = 14$ verified scales) and abstract scale-reporting transparency ($n = 83$).}
+\label{fig:instance_scales}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig25_algorithm_family_evolution_matrix.pdf}
+\caption{Adoption of eight algorithmic method families across eras and co-occurrence against contamination dynamics ($D0$--$D4$) and risk objectives ($O0$--$O3$) ($n = 65$ OR studies).}
+\label{fig:algo_families}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig26_espprc_dominance_and_sr_polyhedral.pdf}
+\caption{Polyhedral Chv\'atal--Gomory Subset-Row separation on a fractional 3-farm triplet cycle and nested ESPPRC pricing dominance under tightening bottleneck risk cap $\varepsilon$.}
+\label{fig:espprc_polyhedral}
+\end{figure}

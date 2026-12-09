@@ -111,3 +111,86 @@ Three structural conclusions follow directly from Table~\ref{tab:venue_silo} and
 \caption{Empirical four-axis community gap heatmap ($n = 83$ primary studies), isolating the structural void below the $D2 \mid D3$ epidemiological frontier (\texttt{GAP~1--5}).}
 \label{fig:gap_heatmap}
 \end{figure}
+
+\subsection{Stream-Level PRISMA Attrition, Citation Velocity, and Open-Access Provenance}
+\label{sec:prisma_attrition_velocity}
+
+Auditing why records enter or exit each search stream exposes the operational boundary between veterinary health and logistics optimization (Figure~\ref{fig:prisma_attrition}). Across all $207$ deduplicated screening records, the overall yield is $87/207$ ($42.0\%$), yet exclusion profiles differ markedly by query stream:
+\begin{enumerate}
+\item \textbf{Feed \& Cross-Domain Streams (\texttt{S1\_Feed\_VRP} $12/25 = 48.0\%$; \texttt{S4\_CrossDomain\_Risk} $25/29 = 86.2\%$):} Primary \texttt{S1} rejections fail \texttt{EC1} ($8/13$ exclusions: feed-mill blending or inventory scheduling without truck routing), with zero generic cold-chain noise (\texttt{EC3} $= 0$). High \texttt{S4} retention reflects targeted transfers of Min--Max risk ($O2$), Branch-and-Price ($N4$), and Neutrosophic ($U2$) methodology.
+\item \textbf{Livestock \& Veterinary Streams (\texttt{S2} $26/71 = 36.6\%$; \texttt{S3} $12/42 = 28.6\%$):} \texttt{S2} attrition concentrates in \texttt{EC3} ($28/45$ exclusions: urban chilled-food VRPs lacking farm biosecurity), whereas \texttt{S3} attrition concentrates in \texttt{EC1} ($24/30$ exclusions: observational prevalence surveys or barn-level checklists devoid of vehicle routing or C\&D siting). Across eras, screening volume doubled from $52$ ($\le 2017$, $28.8\%$ included) and $53$ ($2018\text{--}2021$, $50.9\%$) to $102$ records ($2022\text{--}2026$, $44.1\%$).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig8_prisma_stream_attrition_matrix.pdf}
+\caption{Stream-level PRISMA~2020 attrition diagnostics ($n = 207$ screened records) and temporal screening yield across pre-ASF ($\le 2017$), ASF-shock ($2018\text{--}2021$), and recent ($2022\text{--}2026$) eras.}
+\label{fig:prisma_attrition}
+\end{figure}
+
+Mining citation velocity ($\text{cited\_by\_count} / (2027 - \text{year})$; total $2{,}416$ citations, median $15.0$) quantifies a severe citation asymmetry across roles (Figure~\ref{fig:citation_velocity}). \texttt{CrossDomain\_Risk\_Benchmark} ($n = 27$, $961$ citations, median $5.50/\text{yr}$, mean $6.28/\text{yr}$) leads via high-velocity $O1$--$O2$ and $U2$ benchmarks \citep{govindan2022green,hassanpour2023infectious,szmelterjarosz2021neutrosophic,wang2023routing,zandieh2023comprehensive,bula2018biobjective,ghosh2023closed}, followed by post-ASF \texttt{Vet\_Epi\_CD\_Calib} studies ($n = 18$, $322$ citations, median $3.94/\text{yr}$, led by \citealp{galvis2024role,galvis2022modelling,yoo2021transmission}) and \texttt{Livestock\_Collection\_VRP} classics ($n = 25$, $855$ citations, median $3.00/\text{yr}$, led by \citealp{tarantilis2005flexible,sethanan2016differential,oppen2010exact,oppen2007tabu}). By contrast, \texttt{Core\_Feed\_VRP} ($n = 13$, $100$ citations) stalls at median $0.83/\text{yr}$ (mean $1.50/\text{yr}$, median $2.0$ citations) because purely $O0$ economic formulations seldom penetrate high-impact interdisciplinary venues.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig9_citation_impact_and_velocity.pdf}
+\caption{Annual citation velocity and cumulative citation distribution across $n = 87$ included articles ($2{,}416$ total citations), revealing \texttt{Core\_Feed\_VRP} velocity lag relative to post-2018 risk and epidemiological benchmarks.}
+\label{fig:citation_velocity}
+\end{figure}
+
+Open-Access (OA) profiling ($59/87 = 67.8\%$ OA; Figure~\ref{fig:oa_provenance}) demonstrates why purely automated OpenAlex reviews under-sample engineering VRP benchmarks: $25/28$ ($89.3\%$) closed-access works reside in OR/IE/CS journals ($58.9\%$ OA vs.\ $83.3\%$ Veterinary and $84.6\%$ Sustainability). Closed-access articles required Wave-2 editorial verification ($12/28$) and full-text extraction ($2/28$) despite strong citation velocity ($4.53/\text{yr}$), behind only Hybrid ($6.52/\text{yr}$) and Green ($5.99/\text{yr}$) venues.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig13_oa_provenance_and_impact.pdf}
+\caption{Open-Access tier stratification ($n = 87$), Wave-2 metadata provenance recovery, and mean citation velocity by OA category.}
+\label{fig:oa_provenance}
+\end{figure}
+
+\subsection{Automated OpenAlex Ontology Bifurcation and Lexical Co-Occurrence Silos}
+\label{sec:ontology_lexical_silos}
+
+Automated OpenAlex subject indexing independently confirms the epistemic barrier (Figure~\ref{fig:openalex_ontology}). \texttt{Engineering} comprises $59/87$ ($67.8\%$) of the corpus (plus $17/87 = 19.5\%$ \texttt{Agricultural \& Biological Sciences} and $5/87 = 5.7\%$ \texttt{Medicine}). Across the $53$ articles assigned to \texttt{Vehicle Routing Optimization Methods}, $38$ ($71.7\%$) sit at $D0$, $2$ ($3.8\%$) at $D1$, $12$ ($22.6\%$) at $D2$, $1$ ($1.9\%$) is a review \citep{ostermeier2020multicompartment}, and $0/53$ ($0.0\%$) reach $D3$ carryover. Conversely, $10/15$ ($66.7\%$) of \texttt{Animal Disease Management and Epidemiology} articles sit at $D3$ ($4$) or $D4$ ($6$), isolating path-dependent biosecurity inside veterinary recommender graphs.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig10_openalex_ontology_silo_map.pdf}
+\caption{OpenAlex automated subject field and primary topic bifurcation across the $n = 87$ corpus, isolating the zero-$D3$ wall inside VRP optimization venues.}
+\label{fig:openalex_ontology}
+\end{figure}
+
+Co-occurrence mining across $16$ domain and algorithmic concepts ($n = 87$; Figure~\ref{fig:keyword_network}) quantifies this lexical separation: OR optimization papers ($n = 65$) emphasize \texttt{VRP/Routing} ($89.2\%$ vs.\ $0.0\%$ in Vet-Epi), \texttt{MILP/Exact} ($49.2\%$ vs.\ $0.0\%$), \texttt{Metaheuristic} ($41.5\%$ vs.\ $0.0\%$), and \texttt{Multi-Objective} ($32.3\%$ vs.\ $0.0\%$), whereas Vet-Epi papers ($n = 18$) dominate \texttt{Biosecurity/Pathogen} ($100.0\%$ vs.\ $12.3\%$), \texttt{Swine/Pig} ($77.8\%$ vs.\ $1.5\%$), \texttt{ASF/PRRS/HPAI} ($38.9\%$ vs.\ $0.0\%$), \texttt{C\&D/Disinfection} ($38.9\%$ vs.\ $1.5\%$), and \texttt{Contamination Memory} ($33.3\%$ vs.\ $0.0\%$). Globally, \texttt{Multi-Compartment + C\&D} appears in only $1/87$ works and \texttt{MILP/Exact + C\&D} in $0/87$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig11_keyword_cooccurrence_network.pdf}
+\caption{Lexical co-occurrence map across 16 core concepts ($n = 87$) and diverging disciplinary vocabulary prevalence comparing OR optimization ($n = 65$) against veterinary epidemiology ($n = 18$).}
+\label{fig:keyword_network}
+\end{figure}
+
+\subsection{Global Research Schools, Bradford Venue Dispersion, and Commodity Stratification}
+\label{sec:schools_bradford_species}
+
+Institutional metadata ($127$ unique organizations; $24/87 = 27.6\%$ multinational co-authorships; Figure~\ref{fig:country_schools}) exposes six largely regionalized research schools: China ($16$, hazmat/waste $O1$--$O3$), USA ($15$, swine $D3$--$D4$ C\&D led by North Carolina State University [$8$], University of Minnesota [$3$], and USDA APHIS [$2$]), Iran ($11$, fuzzy/sustainable LRP led by University of Tehran [$6$]), Spain ($7$, digital-twin feed silos at Universitat Oberta de Catalunya [$3$]), Thailand ($7$, industrial feed and 3PL backhauling at Khon Kaen University [$7$]), and Norway ($6$, maritime aquafeed and column generation at Molde University College [$4$]). Cross-country ties (\texttt{CN--US} $=3$, \texttt{GB--TH} $=2$, \texttt{CO--ES} $=2$, \texttt{HK--KR} $=2$) seldom connect OR solvers with US/Korean veterinary C\&D laboratories.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig12_country_institution_collaboration.pdf}
+\caption{Country production by stream role and top-10 contributing institutions stratified by contamination dynamics tier ($D0$--$D4$).}
+\label{fig:country_schools}
+\end{figure}
+
+Meanwhile, journal dispersion follows a pronounced Bradford scattering tail across $64$ outlets (Figure~\ref{fig:bradford_journals}): three Core Zone~1 venues (\textit{Preventive Veterinary Medicine} [$9$], \textit{EJOR} [$5$], \textit{COR} [$4$]) supply $18/87$ ($20.7\%$) articles, $11$ multi-paper outlets ($\ge 2$ papers) supply $34/87$ ($39.1\%$), and $53$ singleton journals account for $60.9\%$. Commodity stratification ($n = 83$; Figure~\ref{fig:commodity_species}) demonstrates that \texttt{Swine \& Pig-Feed Chains} ($n = 18$) concentrate $5/6$ ($83.3\%$) of $D3$ models and $6/7$ ($85.7\%$) of $D4$ models ($44.4\%$ featuring C\&D), whereas \texttt{Dairy} ($11/11$), \texttt{Terrestrial Feed} ($8/8$), \texttt{Poultry} ($8/8$), and \texttt{Aquafeed} ($3/3$) sit entirely at $D0$ despite high heterogeneous-fleet ($54.5\%\text{--}100\%$) and multi-compartment ($12.5\%\text{--}33.3\%$) richness.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig14_bradford_journal_concentration.pdf}
+\caption{Bradford's Law cumulative outlet concentration across 64 unique journals and $D0$--$D4$ dynamics profiles across all 11 multi-paper journals ($n = 34$).}
+\label{fig:bradford_journals}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig15_commodity_species_stratification.pdf}
+\caption{Species and commodity stratification of contamination dynamics ($D0$--$D4$) and operational feature incidence across $n = 83$ primary studies.}
+\label{fig:commodity_species}
+\end{figure}

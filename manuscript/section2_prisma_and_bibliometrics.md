@@ -69,3 +69,60 @@ Three empirical structural findings emerge from **Table 2.2**, the `13`-paper `C
 3. **Empty Joint Cells in the Four-Axis Gap Matrix (`n = 83`):** Cross-tabulating Axes `(D, N, O, U)` (**Figure 2.3**) confirms five unoccupied cells below the `D2 | D3` frontier: **`GAP 1`** (`D3/D4 × N4` endogenous C&D LRP = `0`), **`GAP 2`** (`D3 × Exact B&P` = `0`, whereas the sole `D4` exact model is non-C&D vaccine VRP `gamchi2020novel`), **`GAP 3`** (`D3/D4 × N5` two-echelon transfer hubs = `0`), **`GAP 4*`** (`D3/D4 × U1` stochastic OR optimization = `0` vs. `8` Vet-Epi simulations), and **`GAP 5`** (`D3/D4 × U2a–U2c` = `0`, including **`0`** in `D3 × O2 × U2`).
 
 ![Four-Axis Community Research Gap Heatmap](../figures/fig3_four_axis_gap_heatmap.png)
+
+---
+
+## 2.4 Stream-Level PRISMA Attrition, Citation Velocity, and Open-Access Provenance
+
+Beyond raw publication counts, auditing why candidate records enter or exit each stream reveals the structural boundary between animal health and industrial routing (**Figure 8**). Across all `207` deduplicated screening records (`data/prisma_screened_corpus.csv`), overall inclusion yield is `87/207` (`42.0%`), but attrition signatures diverge sharply by query stream:
+- **Stream 1 (`S1_Feed_VRP`: `12/25 = 48.0%` included primary hit; `13` total `Core_Feed_VRP` after resolving multi-stream matches):** Eight exclusions fail `EC1` because feed-mill scheduling or grain-blending studies omit truck routing, while zero fail `EC3` (generic perishables).
+- **Stream 2 (`S2_Livestock_Routing`: `26/71 = 36.6%` primary yield):** Exclusions concentrate heavily in `EC3` (`28/45` exclusions) due to cold-chain, chilled meat, and generic agri-food urban VRP papers that model shelf-life decay without live-animal biosecurity or C&D rules, plus `9` `EC4` conceptual surveys.
+- **Stream 3 (`S3_Vet_Epi_CD`: `12/42 = 28.6%` primary yield):** Nearly three-quarters of exclusions (`24/30`) fail `EC1`—serological field surveys, barn-level ASF biosecurity checklists, or static contact-network analyses lacking explicit transport itineraries or truck-wash stations.
+- **Stream 4 (`S4_CrossDomain_Risk`: `25/29 = 86.2%` yield):** High screening precision reflects targeted mathematical benchmarks transferring Min–Max risk (`O2`), Branch-and-Price (`N4`), and Neutrosophic-Fuzzy (`U2`) formulations. Across time, screening volume doubled from `52` records (`<=2017`, `28.8%` included) and `53` (`2018–2021`, `50.9%`) to `102` records (`2022–2026`, `44.1%` included).
+
+![Stream-Level PRISMA Attrition and Temporal Yield](../figures/fig8_prisma_stream_attrition_matrix.png)
+
+Citation-velocity mining (`cited_by_count / (2027 - year)`, totaling `2,416` citations across `n = 87`, median `15.0` citations) uncovers a striking academic reward asymmetry (**Figure 9**):
+- **`CrossDomain_Risk_Benchmark` leads impact (`n = 27`, `961` citations, median `5.50/yr`, mean `6.28/yr`):** Anchored by `govindan2022green` (`136` citations; `27.20/yr`), `hassanpour2023infectious` (`53`; `13.25/yr`), `szmelterjarosz2021neutrosophic` (`68`; `11.33/yr`), `wang2023routing` (`41`; `10.25/yr`), `zandieh2023comprehensive` (`36`; `9.00/yr`), `bula2018biobjective` (`79`; `8.78/yr`), and `ghosh2023closed` (`34`; `8.50/yr`).
+- **`Vet_Epi_CD_Calib` draws rapid post-ASF uptake (`n = 18`, `322` citations, median `3.94/yr`, mean `4.11/yr`):** Led by `galvis2024role` (`9.33/yr`), `galvis2022modelling` (`9.20/yr`), and `yoo2021transmission` (`9.00/yr`).
+- **`Core_Feed_VRP` lags in scholarly velocity (`n = 13`, `100` citations, median `0.83/yr`, mean `1.50/yr`, median `2.0` citations):** Whereas `Livestock_Collection_VRP` classics (`tarantilis2005flexible` `105`, `sethanan2016differential` `96`, `oppen2010exact` `96`, `oppen2007tabu` `91`) reach median `3.00/yr`, `Core_Feed_VRP` remains predominantly industrial/cost-only (`O0`), limiting cross-disciplinary visibility beyond domain practitioners.
+
+![Citation Impact and Velocity Asymmetry Across Roles](../figures/fig9_citation_impact_and_velocity.png)
+
+Open-Access (OA) stratification (`59/87 = 67.8%` OA overall; **Figure 13**) explains why automated corpus builders often undercount engineering benchmarks: `25/28` (`89.3%`) closed-access records sit inside OR/IE/CS journals (`58.9%` OA overall vs. `83.3%` in Veterinary and `84.6%` in Sustainability venues). Closed-access OR articles exhibit higher editorial abstract omission rates (`12/28` required verified editorial summaries and `2/28` full-text anchors) despite strong mean velocity (`4.53/yr`), behind only `Hybrid` (`6.52/yr`, dominated by flagship veterinary and Elsevier OR journals) and `Green` (`5.99/yr`) OA tiers.
+
+![Open-Access Stratification and Wave-2 Metadata Provenance](../figures/fig13_oa_provenance_and_impact.png)
+
+---
+
+## 2.5 Automated OpenAlex Ontology Bifurcation and Lexical Co-Occurrence Silos
+
+Independently of manual taxonomic coding, OpenAlex automated subject classification exposes the same epistemic fault line (**Figure 10**):
+- **Field Concentration (`n = 87`):** `Engineering` captures `59/87` (`67.8%`) of the corpus (`12` `Core_Feed_VRP`, `25` `Livestock_Collection_VRP`, `20` `CrossDomain_Risk_Benchmark`, plus `1` veterinary electrostatic aerosol engineering trial `bolo2025decontamination` and `1` review `ostermeier2020multicompartment`), while `Agricultural & Biological Sciences` accounts for `17/87` (`19.5%`: `15` `Vet_Epi_CD_Calib` + `2` livestock/supply-chain reviews) and `Medicine` covers `5/87` (`5.7%`).
+- **Automated Topic vs. `D0–D4` Wall:** Within the `53` papers tagged under `Vehicle Routing Optimization Methods`, **`38` (`71.7%`) sit at `D0`, `2` (`3.8%`) at `D1`, `12` (`22.6%`) at `D2`, `1` (`1.9%`) is a review, and `0/53` (`0.0%`) reach `D3` vehicle carryover**. Conversely, within `Animal Disease Management and Epidemiology` (`n = 15`), `10/15` (`66.7%`) sit at `D3` (`4`) or `D4` (`6`), confirming that citation/indexing recommender engines structurally isolate the two literatures.
+
+![Automated OpenAlex Ontology Field and Topic Wall](../figures/fig10_openalex_ontology_silo_map.png)
+
+Extracting 16 canonical domain and methodological concepts across titles, keywords, abstracts, and coded fields (`n = 87`; **Figure 11**) measures the lexical disconnect quantitatively:
+- **Zero-Bridge Vocabulary:** Between primary OR optimization (`n = 65`) and veterinary epidemiology (`n = 18`), `VRP / Routing` appears in `89.2%` (`58/65`) of OR studies vs. `0.0%` (`0/18`) of Vet-Epi studies; `MILP / Exact` (`49.2%` vs. `0.0%`), `Metaheuristic` (`41.5%` vs. `0.0%`), and `Multi-Objective` (`32.3%` vs. `0.0%`) are likewise strictly OR-exclusive.
+- **One-Sided Biosecurity Lexicon:** Conversely, `Biosecurity / Pathogen` appears in `100.0%` (`18/18`) of Vet-Epi studies vs. `12.3%` (`8/65`) of OR studies, `Swine / Pig` in `77.8%` vs. `1.5%`, `ASF / PRRS / HPAI` in `38.9%` vs. `0.0%`, `C&D / Disinfection` in `38.9%` vs. `1.5%` (merely dairy-hygiene cost `sethanan2016differential`), and `Contamination Memory` in `33.3%` vs. `0.0%`. Across all `87` papers, co-occurrence between `Multi-Compartment` and `C&D / Disinfection` occurs in only `1/87` studies (narrative mention without joint optimization), and `MILP / Exact + C&D / Disinfection` sits at **`0/87`**.
+
+![Concept Co-Occurrence Network and Disciplinary Vocabulary Asymmetry](../figures/fig11_keyword_cooccurrence_network.png)
+
+---
+
+## 2.6 Global Institutional Research Schools, Bradford Venue Dispersion, and Commodity Stratification
+
+Spatial, institutional, and outlet clustering reveals six largely disconnected regional research schools across `127` unique institutions and `24/87` (`27.6%`) multinational co-authorships (**Figure 12**, **Figure 14**):
+- **Country & School Specialization:** `China (16)` concentrates on bi-objective hazmat/medical-waste routing (`15` Stream 4 + `1` review); `USA (15)` leads veterinary swine carryover and C&D calibration (`11` Stream 3, anchored by `North Carolina State Univ.` `8` and `Univ. Minnesota` `3`, `USDA APHIS` `2`); `Iran (11)` drives fuzzy/sustainable livestock and medical-waste LRP (`Univ. Tehran` `6`, `Islamic Azad Univ.` `3`, `Kharazmi Univ.` `3`); `Spain (7)` pioneers European cooperative bulk-silo VRP/IRP (`Univ. Oberta de Catalunya` `3`); `Thailand (7)` leads industrial terrestrial feed MCVRP/3PL backhauling (`Khon Kaen Univ.` `7`); and `Norway (6)` drives maritime aquafeed and exact column generation (`Molde Univ. College` `4`). International co-authorship links (`CN-US=3`, `GB-TH=2`, `CO-ES=2`, `HK-KR=2`) rarely bridge Stream 3 swine epidemiologists with Stream 1/4 OR solvers.
+- **Bradford's Law Dispersion (`64` unique journals):** Only `3` core journals (*Preventive Veterinary Medicine* `9`, *EJOR* `5`, *COR* `4`) account for `18/87` (`20.7%`) of the corpus (Zone 1); `11` multi-paper venues (`>=2` papers) account for `34/87` (`39.1%`), whereas `53` singleton journals (`60.9%`) scatter across operations research, agriculture, computing, and sustainability. Notably, **all `10` OR multi-paper venues combined score `0` on `D3` carryover**.
+
+![Country Affiliation and Institutional Research Schools](../figures/fig12_country_institution_collaboration.png)
+
+![Bradford Journal Dispersion and Core Venue Dynamics Mix](../figures/fig14_bradford_journal_concentration.png)
+
+Finally, stratifying the `83` primary studies into `7` species/commodity chains (**Figure 15**) pinpoints where epidemiological modeling pressure actually concentrates:
+- **`Swine & Pig-Feed Chains` (`n = 18`):** Captures `5/6` (`83.3%`) of all `D3` vehicle-carryover studies and `6/7` (`85.7%`) of all `D4` multi-farm outbreak models (`11/18 = 61.1%` at `D3–D4`; `44.4%` featuring C&D), driven by post-2018 ASF and PRRSV emergencies.
+- **Feed, Dairy, Poultry & Aquafeed Chains (`n = 30` combined):** `11/11` (`100%`) Dairy, `8/8` (`100%`) Terrestrial Feed, `8/8` (`100%`) Poultry, and `3/3` (`100%`) Aquafeed models sit at `D0`, even while deploying rich operational fleets (`HF` up to `100%` in Aquafeed and `62.5%` in Terrestrial Feed; `MC` `33.3%` in Aquafeed, `18.2%` in Dairy, `12.5%` in Terrestrial Feed; `SD` `25.0%` in Terrestrial Feed). Thus, the economic fleet richness already exists in non-swine feed routing, awaiting cross-transfer of swine `D3` C&D physics.
+
+![Commodity and Species Stratification Across Biosecurity Tiers](../figures/fig15_commodity_species_stratification.png)

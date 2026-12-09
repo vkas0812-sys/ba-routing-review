@@ -1,0 +1,17 @@
+concept,cluster,total_87,or_65,vet_18,or_pct,vet_pct
+VRP / Routing,OR_Method,61,58,0,89.2,0.0
+MILP / Exact,OR_Method,32,32,0,49.2,0.0
+Metaheuristic,OR_Method,27,27,0,41.5,0.0
+Multi-Objective,Risk_Obj,21,21,0,32.3,0.0
+Time Windows,OR_Method,7,7,0,10.8,0.0
+Animal Feed / Silo,Feed_Liv,12,11,1,16.9,5.6
+Multi-Compartment,Feed_Liv,4,3,0,4.6,0.0
+Livestock / Dairy,Feed_Liv,34,26,8,40.0,44.4
+Swine / Pig,Vet_Bio,16,1,14,1.5,77.8
+Biosecurity / Path.,Vet_Bio,26,8,18,12.3,100.0
+ASF / PRRS / HPAI,Vet_Bio,7,0,7,0.0,38.9
+C&D / Disinfection,Vet_Bio,8,1,7,1.5,38.9
+Contamination Mem.,Vet_Bio,6,0,6,0.0,33.3
+Hazmat / Waste,Risk_Obj,22,21,1,32.3,5.6
+Fuzzy / Neutros.,Risk_Obj,8,8,0,12.3,0.0
+Stochastic / Rob.,Risk_Obj,16,11,5,16.9,27.8

@@ -59,3 +59,22 @@ Three technical subtleties determine whether Branch-and-Price and exact $\vareps
 ## 5.4 Verification Horizon: Formal Machine-Checked Pitfalls
 
 A recurring vulnerability across mathematical VRP surveys is the transcription of incompatible constraints across papers without machine verification. By embedding algebraic rational counterexamples inside automated verification suites (`verify_section3_4_theory.py`)—and pairing algebraic propositions (Propositions 4.1–4.4) with formal theorem-proving templates (e.g., Lean 4 proofs in companion `ba_vrp_target` / `ba_lrp_target`)—researchers can certify invariance properties ($\rho \in [0, 1]$ monotonicity, $\alpha$-cut antitone complementation, and time-indexed DAG acyclicity) before committing expensive solver implementations.
+
+---
+
+## 5.5 Empirical Instance-Scale Ceilings, Method-Family Evolution, and Polyhedral Pricing Mechanics
+
+Auditing explicit dataset dimensions reported across the `83` primary studies exposes a sharp methodological ceiling alongside widespread reporting gaps (**Figure 24**):
+- **Compact-MILP Exactness Ceiling vs. Heuristic & Simulation Scales:** Across `14` studies reporting unambiguous explicit node/farm/bin counts (`table_deep_instance_scales.csv`), pure exact OR formulations anchor around `2–19` nodes (`govindan2022green` `19`, `szmelterjarosz2021neutrosophic` `19`) and hybrid exact+metaheuristic frameworks hit compact-MILP timeouts near `20–55` vertices (`wang2023routing` testing Solomon `11–101` instances). Only metaheuristics and simheuristics scale directly to industrial feed networks (`bula2018biobjective` `<= 100`, `branda2017downstream` `300` fish farms / `3` depots, `raba2022digital` `~325` bins), while veterinary surveillance and agent-based simulations trace regional contact networks of `455` (`prezioso2024network`) to `6,363` swine farms (`galvis2024role`). Meanwhile, `57/83` primary studies (`17` exact, `13` hybrid, `23` approx, `4` unspecified) rely on anonymized case-study descriptions without machine-comparable vertex counts in their abstracts, underscoring the urgency of `OP7` open benchmarks.
+
+![Empirical Instance Scale vs. Solver Regime Frontier and Reporting Transparency](../figures/fig24_instance_scale_vs_solver_ceiling.png)
+
+Classifying all explicit solver mentions across the `65` primary OR optimization papers into eight algorithmic families (**Figure 25**) tracks methodological drift across eras and taxonomic axes:
+- **Rise of Metaheuristics & `eps`-Constraint vs. Zero `D3` Coverage:** `Compact MILP / MIP / SOS` (`20` studies), `Exact eps-Constraint / AUGMECON` (`15`), and `Swarm / Physics` heuristics (`11`) lead overall adoption, followed by `Evolutionary Pareto` (`GA / NSGA-II` `9`), `Local / LNS` (`8`), `Simheuristic / Biased-Rand` (`6`), `Fuzzy / Neutrosophic GP` (`5`), and `Exact B&P / Column Gen.` (`2`: `oppen2010exact` in 2010 and `hassanpour2023infectious` in 2023). Cross-tabulating against Axes 1 and 3 confirms **`0` studies across all 8 solver families address `D3` contamination carryover**, leaving exact `B&P` entirely decoupled from both `D3` dynamics and `O2` Min–Max bottleneck frontiers (`0/2` at `O2`).
+
+![Algorithmic Family Evolution Matrix Across Eras, Dynamics, and Objectives](../figures/fig25_algorithm_family_evolution_matrix.png)
+
+Geometric and analytical inspection of Set-Partitioning pricing clarifies how **`A2-CG-SR`** breaks this compact-MILP bottleneck (**Figure 26**):
+- **Polyhedral Separation of 3-Farm Cycles:** On any high-risk triplet $S = \{F_1, F_2, F_3\}$, fractional Set-Partitioning solutions assigning $\lambda_{\{F_1,F_2\}} = \lambda_{\{F_1,F_3\}} = \lambda_{\{F_2,F_3\}} = 0.5$ satisfy all farm-covering constraints (`0.5 + 0.5 = 1`) at total objective weight `1.5`. Equation `(5.1)`'s rank-1 Chvátal–Gomory `SR(S)` cut ($\sum_r \lfloor \frac{1}{2}|V(r) \cap S| \rfloor \lambda_r \le 1$) slices off this fractional apex cleanly while preserving every integer vertex. Inside ESPPRC label extension, stacking Proposition 2 monotone $\rho$-dominance, `O2` risk-cap fathoming ($\nu_j \rho^{\text{arr}}_j > \varepsilon$), and `TC-Exact` multi-compartment capacity-profile dominance prunes dominated non-elementary suffixes progressively harder as $\varepsilon$ tightens.
+
+![Polyhedral Subset-Row Separation and Analytical ESPPRC Label Pruning](../figures/fig26_espprc_dominance_and_sr_polyhedral.png)

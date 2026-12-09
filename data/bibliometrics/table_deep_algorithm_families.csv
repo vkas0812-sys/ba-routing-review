@@ -1,0 +1,9 @@
+family,or_mentions,2005-2017,2018-2021,2022-2026,D0,D1,D2,D4,O0,O1,O2,O3
+Compact MILP / MIP / SOS,20,4,5,11,18,0,2,0,16,1,3,0
+Exact B&P / Column Gen.,2,1,0,1,2,0,0,0,2,0,0,0
+Exact eps-Constraint / AUGMECON,15,1,5,9,5,0,9,1,2,9,3,0
+Fuzzy / Neutrosophic / GP,5,0,4,1,4,0,1,0,3,1,1,0
+Evolutionary Pareto (GA / NSGA-II),9,0,2,7,2,0,7,0,2,4,1,2
+Local / LNS (ALNS / VNS / Tabu),8,2,2,4,7,0,1,0,7,1,0,0
+Swarm / Physics (DE / SA / ACO),11,2,2,7,9,0,2,0,9,1,0,1
+Simheuristic / Biased-Rand,6,0,3,3,4,2,0,0,6,0,0,0

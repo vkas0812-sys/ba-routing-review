@@ -279,6 +279,26 @@ def main() -> int:
         "fig5_pitfalls_quantitative_proof.pdf",
         "fig6_algorithmic_bp_pareto.pdf",
         "fig7_sea_hybrid_3f_agenda.pdf",
+        "fig8_prisma_stream_attrition_matrix.pdf",
+        "fig9_citation_impact_and_velocity.pdf",
+        "fig10_openalex_ontology_silo_map.pdf",
+        "fig11_keyword_cooccurrence_network.pdf",
+        "fig12_country_institution_collaboration.pdf",
+        "fig13_oa_provenance_and_impact.pdf",
+        "fig14_bradford_journal_concentration.pdf",
+        "fig15_commodity_species_stratification.pdf",
+        "fig16_temporal_4axis_evolution.pdf",
+        "fig17_constraint_cooccurrence_matrix.pdf",
+        "fig18_core_feed_13_deep_synthesis.pdf",
+        "fig19_four_axis_alluvial_ribbons.pdf",
+        "fig20_d3_phase_diagram_wash_decay.pdf",
+        "fig21_pitfall1_pitfall2_parametric_surfaces.pdf",
+        "fig22_pitfall3_svns_epistemic_surface.pdf",
+        "fig23_pitfall4_mtz_vs_bp_scaling.pdf",
+        "fig24_instance_scale_vs_solver_ceiling.pdf",
+        "fig25_algorithm_family_evolution_matrix.pdf",
+        "fig26_espprc_dominance_and_sr_polyhedral.pdf",
+        "fig27_sea_policy_intervention_simulation.pdf",
     ]
     all_sec_tex = "\n".join(tex_secs.values())
     ga_pdf = repo / "figures/graphical_abstract.pdf"
@@ -377,9 +397,35 @@ def main() -> int:
     f6_tokens = ["n = 65", "19", "14", "28", "A2-CG-SR", "A2-Profile"]
     f7_tokens = ["OP1", "OP2", "OP3", "OP4", "OP5", "OP6", "OP7", "46.2%", "66.7%", "33.3%"]
     ga_tokens = ["207", "87", "6.93x", "92.3%", "OP1-7"]
+    deep_fig_tokens = {
+        "fig8_prisma_stream_attrition_matrix.pdf": ["n = 207", "48.0%", "86.2%"],
+        "fig9_citation_impact_and_velocity.pdf": ["2,416", "Govindan '22", "med 0.83"],
+        "fig10_openalex_ontology_silo_map.pdf": ["67.8%", "0/53 VRP Topic papers"],
+        "fig11_keyword_cooccurrence_network.pdf": ["MILP + C&D = 0", "89%"],
+        "fig12_country_institution_collaboration.pdf": ["China (CN)", "127 Unique Institutions"],
+        "fig13_oa_provenance_and_impact.pdf": ["67.8% OA", "6.5/yr"],
+        "fig14_bradford_journal_concentration.pdf": ["64 Journals", "Prev. Vet. Med."],
+        "fig15_commodity_species_stratification.pdf": ["Swine & Pig-Feed Chains", "Aquaculture"],
+        "fig16_temporal_4axis_evolution.pdf": ["2005-2017 (n=14)", "2022-2026 (n=44)"],
+        "fig17_constraint_cooccurrence_matrix.pdf": ["n=16", "n=10"],
+        "fig18_core_feed_13_deep_synthesis.pdf": ["-49.9%", "O0=13/13; C&D=0/13"],
+        "fig19_four_axis_alluvial_ribbons.pdf": ["Target Corridor", "0 / 83 Empirical Studies"],
+        "fig20_d3_phase_diagram_wash_decay.pdf": ["0.176", "FEASIBLE ZONE"],
+        "fig21_pitfall1_pitfall2_parametric_surfaces.pdf": ["78.156 < 80.00", "-47.5% Illusion"],
+        "fig22_pitfall3_svns_epistemic_surface.pdf": ["19.20 vs 7.20", "False-Feasibility"],
+        "fig23_pitfall4_mtz_vs_bp_scaling.pdf": ["4,970 binary arcs", "Single-Node MTZ Collapse Zone"],
+        "fig24_instance_scale_vs_solver_ceiling.pdf": ["6,363 farms", "325 bins"],
+        "fig25_algorithm_family_evolution_matrix.pdf": ["Compact MILP", "D3* = 0 Everywhere"],
+        "fig26_espprc_dominance_and_sr_polyhedral.pdf": ["Sum = 1.5 > 1", "TC-Exact"],
+        "fig27_sea_policy_intervention_simulation.pdf": ["69.1", "0.33"],
+    }
+    deep_figs_ok = all(
+        all(tok in _pdf_text(repo / "figures" / fname) for tok in toks)
+        for fname, toks in deep_fig_tokens.items()
+    )
     pdf_num_tokens = [
         "207", "87", "83", "65", "18", "6.93x", "92.3%", "98.5%",
-        "78.156", "0.8575", "19.20", "4.5225", "10.",
+        "78.156", "0.8575", "19.20", "4.5225", "10.", "2,416", "4,970", "69.14",
     ]
     figs_text_ok = (
         all(t in f0_txt for t in f0_tokens)
@@ -391,6 +437,7 @@ def main() -> int:
         and all(t in f6_txt for t in f6_tokens)
         and all(t in f7_txt for t in f7_tokens)
         and all(t in ga_txt for t in ga_tokens)
+        and deep_figs_ok
     )
     rendered_pdf_ok = (
         n_pages >= 25

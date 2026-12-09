@@ -107,3 +107,38 @@ $U2c$ (In-Solver Fuzzy) & Retains fuzzy dominance/rules inside search \citep{lai
 Table~\ref{tab:master44} compiles all 13 \texttt{Core\_Feed\_VRP} papers alongside 29 flagship Stream~2--4 benchmarks ($42$ Wave-2 verified studies) and the two target formulations \texttt{BA-VRP} and \texttt{BA-LRP} ($44$ rows, synchronized 1-to-1 with \texttt{taxonomy/master\_classification\_table.csv}). Cross-stream synthesis confirms that while operational MCVRP features ($N1$--$N5$, $U2a$) are mature in OR and continuous $D3/D4$ C\&D mechanics are quantified in veterinary epidemiology, zero literature formulations unite $D3 + N3/N4 + O2 + U2b$ alongside smallholder road-access bans (\texttt{V\_small}).
 
 \input{sections/table_master_44}
+
+\subsection{Multi-Era Taxonomic Shift, Feature Orthogonality, Core Feed KPIs, and Alluvial Flow}
+\label{sec:taxonomy_deep_dynamics}
+
+Stratifying the $83$ primary studies across Pre-ASF ($2005\text{--}2017$, $n = 14$), ASF-Shock ($2018\text{--}2021$, $n = 25$), and Recent ($2022\text{--}2026$, $n = 44$) eras shows asymmetric methodological adoption (Figure~\ref{fig:temporal_4axes}). Network complexity evolved rapidly ($N3$ expanded from $7.1\%$ and $4.0\%$ to $22.7\%$, and $N4$ LRP expanded from $7.1\%$ to $20.5\%$, shrinking single-echelon $N1$ from $78.6\%$ to $38.6\%$), while stochastic uncertainty ($U1$) rose to $27.3\%$ ($12/44$). Yet $D3$ carryover stagnated around $7\%$ ($7.1\% \to 8.0\% \to 6.8\%$, $100\%$ veterinary), and Min--Max bottleneck risk ($O2$) shrank in relative share ($14.3\% \to 8.0\% \to 2.3\%$) as additive exposure sums ($O1$) grew to $20.5\%$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig16_temporal_4axis_evolution.pdf}
+\caption{Temporal evolution across all four taxonomy axes ($D, N, O, U$) over Pre-ASF ($n = 14$), ASF-Shock ($n = 25$), and Recent ($n = 44$) eras ($n = 83$ primary studies).}
+\label{fig:temporal_4axes}
+\end{figure}
+
+Pairwise $6 \times 6$ feature co-occurrence analysis ($n = 83$; Figure~\ref{fig:constraint_cooccurrence}) exposes hard structural zero intersections around sanitization: despite mature OR clustering among \texttt{MD}, \texttt{HF}, \texttt{MC} ($\text{MC} \subseteq \text{HF}$ at $8/8 = 100\%$), and \texttt{TW} (\texttt{MD} $\cap$ \texttt{HF} $= 11$, Jaccard $28\%$; \texttt{HF} $\cap$ \texttt{TW} $= 11$, Jaccard $24\%$), \texttt{C\&D Wash} ($n = 10$) exhibits zero overlap with multi-depot routing (\texttt{MD} $\cap$ \texttt{C\&D} $= 0$), time windows (\texttt{TW} $\cap$ \texttt{C\&D} $= 0$), split deliveries (\texttt{SD} $\cap$ \texttt{C\&D} $= 0$), and narrow-road bans (\texttt{V\_small} $\cap$ \texttt{C\&D} $= 0/42$ in Table~\ref{tab:master44}). Within the $13$ \texttt{Core\_Feed\_VRP} studies (Figure~\ref{fig:core_feed_13}), empirical economic optimization achieves major savings ($-49.85\%$ cost in \citealp{sriwana2022design}, $-38.1\%$ in \citealp{sessomboon2025multi}, $-30.0\%$ distance and $60\% \to 95\%$ fill rate in \citealp{branda2017downstream}, $-22.64\%$ spend in \citealp{buttayothee2026sustainability}, $-18.5\%$ in \citealp{sessomboon2024pickup}), yet all $13$ maintain $0/13$ C\&D stops. Mapping every primary study across all five columns in an alluvial diagram (Figure~\ref{fig:alluvial_4axes}) visually isolates the empty $(D3 \times N3/N4 \times O2 \times U2b)$ target corridor ($0/83$).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig17_constraint_cooccurrence_matrix.pdf}
+\caption{Pairwise $6 \times 6$ operational feature co-occurrence and Jaccard matrix ($n = 83$) alongside flagship feature coverage against the \texttt{BA-VRP}/\texttt{BA-LRP} requirement ($n = 42$).}
+\label{fig:constraint_cooccurrence}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig18_core_feed_13_deep_synthesis.pdf}
+\caption{Empirical economic cost/distance savings ($O0 = 13/13$) and chronological multi-attribute capability matrix across all 13 \texttt{Core\_Feed\_VRP} papers ($2017\text{--}2026$).}
+\label{fig:core_feed_13}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../figures/fig19_four_axis_alluvial_ribbons.pdf}
+\caption{Multi-axis alluvial flow across all $83$ primary studies, tracing the disjoint disciplinary trajectories of OR optimization ($n = 65$) and veterinary epidemiology ($n = 18$) around the empty target corridor.}
+\label{fig:alluvial_4axes}
+\end{figure}
