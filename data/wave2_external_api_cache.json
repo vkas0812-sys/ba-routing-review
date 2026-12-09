@@ -1,0 +1,643 @@
+{
+  "generated_at_utc": "2026-12-09T09:20:39.622085+00:00",
+  "targets_queried": 24,
+  "verbatim_abstracts_recovered": 4,
+  "records": {
+    "10.1016/j.cor.2025.107187": {
+      "doi": "10.1016/j.cor.2025.107187",
+      "title": "A hazardous materials vehicle routing problem with time-dependent arc capacity",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 429,
+          "err": "HTTP 429",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.prevetmed.2025.106539": {
+      "doi": "10.1016/j.prevetmed.2025.106539",
+      "title": "Truck cleaning and disinfection, and the risk of PRRSV dissemination in multi-site pig production systems in the United States: A network-epidemiological model approach",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 429,
+          "err": "HTTP 429",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.prevetmed.2025.106650": {
+      "doi": "10.1016/j.prevetmed.2025.106650",
+      "title": "Mitigating between-farm disease transmission through simulating vehicle rerouting and enhanced cleaning and disinfection protocols",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.prevetmed.2025.106598": {
+      "doi": "10.1016/j.prevetmed.2025.106598",
+      "title": "Identifying control strategies to eliminate African swine fever from the United States swine industry in under 12 months",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": true
+        },
+        "pubmed": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      },
+      "pmid": "40532420",
+      "pmcid": "",
+      "europepmc_abstract": "The rising risk of African swine fever (ASF) introduction into the U.S., there is substantial emphasis on preparation for an epidemic to mitigate the economic impacts observed in previous outbreaks. Mathematical models represent a vital tool for simulating future epidemics and examining the effectiveness of response strategies. This study expands on our spatially explicit stochastic compartmental farm-level transmission model, PigSpread-ASF, to assess the effectiveness of the National Response Plan (NRP) and identify the control strategies necessary to eliminate ASF from domestic swine populations in the southeast U.S. in three, six, nine, and twelve months. We achieved this by incrementally increasing the intensity of the control actions i) quarantine and depopulation; ii) a 72-hour standstill; iii) contact tracing; and iv) control areas (composed of infected zones (3 km) and buffer zones (2 km) and surveillance zones (5 km), which include routine diagnostic testing, pre-permit testing and movement restrictions. For this model, ASF was deemed eliminated after three consecutive months of no new ASF cases following each time period, as determined by WOAH. Our results demonstrate that under the NRP, only 65.1 % of simulations in our study area were eliminated in a 12-month time frame. Through the analysis of 11 different scenarios, we propose that a future ASF control strategy would need to i) increase radii and duration of control areas and surveillance zones, ii) extend the traceback and quarantine for contact farms; iii) extend the movement standstill; iv) prohibit repopulation of depopulated farms; and v) quicker baseline detection of ASF, to eliminate ASF within three, six, nine and twelve months in the study area. The elimination of ASF in 12-months required buffer zone radius of 5 km and maintenance of the control areas and surveillance zones for 60 days, a traceback and quarantine of 60 and 30 days for the contact tracing, and a standstill of 30 days. In contrast, the three-month scenario required extension of the infected zone, buffer zone and surveillance zone radii to 20 km each and maintenance of the control area and surveillance zones for 90 days, a traceback and quarantine of 90 days for contact tracing, and a standstill of 90 days. By intensifying the current national response plan, ASF would likely be eliminated within 12-months of its introduction in the southeast U.S. However, it is pertinent to consider the limitations posed by resource capacities and the impact that intensifying control may have on business continuity."
+    },
+    "10.1016/j.prevetmed.2024.106168": {
+      "doi": "10.1016/j.prevetmed.2024.106168",
+      "title": "The role of vehicle movement in swine disease dissemination: Novel method accounting for pathogen stability and vehicle cleaning effectiveness uncertainties",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": true
+        },
+        "pubmed": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      },
+      "pmid": "38507888",
+      "pmcid": "",
+      "europepmc_abstract": "Several propagation routes drive animal disease dissemination, and among these routes, contaminated vehicles traveling between farms have been associated with indirect disease transmission. In this study, we used near-real-time vehicle movement data and vehicle cleaning efficacy to reconstruct the between-farm dissemination of the African swine fever virus (ASFV). We collected one year of Global Positioning System data of 823 vehicles transporting feed, pigs, and people to 6363 swine production farms in two regions in the U.S. Without cleaning, vehicles connected up to 2157 farms in region one and 437 farms in region two. Individually, in region one vehicles transporting feed connected 2151 farms, pigs to farms 2089 farms, pigs to market 1507 farms, undefined vehicles 1760 farm, and personnel three farms. The simulation results indicated that the contact networks were reduced the most for crew transport vehicles with a 66% reduction, followed by vehicles carrying pigs to market and farms, with reductions of 43% and 26%, respectively, when 100% cleaning efficacy was achieved. The results of this study showed that even when vehicle cleaning and disinfection are 100% effective, vehicles are still connected to numerous farms. This emphasizes the importance of better understanding transmission risks posed by vehicles to the swine industry and regulatory agencies."
+    },
+    "10.1016/j.cie.2023.109066": {
+      "doi": "10.1016/j.cie.2023.109066",
+      "title": "Infectious waste management during a pandemic: A stochastic location-routing problem with chance-constrained time windows",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": true
+        },
+        "pubmed": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      },
+      "pmid": "36741205",
+      "pmcid": "PMC9890827",
+      "europepmc_abstract": "The COVID-19 pandemic has presented tremendous challenges to the world, one of which is the management of infectious waste generated by healthcare activities. Finding cost-efficient services with minimum threats to public health has become a top priority. The pandemic has induced extreme uncertainties, not only in the amount of generated waste, but also in the associated service times. With this in mind, the present study develops a mixed-integer linear programming (MILP) model for the location-routing problem with time windows (LRPTW). To handle the uncertainty in the amount of generated waste, three scenarios are defined respectively reflecting different severity levels of a pandemic. Furthermore, chance constraints are applied to deal with the variation of the service times at small generation nodes, and time windows at the transfer facilities. The complexity of the resulting mathematical model motivated the application of a branch-and-price (B&P) algorithm along with an ɛ -constraint technique. A case study of the situation of Wuhan, China, during the initial COVID-19 outbreak is employed to examine the performance and applicability of the proposed model. Our numerical tests indicate that the B&P algorithm outperforms CPLEX in the computational times by more than 83% in small-sized problem instances and reduces the gaps by at least 70% in large-scale ones. Through a comparison with the current and deterministic systems, our proposed stochastic system can timely adjust itself to fulfill nearly four times the demand of other systems in an extreme pandemic scenario, while maintaining a cost-efficient operation with no outbreak."
+    },
+    "10.1016/j.eswa.2023.121035": {
+      "doi": "10.1016/j.eswa.2023.121035",
+      "title": "Routing optimization for medical waste collection considering infectious risk and multiple disposal centers",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.asoc.2023.110854": {
+      "doi": "10.1016/j.asoc.2023.110854",
+      "title": "Closed-loop multi-objective waste management through vehicle routing problem in neutrosophic hesitant fuzzy environment",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1007/s41660-023-00339-6": {
+      "doi": "10.1007/s41660-023-00339-6",
+      "title": "Greenhouse Gas Emissions Optimization for Distribution and Vehicle Routing Problem in a Poultry Meat Supply Chain in Two Phases: a Case Study in Iran",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.prevetmed.2023.105962": {
+      "doi": "10.1016/j.prevetmed.2023.105962",
+      "title": "Estimating the effectiveness of control actions on African swine fever transmission in commercial swine populations in the United States",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.ejor.2022.06.007": {
+      "doi": "10.1016/j.ejor.2022.06.007",
+      "title": "A comprehensive risk assessment view on interval type-2 fuzzy controller for a time-dependent HazMat routing problem",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.jclepro.2021.128951": {
+      "doi": "10.1016/j.jclepro.2021.128951",
+      "title": "A time-dependent location-routing problem of hazardous material transportation with edge unavailability and time window",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.cie.2021.107282": {
+      "doi": "10.1016/j.cie.2021.107282",
+      "title": "Hybridization of an interactive fuzzy methodology with a lexicographic min-max approach for optimizing a multi-period multi-product multi-echelon sustainable closed-loop supply chain network",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1007/s00291-020-00609-6": {
+      "doi": "10.1007/s00291-020-00609-6",
+      "title": "A novel vehicle routing problem for vaccine distribution using SIR epidemic model",
+      "attempts": {
+        "europepmc": {
+          "status": 503,
+          "err": "HTTP 503",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.jclepro.2018.09.228": {
+      "doi": "10.1016/j.jclepro.2018.09.228",
+      "title": "Bi-objective vehicle routing problem for hazardous materials transportation",
+      "attempts": {
+        "europepmc": {
+          "status": 503,
+          "err": "HTTP 503",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.swevo.2018.02.002": {
+      "doi": "10.1016/j.swevo.2018.02.002",
+      "title": "A generic fuzzy approach for multi-objective optimization under uncertainty",
+      "attempts": {
+        "europepmc": {
+          "status": 503,
+          "err": "HTTP 503",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.compag.2015.12.021": {
+      "doi": "10.1016/j.compag.2015.12.021",
+      "title": "Differential evolution algorithms for scheduling raw milk transportation",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": true
+        },
+        "pubmed": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      },
+      "pmid": "",
+      "pmcid": "",
+      "europepmc_abstract": "This paper focuses on determining routes for raw milk collection from collection centers to dairy factories with the objective of minimizing the total costs, considering fuel costs and costs of cleaning and sanitizing raw milk tanks on vehicles. This problem is considered to be a special case of the vehicle routing problem (VRP) but it is complex compared to the general VRP, especially since each vehicle contains more than one tank with heterogeneous capacity to collect raw milk and raw milk from different collection centers cannot be transferred into the same compartment. In this paper, a DE metaheuristic was used to solve the problem. In order to improve the solution quality, five modified DE algorithms with two additional steps, reincarnation and survival processes, were proposed. In addition, the skipped customer and multi-route attributes are also developed in the decoding process in order to obtain a shorter traveling distance and lower truck usage in the system, especially if they are used together with the reincarnation and survival processes. The computational results reveal that the modified DE algorithms yield higher relative improvement (RI) on the total costs and also the RI on the number of vehicles used."
+    },
+    "10.1007/s10845-015-1055-3": {
+      "doi": "10.1007/s10845-015-1055-3",
+      "title": "A differential evolution algorithm for the capacitated VRP with flexibility of mixing pickup and delivery services and the maximum duration of a route in poultry industry",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.ejor.2015.01.019": {
+      "doi": "10.1016/j.ejor.2015.01.019",
+      "title": "The k-dissimilar vehicle routing problem",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1007/s10479-013-1465-6": {
+      "doi": "10.1007/s10479-013-1465-6",
+      "title": "New opportunities in operations research to improve pork supply chain efficiency",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.cor.2009.09.014": {
+      "doi": "10.1016/j.cor.2009.09.014",
+      "title": "Solving a rich vehicle routing and inventory problem using column generation",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.cor.2007.02.021": {
+      "doi": "10.1016/j.cor.2007.02.021",
+      "title": "A tabu search approach for the livestock collection problem",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.ejor.2006.03.042": {
+      "doi": "10.1016/j.ejor.2006.03.042",
+      "title": "An application of Special Ordered Sets to a periodic milk collection problem",
+      "attempts": {
+        "europepmc": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    },
+    "10.1016/j.ejor.2005.03.059": {
+      "doi": "10.1016/j.ejor.2005.03.059",
+      "title": "A flexible adaptive memory-based algorithm for real-life transportation operations: Two case studies from dairy and construction sector",
+      "attempts": {
+        "europepmc": {
+          "status": 0,
+          "err": "TimeoutError('The read operation timed out')",
+          "found_abstract": false
+        },
+        "pubmed": {
+          "status": 0,
+          "err": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "found_abstract": false
+        },
+        "crossref": {
+          "status": 200,
+          "err": "",
+          "found_abstract": false
+        },
+        "semanticscholar": {
+          "status": 403,
+          "err": "HTTP 403",
+          "found_abstract": false
+        }
+      }
+    }
+  }
+}

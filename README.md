@@ -48,18 +48,32 @@ ba-routing-review/
 ├── AI_POLICY.md                           # Transparency & human authorship policy
 ├── .github/PULL_REQUEST_TEMPLATE.md       # Standardized PR checklist & AI disclosure
 ├── protocol/
-│   └── prisma_protocol.md                 # PRISMA 2020 RQs, Boolean strings (Scopus/WoS/OpenAlex), IC/EC
+│   ├── prisma_protocol.md                 # PRISMA 2020 RQs, Boolean strings (Scopus/WoS/OpenAlex), IC/EC
+│   └── prisma_wave1_report.md             # Wave-1 PRISMA accounting, Mermaid flow diagram & Wave-2 checklist
 ├── manuscript/
-│   └── outline.md                         # 6-section Q1 Review & Tutorial manuscript blueprint
+│   ├── outline.md                         # 6-section Q1 Review & Tutorial manuscript blueprint
+│   └── section2_bibliometrics_report.md   # Wave-2 enrichment audit, ASF surge, OR-vs-Vet silo & 4-axis gap report
+├── data/
+│   ├── openalex_raw_corpus.csv            # Wave-1 OpenAlex harvest (n=207 deduplicated records)
+│   ├── prisma_screened_corpus.csv         # Audited Wave-1 PRISMA decisions (87 included / 120 excluded)
+│   ├── wave2_enriched_corpus.csv          # Wave-2 multi-API metadata + EuropePMC abstracts + curated verifications
+│   └── bibliometrics/                     # Machine-readable Section 2 tables (temporal, venue, geo, 4-axis joint)
+├── figures/                               # Publication-grade PDF + 300-DPI PNG figures for Section 2
 ├── taxonomy/
 │   ├── four_axis_schema.md                # Unified 4-axis mathematical classification framework
-│   └── coding_matrix_template.csv         # Structured extraction matrix for PRISMA full-text coding
+│   ├── coding_matrix_template.csv         # Structured extraction template for PRISMA full-text coding
+│   ├── wave1_coded_studies.csv            # Frozen Wave-1 baseline taxonomy coding (n=87)
+│   ├── wave2_coded_studies.csv            # Enriched Wave-2 taxonomy coding (n=87)
+│   └── core_feed_vrp_deep_matrix.csv      # Deep 26-column synthesis of 13 Core Animal/Fish Feed VRP studies
 ├── pitfalls/
 │   └── formal_modeling_pitfalls.md        # 4 formal formulation pitfalls, counterexamples & repairs
 ├── references/
 │   └── seed_references.bib                # Verified-DOI seed bibliography (prior reviews + 4 streams)
 └── scripts/
-    └── fetch_openalex_corpus.py           # Reproducible OpenAlex PRISMA corpus harvester & deduplicator
+    ├── fetch_openalex_corpus.py           # Reproducible OpenAlex PRISMA corpus harvester & deduplicator
+    ├── screen_prisma_corpus.py            # Deterministic PRISMA screening & Wave-1 taxonomy pipeline
+    ├── enrich_wave2_corpus.py             # Multi-API Wave-2 enrichment, Scopus/WoS importer & deep feed matrix builder
+    └── build_section2_bibliometrics.py    # Reproducible Section 2 bibliometric CSV, figure & report generator
 ```
 
 ---

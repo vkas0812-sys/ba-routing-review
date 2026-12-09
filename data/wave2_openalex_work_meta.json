@@ -1,0 +1,2034 @@
+{
+  "generated_at_utc": "2026-12-09T09:08:38.000592+00:00",
+  "total_cached": 87,
+  "newly_fetched": 87,
+  "errors": [],
+  "records": {
+    "10.17221/76/2025-agricecon": {
+      "doi": "10.17221/76/2025-agricecon",
+      "openalex_id": "https://openalex.org/W7154319902",
+      "publication_year": 2026,
+      "country_codes": [
+        "DE"
+      ],
+      "institution_names": [
+        "University of Hohenheim"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://agricecon.agriculturejournals.cz/doi/10.17221/76/2025-AGRICECON.pdf",
+      "volume": "72",
+      "issue": "4",
+      "pages": "253-271",
+      "keywords": "agricultural logistics; supply chain optimization; multi-criteria decision making; vehicle routing; path planning; perishable goods; seasonal demand; supply chain resilience",
+      "primary_topic": "Logistics and Infrastructure Analysis",
+      "subfield": "Transportation",
+      "field": "Social Sciences",
+      "referenced_works_count": 100,
+      "cited_by_count": 2
+    },
+    "10.1016/j.clrc.2026.100460": {
+      "doi": "10.1016/j.clrc.2026.100460",
+      "openalex_id": "https://openalex.org/W7166690309",
+      "publication_year": 2026,
+      "country_codes": [
+        "GB",
+        "JP",
+        "MY",
+        "TH",
+        "TW"
+      ],
+      "institution_names": [
+        "Khon Kaen University",
+        "Asia University",
+        "China Medical University",
+        "China Medical University Hospital"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1016/j.clrc.2026.100460",
+      "volume": "22",
+      "issue": "",
+      "pages": "100460",
+      "keywords": "vehicle routing; multi-period planning; precedence constraints; feed industry; hybrid particle swarm optimization; mixed integer programming; transportation cost minimization; green logistics",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 64,
+      "cited_by_count": 1
+    },
+    "10.3390/sym18020292": {
+      "doi": "10.3390/sym18020292",
+      "openalex_id": "https://openalex.org/W7127908947",
+      "publication_year": 2026,
+      "country_codes": [
+        "CN",
+        "US"
+      ],
+      "institution_names": [
+        "Chongqing Jiaotong University",
+        "Urban Vocational College of Sichuan",
+        "Clarkson University"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2073-8994/18/2/292/pdf",
+      "volume": "18",
+      "issue": "2",
+      "pages": "292",
+      "keywords": "dangerous goods transport; multimodal transport; route optimization; conditional value at risk; risk aversion; transshipment; time-dependent travel times; time windows",
+      "primary_topic": "Risk and Safety Analysis",
+      "subfield": "Safety, Risk, Reliability and Quality",
+      "field": "Engineering",
+      "referenced_works_count": 19,
+      "cited_by_count": 1
+    },
+    "10.35378/gujs.1629199": {
+      "doi": "10.35378/gujs.1629199",
+      "openalex_id": "https://openalex.org/W7160836110",
+      "publication_year": 2026,
+      "country_codes": [
+        "TR"
+      ],
+      "institution_names": [
+        "Kırıkkale University",
+        "Ostim Technical University"
+      ],
+      "oa_status": "diamond",
+      "oa_url": "https://dergipark.org.tr/en/download/article-file/4562000",
+      "volume": "39",
+      "issue": "2",
+      "pages": "1085-1099",
+      "keywords": "vehicle routing; animal vaccination; livestock vaccination; rotational model; vaccination schedule; livestock enterprises; Bayburt Province",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 10,
+      "cited_by_count": 0
+    },
+    "10.1016/j.jestch.2026.102533": {
+      "doi": "10.1016/j.jestch.2026.102533",
+      "openalex_id": "https://openalex.org/W7221848255",
+      "publication_year": 2026,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "Lanzhou Jiaotong University"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S2215098626002594/pdf",
+      "volume": "84",
+      "issue": "",
+      "pages": "102533",
+      "keywords": "hazardous materials logistics; multimodal transport; route optimization; emergency response capability; conditional value at risk; multi-objective optimization; NSGA-II; risk-cost trade-off",
+      "primary_topic": "Risk and Safety Analysis",
+      "subfield": "Safety, Risk, Reliability and Quality",
+      "field": "Engineering",
+      "referenced_works_count": 72,
+      "cited_by_count": 0
+    },
+    "10.1016/j.prevetmed.2026.106995": {
+      "doi": "10.1016/j.prevetmed.2026.106995",
+      "openalex_id": "https://openalex.org/W7165139941",
+      "publication_year": 2026,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "North Carolina State University"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S016758772600214X/pdf",
+      "volume": "256",
+      "issue": "",
+      "pages": "106995",
+      "keywords": "superspreaders; vehicle motion; pig movement; sow farms; disease surveillance; transmission routes; network comparison",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 52,
+      "cited_by_count": 0
+    },
+    "10.1016/j.prevetmed.2025.106447": {
+      "doi": "10.1016/j.prevetmed.2025.106447",
+      "openalex_id": "https://openalex.org/W4407133220",
+      "publication_year": 2025,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "North Carolina State University"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1016/j.prevetmed.2025.106447",
+      "volume": "237",
+      "issue": "",
+      "pages": "106447",
+      "keywords": "porcine epidemic diarrhea virus; trailers; cleaning and disinfection; fomites; quaternary ammonium compounds; glutaraldehyde; truck cabin",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 24,
+      "cited_by_count": 14
+    },
+    "10.1016/j.cor.2025.107187": {
+      "doi": "10.1016/j.cor.2025.107187",
+      "openalex_id": "https://openalex.org/W4411868919",
+      "publication_year": 2025,
+      "country_codes": [
+        "CN",
+        "GB"
+      ],
+      "institution_names": [
+        "Beijing Jiaotong University",
+        "Newcastle University"
+      ],
+      "oa_status": "green",
+      "oa_url": "http://doi.org/10.57711/82mc-z829",
+      "volume": "183",
+      "issue": "",
+      "pages": "107187",
+      "keywords": "dangerous goods transport; vehicle routing problem with time windows; transportation risk; augmented epsilon-constraint method; risk allocation",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 38,
+      "cited_by_count": 11
+    },
+    "10.1016/j.prevetmed.2025.106539": {
+      "doi": "10.1016/j.prevetmed.2025.106539",
+      "openalex_id": "https://openalex.org/W4409452167",
+      "publication_year": 2025,
+      "country_codes": [
+        "GB",
+        "US"
+      ],
+      "institution_names": [
+        "University of Surrey",
+        "University of Minnesota",
+        "North Carolina State University",
+        "University of Edinburgh"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://openresearch.surrey.ac.uk/view/delivery/44SUR_INST/12219039900002346/13219039880002346",
+      "volume": "240",
+      "issue": "",
+      "pages": "106539",
+      "keywords": "porcine reproductive and respiratory syndrome virus; disease transmission risk; network epidemiology; infection source identification; biosecurity; sow farms",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 37,
+      "cited_by_count": 11
+    },
+    "10.1016/j.prevetmed.2025.106650": {
+      "doi": "10.1016/j.prevetmed.2025.106650",
+      "openalex_id": "https://openalex.org/W4413019513",
+      "publication_year": 2025,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "North Carolina State University",
+        "University of Minnesota"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "244",
+      "issue": "",
+      "pages": "106650",
+      "keywords": "pig farms; vehicle rerouting; cleaning and disinfection; contact networks; network communities; disease prevention; vehicle motion",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 48,
+      "cited_by_count": 8
+    },
+    "10.1016/j.prevetmed.2025.106598": {
+      "doi": "10.1016/j.prevetmed.2025.106598",
+      "openalex_id": "https://openalex.org/W4411277576",
+      "publication_year": 2025,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "North Carolina State University",
+        "Animal and Plant Health Inspection Service",
+        "United States Department of Agriculture",
+        "Center for Epidemiology and Animal Health"
+      ],
+      "oa_status": "bronze",
+      "oa_url": "https://www.sciencedirect.com/science/article/am/pii/S0167587725001837",
+      "volume": "242",
+      "issue": "",
+      "pages": "106598",
+      "keywords": "African swine fever; disease elimination; pork industry; epidemic control measures; National Response Plan; contact tracing; mobility restrictions; surveillance zones",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 82,
+      "cited_by_count": 6
+    },
+    "10.1016/j.sca.2025.100123": {
+      "doi": "10.1016/j.sca.2025.100123",
+      "openalex_id": "https://openalex.org/W4409538777",
+      "publication_year": 2025,
+      "country_codes": [
+        "IT"
+      ],
+      "institution_names": [
+        "University of Modena and Reggio Emilia",
+        "University of Salerno"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1016/j.sca.2025.100123",
+      "volume": "10",
+      "issue": "",
+      "pages": "100123",
+      "keywords": "multi-depot vehicle routing problem; team orienteering problem; heterogeneous vehicles; dairy supply chain; heuristic algorithms; distance minimization; benchmark instances; milk demand",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 113,
+      "cited_by_count": 4
+    },
+    "10.1017/s0022029925101581": {
+      "doi": "10.1017/s0022029925101581",
+      "openalex_id": "https://openalex.org/W4415041478",
+      "publication_year": 2025,
+      "country_codes": [
+        "GB"
+      ],
+      "institution_names": [
+        "University of Liverpool"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5B8479583A0003055227843B9040613D/S0022029925101581a.pdf/div-class-title-disinfection-reduces-but-does-not-eliminate-drug-resistant-span-class-italic-escherichia-coli-span-from-livestock-trailers-following-transport-of-calves-div.pdf",
+      "volume": "92",
+      "issue": "3",
+      "pages": "468-473",
+      "keywords": "Escherichia coli; antimicrobial resistance; disinfection; cleaning methods; multidrug resistance; sulfonamide resistance; cephalosporin resistance; tetracycline resistance",
+      "primary_topic": "Antibiotic Resistance in Bacteria",
+      "subfield": "Microbiology (medical)",
+      "field": "Medicine",
+      "referenced_works_count": 23,
+      "cited_by_count": 3
+    },
+    "10.1016/j.prevetmed.2025.106472": {
+      "doi": "10.1016/j.prevetmed.2025.106472",
+      "openalex_id": "https://openalex.org/W4407755659",
+      "publication_year": 2025,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "Oklahoma State University"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1016/j.prevetmed.2025.106472",
+      "volume": "238",
+      "issue": "",
+      "pages": "106472",
+      "keywords": "livestock disease outbreaks; livestock transport; routing decisions; biosecurity; disease spread",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 52,
+      "cited_by_count": 2
+    },
+    "10.1016/j.sftr.2025.101272": {
+      "doi": "10.1016/j.sftr.2025.101272",
+      "openalex_id": "https://openalex.org/W4414143706",
+      "publication_year": 2025,
+      "country_codes": [
+        "IR",
+        "PE"
+      ],
+      "institution_names": [
+        "Islamic Azad University",
+        "Islamic Azad University South Tehran Branch",
+        "Pontificia Universidad Católica del Perú"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1016/j.sftr.2025.101272",
+      "volume": "10",
+      "issue": "",
+      "pages": "101272",
+      "keywords": "medical waste management; COVID-19 pandemic; location-routing problem; multi-objective optimization; CO2 emissions; fuzzy chance-constrained programming; triangular fuzzy numbers; demand uncertainty",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 46,
+      "cited_by_count": 2
+    },
+    "10.1016/j.ifacol.2025.11.597": {
+      "doi": "10.1016/j.ifacol.2025.11.597",
+      "openalex_id": "https://openalex.org/W4416788260",
+      "publication_year": 2025,
+      "country_codes": [
+        "IE"
+      ],
+      "institution_names": [
+        "University College Dublin"
+      ],
+      "oa_status": "diamond",
+      "oa_url": "https://doi.org/10.1016/j.ifacol.2025.11.597",
+      "volume": "59",
+      "issue": "21",
+      "pages": "113-118",
+      "keywords": "home health care; reverse logistics; medical waste management; location-routing problem; bi-objective optimization; sustainable waste management; network design",
+      "primary_topic": "Sustainable Supply Chain Management",
+      "subfield": "Strategy and Management",
+      "field": "Business, Management and Accounting",
+      "referenced_works_count": 20,
+      "cited_by_count": 2
+    },
+    "10.7451/cbe.2025.67.2.13": {
+      "doi": "10.7451/cbe.2025.67.2.13",
+      "openalex_id": "https://openalex.org/W7221007824",
+      "publication_year": 2025,
+      "country_codes": [
+        "CA"
+      ],
+      "institution_names": [
+        "University of Saskatchewan"
+      ],
+      "oa_status": "bronze",
+      "oa_url": "https://library.csbe-scgab.ca/docs/journal/67/C25599.pdf",
+      "volume": "67",
+      "issue": "1",
+      "pages": "2.13-2.26",
+      "keywords": "decontamination; surface contamination; Escherichia coli; weaned piglets; disease transmission; livestock transport; airborne dust",
+      "primary_topic": "Aerosol Filtration and Electrostatic Precipitation",
+      "subfield": "Electrical and Electronic Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 39,
+      "cited_by_count": 0
+    },
+    "10.1016/j.martra.2025.100139": {
+      "doi": "10.1016/j.martra.2025.100139",
+      "openalex_id": "https://openalex.org/W4413448261",
+      "publication_year": 2025,
+      "country_codes": [
+        "NO",
+        "US"
+      ],
+      "institution_names": [
+        "Norwegian University of Science and Technology",
+        "SINTEF Ocean",
+        "ExxonMobil (United States)"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://doi.org/10.1016/j.martra.2025.100139",
+      "volume": "9",
+      "issue": "",
+      "pages": "100139",
+      "keywords": "fish farms; inventory management; distribution cost minimization; matheuristic; hybrid genetic algorithm; genetic algorithm; local search; mixed integer programming",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 31,
+      "cited_by_count": 0
+    },
+    "10.1016/j.prevetmed.2024.106168": {
+      "doi": "10.1016/j.prevetmed.2024.106168",
+      "openalex_id": "https://openalex.org/W4392499871",
+      "publication_year": 2024,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "North Carolina State University"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://arxiv.org/pdf/2212.07466",
+      "volume": "226",
+      "issue": "",
+      "pages": "106168",
+      "keywords": "African swine fever virus; vehicle motion; contact networks; pig transport; vehicle disinfection; disease transmission risk",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 61,
+      "cited_by_count": 28
+    },
+    "10.1177/03611981231223186": {
+      "doi": "10.1177/03611981231223186",
+      "openalex_id": "https://openalex.org/W4391653770",
+      "publication_year": 2024,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "East China University of Science and Technology"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://doi.org/10.2139/ssrn.4264723",
+      "volume": "2678",
+      "issue": "8",
+      "pages": "901-918",
+      "keywords": "dangerous goods transport; risk equity; time-varying risk; population exposure risk; environmental risk; threshold setting; multi-objective optimization; epsilon-constraint method",
+      "primary_topic": "Risk and Safety Analysis",
+      "subfield": "Safety, Risk, Reliability and Quality",
+      "field": "Engineering",
+      "referenced_works_count": 68,
+      "cited_by_count": 19
+    },
+    "10.1080/21681015.2024.2405113": {
+      "doi": "10.1080/21681015.2024.2405113",
+      "openalex_id": "https://openalex.org/W4402815685",
+      "publication_year": 2024,
+      "country_codes": [
+        "GB",
+        "TH"
+      ],
+      "institution_names": [
+        "Khon Kaen University",
+        "University of Glasgow"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "42",
+      "issue": "4",
+      "pages": "349-368",
+      "keywords": "multi-depot vehicle routing problem; precedence constraints; split delivery; animal feed production; outsourcing; transportation cost minimization",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 48,
+      "cited_by_count": 4
+    },
+    "10.1016/j.prevetmed.2024.106370": {
+      "doi": "10.1016/j.prevetmed.2024.106370",
+      "openalex_id": "https://openalex.org/W4404058015",
+      "publication_year": 2024,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "University of Illinois Urbana-Champaign"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1016/j.prevetmed.2024.106370",
+      "volume": "234",
+      "issue": "",
+      "pages": "106370",
+      "keywords": "animal movement; human movement; disease transmission risk; swine biosecurity; network topology; small-world networks; scale-free networks; pork industry",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 44,
+      "cited_by_count": 3
+    },
+    "10.23977/ftte.2024.040104": {
+      "doi": "10.23977/ftte.2024.040104",
+      "openalex_id": "https://openalex.org/W4398768473",
+      "publication_year": 2024,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "Southwest Jiaotong University"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://www.clausiuspress.com/assets/default/article/2024/05/24/article_1716545968.pdf",
+      "volume": "4",
+      "issue": "1",
+      "pages": "",
+      "keywords": "infectious medical waste; reverse logistics; location-routing problem; bi-objective optimization; COVID-19 pandemic; waste collection and transportation; risk-cost trade-off; Pareto optimality",
+      "primary_topic": "Healthcare and Environmental Waste Management",
+      "subfield": "Public Health, Environmental and Occupational Health",
+      "field": "Medicine",
+      "referenced_works_count": 14,
+      "cited_by_count": 2
+    },
+    "10.20895/infotel.v16i2.1130": {
+      "doi": "10.20895/infotel.v16i2.1130",
+      "openalex_id": "https://openalex.org/W4401197308",
+      "publication_year": 2024,
+      "country_codes": [
+        "ID"
+      ],
+      "institution_names": [
+        "Institut Teknologi Telkom Purwokerto"
+      ],
+      "oa_status": "gold",
+      "oa_url": "http://dx.doi.org/10.20895/infotel.v16i2.1130",
+      "volume": "16",
+      "issue": "2",
+      "pages": "332-352",
+      "keywords": "vehicle routing; poultry distribution; real-time monitoring; mobile technology; digital twin; delivery time windows; travel distance minimization; vehicle capacity",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 33,
+      "cited_by_count": 1
+    },
+    "10.55003/eth.410304": {
+      "doi": "10.55003/eth.410304",
+      "openalex_id": "https://openalex.org/W4402994275",
+      "publication_year": 2024,
+      "country_codes": [
+        "TH"
+      ],
+      "institution_names": [
+        "Khon Kaen University"
+      ],
+      "oa_status": "diamond",
+      "oa_url": "https://ph01.tci-thaijo.org/index.php/lej/article/download/255644/172802",
+      "volume": "41",
+      "issue": "3",
+      "pages": "",
+      "keywords": "feed industry; transportation cost minimization; route optimization; mixed-integer linear programming; small and medium-sized enterprises",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 22,
+      "cited_by_count": 0
+    },
+    "10.1016/j.cie.2023.109066": {
+      "doi": "10.1016/j.cie.2023.109066",
+      "openalex_id": "https://openalex.org/W4318773910",
+      "publication_year": 2023,
+      "country_codes": [
+        "CA",
+        "CN"
+      ],
+      "institution_names": [
+        "Memorial University of Newfoundland",
+        "Guangdong University of Technology"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9890827/pdf/main.pdf",
+      "volume": "177",
+      "issue": "",
+      "pages": "109066",
+      "keywords": "infectious waste management; medical waste; COVID-19 pandemic; location-routing problem; time windows; chance constraints; stochastic programming; branch-and-price",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 42,
+      "cited_by_count": 53
+    },
+    "10.1016/j.eswa.2023.121035": {
+      "doi": "10.1016/j.eswa.2023.121035",
+      "openalex_id": "https://openalex.org/W4385299709",
+      "publication_year": 2023,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "Xi'an Jiaotong University",
+        "Xi'an Technological University",
+        "Xi'an University of Technology"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://doi.org/10.2139/ssrn.4450720",
+      "volume": "234",
+      "issue": "",
+      "pages": "121035",
+      "keywords": "medical waste collection; infectious disease risk; epsilon-constraint method; Pareto front; transportation cost minimization",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 48,
+      "cited_by_count": 41
+    },
+    "10.1016/j.asoc.2023.110854": {
+      "doi": "10.1016/j.asoc.2023.110854",
+      "openalex_id": "https://openalex.org/W4386914339",
+      "publication_year": 2023,
+      "country_codes": [
+        "IN"
+      ],
+      "institution_names": [
+        "Vidyasagar University"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "148",
+      "issue": "",
+      "pages": "110854",
+      "keywords": "waste management; multi-objective optimization; time windows; carbon emission reduction; Pareto optimal solutions; TOPSIS; neutrosophic linear programming; global criterion method",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 36,
+      "cited_by_count": 34
+    },
+    "10.1007/s41660-023-00339-6": {
+      "doi": "10.1007/s41660-023-00339-6",
+      "openalex_id": "https://openalex.org/W4382281366",
+      "publication_year": 2023,
+      "country_codes": [
+        "IR"
+      ],
+      "institution_names": [
+        "University of Tehran",
+        "Kharazmi University"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "7",
+      "issue": "5",
+      "pages": "1289-1317",
+      "keywords": "greenhouse gas emissions; vehicle routing; sustainable transport; transportation cost minimization; vehicle fleet size; Tehran",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 74,
+      "cited_by_count": 12
+    },
+    "10.1109/access.2023.3338018": {
+      "doi": "10.1109/access.2023.3338018",
+      "openalex_id": "https://openalex.org/W4389164435",
+      "publication_year": 2023,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "Xi'an Technological University",
+        "Xi'an University of Technology",
+        "Xi'an Jiaotong University"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10335678.pdf",
+      "volume": "12",
+      "issue": "",
+      "pages": "2868-2881",
+      "keywords": "route optimization; transportation risk; two-stage decision making; epsilon-constraint method; NSGA-II; medical waste disposal; multi-objective optimization",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 29,
+      "cited_by_count": 12
+    },
+    "10.1016/j.compag.2023.107995": {
+      "doi": "10.1016/j.compag.2023.107995",
+      "openalex_id": "https://openalex.org/W4382877225",
+      "publication_year": 2023,
+      "country_codes": [
+        "CO",
+        "ES"
+      ],
+      "institution_names": [
+        "Universidad de La Sabana",
+        "Universitat de Lleida",
+        "Agrotecnio - Centre for Food and Agriculture Research"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1016/j.compag.2023.107995",
+      "volume": "211",
+      "issue": "",
+      "pages": "107995",
+      "keywords": "vehicle routing; heterogeneous fleet; CO2 emissions; fleet configuration; dairy logistics; branch and bound; iterated local search",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 59,
+      "cited_by_count": 9
+    },
+    "10.1080/23302674.2023.2190852": {
+      "doi": "10.1080/23302674.2023.2190852",
+      "openalex_id": "https://openalex.org/W4366292761",
+      "publication_year": 2023,
+      "country_codes": [
+        "IR"
+      ],
+      "institution_names": [
+        "Qazvin Islamic Azad University",
+        "University of Tehran"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://doi.org/10.2139/ssrn.4156577",
+      "volume": "10",
+      "issue": "1",
+      "pages": "2190852",
+      "keywords": "vehicle routing; heterogeneous vehicles; milk blending; time windows; scheduling; dairy supply chain; hybrid metaheuristic; variable neighborhood search",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 41,
+      "cited_by_count": 7
+    },
+    "10.5902/1983465973406": {
+      "doi": "10.5902/1983465973406",
+      "openalex_id": "https://openalex.org/W4390399372",
+      "publication_year": 2023,
+      "country_codes": [
+        "BR"
+      ],
+      "institution_names": [
+        "Federal Institute of São Paulo",
+        "Fundação Dom Cabral",
+        "Universidade Federal do Rio Grande"
+      ],
+      "oa_status": "diamond",
+      "oa_url": "http://dx.doi.org/10.5902/1983465973406",
+      "volume": "16",
+      "issue": "",
+      "pages": "e1",
+      "keywords": "animal welfare; supply chain sustainability; food supply chain; transport distance; transport modes; animal welfare standards",
+      "primary_topic": "Food Supply Chain Traceability",
+      "subfield": "Food Science",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 35,
+      "cited_by_count": 3
+    },
+    "10.26650/jtl.2023.1101161": {
+      "doi": "10.26650/jtl.2023.1101161",
+      "openalex_id": "https://openalex.org/W4385896810",
+      "publication_year": 2023,
+      "country_codes": [],
+      "institution_names": [],
+      "oa_status": "diamond",
+      "oa_url": "http://dx.doi.org/10.26650/jtl.2023.1101161",
+      "volume": "8",
+      "issue": "1",
+      "pages": "1-12",
+      "keywords": "livestock feed industry; transportation cost minimization; simulated annealing; genetic algorithm",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 29,
+      "cited_by_count": 2
+    },
+    "10.1504/ijlsm.2026.153539": {
+      "doi": "10.1504/ijlsm.2026.153539",
+      "openalex_id": "https://openalex.org/W4390499667",
+      "publication_year": 2023,
+      "country_codes": [
+        "BR"
+      ],
+      "institution_names": [
+        "Universidade Federal do Espírito Santo"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "54",
+      "issue": "1",
+      "pages": "109-134",
+      "keywords": "milk collection; dairy supply chain; vehicle routing; metaheuristic algorithms; transportation cost minimization; route planning; developing countries; dairy farms",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 0,
+      "cited_by_count": 0
+    },
+    "10.1016/j.jenvman.2022.115888": {
+      "doi": "10.1016/j.jenvman.2022.115888",
+      "openalex_id": "https://openalex.org/W4294816514",
+      "publication_year": 2022,
+      "country_codes": [
+        "CN",
+        "DK",
+        "IN",
+        "IR",
+        "KR"
+      ],
+      "institution_names": [
+        "University of Southern Denmark",
+        "Yonsei University",
+        "Woxsen School of Business",
+        "Shanghai Maritime University"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S030147972201461X/pdf",
+      "volume": "322",
+      "issue": "",
+      "pages": "115888",
+      "keywords": "medical waste management; reverse logistics network design; circular economy; green logistics; infectious waste; vehicle routing; facility location; bi-objective optimization",
+      "primary_topic": "Healthcare and Environmental Waste Management",
+      "subfield": "Public Health, Environmental and Occupational Health",
+      "field": "Medicine",
+      "referenced_works_count": 43,
+      "cited_by_count": 136
+    },
+    "10.1111/tbed.14488": {
+      "doi": "10.1111/tbed.14488",
+      "openalex_id": "https://openalex.org/W4213185977",
+      "publication_year": 2022,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "North Carolina State University",
+        "University of Minnesota"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/tbed.14488",
+      "volume": "69",
+      "issue": "5",
+      "pages": "e1549-e1560",
+      "keywords": "porcine reproductive and respiratory syndrome virus; between-farm transmission; transmission routes; vehicular networks; pig movement; feed ingredients; animal by-products; meat and bone meal",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 60,
+      "cited_by_count": 46
+    },
+    "10.3390/ijerph19159735": {
+      "doi": "10.3390/ijerph19159735",
+      "openalex_id": "https://openalex.org/W4290601358",
+      "publication_year": 2022,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "Chongqing University"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/1660-4601/19/15/9735/pdf?version=1659923225",
+      "volume": "19",
+      "issue": "15",
+      "pages": "9735",
+      "keywords": "infectious medical waste; reverse logistics network; COVID-19 pandemic; augmented epsilon-constraint method; infection risk reduction",
+      "primary_topic": "Healthcare and Environmental Waste Management",
+      "subfield": "Public Health, Environmental and Occupational Health",
+      "field": "Medicine",
+      "referenced_works_count": 59,
+      "cited_by_count": 41
+    },
+    "10.1016/j.prevetmed.2023.105962": {
+      "doi": "10.1016/j.prevetmed.2023.105962",
+      "openalex_id": "https://openalex.org/W4380367768",
+      "publication_year": 2022,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "North Carolina State University",
+        "Animal and Plant Health Inspection Service",
+        "United States Department of Agriculture",
+        "Center for Epidemiology and Animal Health"
+      ],
+      "oa_status": "bronze",
+      "oa_url": "https://www.sciencedirect.com/science/article/am/pii/S0167587723001265",
+      "volume": "217",
+      "issue": "",
+      "pages": "105962",
+      "keywords": "African swine fever; local spread; quarantine; depopulation; mobility restrictions; contact tracing; disease surveillance; epidemic control",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 82,
+      "cited_by_count": 38
+    },
+    "10.1016/j.ejor.2022.06.007": {
+      "doi": "10.1016/j.ejor.2022.06.007",
+      "openalex_id": "https://openalex.org/W4281612177",
+      "publication_year": 2022,
+      "country_codes": [
+        "IR"
+      ],
+      "institution_names": [
+        "Iran University of Science and Technology"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "305",
+      "issue": "2",
+      "pages": "685-707",
+      "keywords": "time-dependent routing; interval type-2 fuzzy logic controller; transportation risk; population density; multi-objective optimization; decomposition-based evolutionary algorithms; adaptive large neighborhood search; Pareto front approximation",
+      "primary_topic": "Risk and Safety Analysis",
+      "subfield": "Safety, Risk, Reliability and Quality",
+      "field": "Engineering",
+      "referenced_works_count": 85,
+      "cited_by_count": 36
+    },
+    "10.3390/joitmc8010015": {
+      "doi": "10.3390/joitmc8010015",
+      "openalex_id": "https://openalex.org/W4205169883",
+      "publication_year": 2022,
+      "country_codes": [
+        "TH"
+      ],
+      "institution_names": [
+        "Khon Kaen University"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2199-8531/8/1/15/pdf?version=1641796761",
+      "volume": "8",
+      "issue": "1",
+      "pages": "15",
+      "keywords": "multi-depot vehicle routing problem; outbound logistics; poultry industry; transportation cost minimization; local search; mixed integer programming; Thailand",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 55,
+      "cited_by_count": 23
+    },
+    "10.1016/j.cor.2022.105806": {
+      "doi": "10.1016/j.cor.2022.105806",
+      "openalex_id": "https://openalex.org/W4220706691",
+      "publication_year": 2022,
+      "country_codes": [
+        "NO"
+      ],
+      "institution_names": [
+        "Norwegian University of Science and Technology",
+        "SINTEF Ocean"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S0305054822000922/pdf",
+      "volume": "144",
+      "issue": "",
+      "pages": "105806",
+      "keywords": "salmon feed; rich vehicle routing problem; multi-depot vehicle routing problem; time windows; adaptive large neighborhood search; decomposition heuristic; mixed integer programming model; production scheduling",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 41,
+      "cited_by_count": 15
+    },
+    "10.1080/13675567.2022.2074381": {
+      "doi": "10.1080/13675567.2022.2074381",
+      "openalex_id": "https://openalex.org/W4280583540",
+      "publication_year": 2022,
+      "country_codes": [
+        "PL",
+        "TH"
+      ],
+      "institution_names": [
+        "Khon Kaen University",
+        "Nakhon Phanom University",
+        "Poznań University of Technology"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "27",
+      "issue": "2",
+      "pages": "284-308",
+      "keywords": "cross-docking; bat algorithm; hybrid metaheuristic; time windows; poultry industry; food logistics; transportation cost minimization; vehicle count minimization",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 41,
+      "cited_by_count": 13
+    },
+    "10.23917/jiti.v21i1.17430": {
+      "doi": "10.23917/jiti.v21i1.17430",
+      "openalex_id": "https://openalex.org/W4285811194",
+      "publication_year": 2022,
+      "country_codes": [
+        "ID"
+      ],
+      "institution_names": [
+        "Institut Teknologi Telkom Purwokerto"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://journals.ums.ac.id/index.php/jiti/article/download/17430/7682",
+      "volume": "21",
+      "issue": "1",
+      "pages": "104-112",
+      "keywords": "capacitated vehicle routing problem; heterogeneous fleet; Clarke and Wright savings algorithm; poultry distribution; delivery route optimization; vehicle capacity; distance matrix; Euclidean distance",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 17,
+      "cited_by_count": 8
+    },
+    "10.15282/jmmst.v6i1.6910": {
+      "doi": "10.15282/jmmst.v6i1.6910",
+      "openalex_id": "https://openalex.org/W4280569574",
+      "publication_year": 2022,
+      "country_codes": [
+        "ID"
+      ],
+      "institution_names": [
+        "Telkom University",
+        "Universitas Esa Unggul"
+      ],
+      "oa_status": "diamond",
+      "oa_url": "https://journal.ump.edu.my/jmmst/article/download/6910/1500",
+      "volume": "6",
+      "issue": "1",
+      "pages": "23-31",
+      "keywords": "vehicle routing; simulated annealing; delivery route optimization; nearest neighbor heuristic; distribution cost reduction; travel time reduction; logistics distribution system",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 4,
+      "cited_by_count": 2
+    },
+    "10.3390/jrfm14110519": {
+      "doi": "10.3390/jrfm14110519",
+      "openalex_id": "https://openalex.org/W3210181913",
+      "publication_year": 2021,
+      "country_codes": [
+        "IR",
+        "PL"
+      ],
+      "institution_names": [
+        "University of Gdańsk",
+        "Academic Center for Education, Culture and Research",
+        "Islamic Azad University",
+        "Islamic Azad University Central Tehran Branch"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://www.mdpi.com/1911-8074/14/11/519/pdf?version=1635851645",
+      "volume": "14",
+      "issue": "11",
+      "pages": "519",
+      "keywords": "supply chain network design; COVID-19 pandemic; medical device distribution; facility location; flow allocation; vehicle routing; time windows; social distancing",
+      "primary_topic": "Sustainable Supply Chain Management",
+      "subfield": "Strategy and Management",
+      "field": "Business, Management and Accounting",
+      "referenced_works_count": 60,
+      "cited_by_count": 68
+    },
+    "10.3201/eid2707.204230": {
+      "doi": "10.3201/eid2707.204230",
+      "openalex_id": "https://openalex.org/W3177407679",
+      "publication_year": 2021,
+      "country_codes": [
+        "GB",
+        "HK",
+        "KR"
+      ],
+      "institution_names": [
+        "Royal Veterinary College",
+        "Kangwon National University",
+        "City University of Hong Kong",
+        "Animal and Plant Quarantine Agency"
+      ],
+      "oa_status": "diamond",
+      "oa_url": "https://wwwnc.cdc.gov/eid/article/27/7/pdfs/20-4230.pdf",
+      "volume": "27",
+      "issue": "7",
+      "pages": "1909-1918",
+      "keywords": "African swine fever virus; transmission dynamics; wild boar; vehicle motion; pig farms; farm-to-farm transmission; GPS tracking; disease surveillance",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 19,
+      "cited_by_count": 54
+    },
+    "10.3390/app11209551": {
+      "doi": "10.3390/app11209551",
+      "openalex_id": "https://openalex.org/W3207424192",
+      "publication_year": 2021,
+      "country_codes": [
+        "SA",
+        "TN"
+      ],
+      "institution_names": [
+        "Tunis University",
+        "Prince Sattam Bin Abdulaziz University",
+        "Alfaisal University",
+        "University of Sfax"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2076-3417/11/20/9551/pdf?version=1634291403",
+      "volume": "11",
+      "issue": "20",
+      "pages": "9551",
+      "keywords": "mixed-integer linear programming; poultry industry; delivery route optimization",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 29,
+      "cited_by_count": 47
+    },
+    "10.1016/j.jclepro.2021.128951": {
+      "doi": "10.1016/j.jclepro.2021.128951",
+      "openalex_id": "https://openalex.org/W3197059557",
+      "publication_year": 2021,
+      "country_codes": [
+        "CA"
+      ],
+      "institution_names": [
+        "Memorial University of Newfoundland"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "322",
+      "issue": "",
+      "pages": "128951",
+      "keywords": "dangerous goods transport; location-routing problem; time-varying parameters; time windows; robust optimization; scenario-based optimization; vehicle routing; augmented epsilon-constraint method",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 44,
+      "cited_by_count": 41
+    },
+    "10.1287/inte.2021.1110": {
+      "doi": "10.1287/inte.2021.1110",
+      "openalex_id": "https://openalex.org/W4200590814",
+      "publication_year": 2021,
+      "country_codes": [
+        "ES"
+      ],
+      "institution_names": [
+        "Universitat Oberta de Catalunya"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "52",
+      "issue": "3",
+      "pages": "267-282",
+      "keywords": "digital twin; livestock feeding; feed supply chain; delivery route optimization; decision support",
+      "primary_topic": "Supply Chain and Inventory Management",
+      "subfield": "Management Science and Operations Research",
+      "field": "Decision Sciences",
+      "referenced_works_count": 21,
+      "cited_by_count": 33
+    },
+    "10.1038/s41598-021-03284-x": {
+      "doi": "10.1038/s41598-021-03284-x",
+      "openalex_id": "https://openalex.org/W4200405920",
+      "publication_year": 2021,
+      "country_codes": [
+        "HK",
+        "KR"
+      ],
+      "institution_names": [
+        "Korea University",
+        "Animal and Plant Quarantine Agency",
+        "City University of Hong Kong"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://www.nature.com/articles/s41598-021-03284-x.pdf",
+      "volume": "11",
+      "issue": "1",
+      "pages": "24163",
+      "keywords": "highly pathogenic avian influenza; H5N6; vehicle motion; phylogenetic clusters; contact networks; poultry trade; disease spread; Bayesian model",
+      "primary_topic": "Influenza Virus Research Studies",
+      "subfield": "Epidemiology",
+      "field": "Medicine",
+      "referenced_works_count": 30,
+      "cited_by_count": 31
+    },
+    "10.1111/tbed.14335": {
+      "doi": "10.1111/tbed.14335",
+      "openalex_id": "https://openalex.org/W3200406978",
+      "publication_year": 2021,
+      "country_codes": [
+        "US"
+      ],
+      "institution_names": [
+        "Kansas State University"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://doi.org/10.1111/tbed.14335",
+      "volume": "69",
+      "issue": "1",
+      "pages": "103-114",
+      "keywords": "African swine fever virus; surface contamination; feed manufacturing; pig farming; biosecurity; pathogen transmission routes; disinfection; feed distribution",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 29,
+      "cited_by_count": 31
+    },
+    "10.1108/k-01-2021-0012": {
+      "doi": "10.1108/k-01-2021-0012",
+      "openalex_id": "https://openalex.org/W3166816680",
+      "publication_year": 2021,
+      "country_codes": [
+        "GB",
+        "IR"
+      ],
+      "institution_names": [
+        "Kharazmi University",
+        "Khatam University",
+        "De Montfort University",
+        "University of Tehran"
+      ],
+      "oa_status": "green",
+      "oa_url": "http://hdl.handle.net/10545/625804",
+      "volume": "51",
+      "issue": "4",
+      "pages": "1498-1531",
+      "keywords": "location-inventory-routing problem; multi-echelon supply chain; two-stage stochastic programming; mixed-integer linear programming; heterogeneous fleet; holding cost; transportation cost minimization",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 63,
+      "cited_by_count": 30
+    },
+    "10.1016/j.cie.2021.107282": {
+      "doi": "10.1016/j.cie.2021.107282",
+      "openalex_id": "https://openalex.org/W3142592920",
+      "publication_year": 2021,
+      "country_codes": [
+        "IR"
+      ],
+      "institution_names": [
+        "Mazandaran University of Science and Technology",
+        "Sharif University of Technology",
+        "University of Tehran"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "158",
+      "issue": "",
+      "pages": "107282",
+      "keywords": "closed-loop supply chain; vehicle routing; customer satisfaction; CO2 emissions; greenhouse gas emissions; reverse logistics",
+      "primary_topic": "Sustainable Supply Chain Management",
+      "subfield": "Strategy and Management",
+      "field": "Business, Management and Accounting",
+      "referenced_works_count": 80,
+      "cited_by_count": 29
+    },
+    "10.3390/su13031262": {
+      "doi": "10.3390/su13031262",
+      "openalex_id": "https://openalex.org/W3121980869",
+      "publication_year": 2021,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "Hebei University of Engineering",
+        "Shijiazhuang Tiedao University",
+        "Beijing University of Chemical Technology"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://www.mdpi.com/2071-1050/13/3/1262/pdf?version=1611655283",
+      "volume": "13",
+      "issue": "3",
+      "pages": "1262",
+      "keywords": "dangerous goods transport; multi-depot vehicle routing problem; heterogeneous vehicles; risk-cost trade-off; bi-objective optimization; epsilon-constraint method; genetic algorithm; Pareto optimal solutions",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 36,
+      "cited_by_count": 27
+    },
+    "10.1515/ijfe-2021-0295": {
+      "doi": "10.1515/ijfe-2021-0295",
+      "openalex_id": "https://openalex.org/W3217434322",
+      "publication_year": 2021,
+      "country_codes": [
+        "IT"
+      ],
+      "institution_names": [
+        "University of Campania \"Luigi Vanvitelli\"",
+        "University of Parma"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "18",
+      "issue": "3",
+      "pages": "239-252",
+      "keywords": "vehicle routing; milk collection; dairy industry; nearest neighbor heuristic; capacity constraints; time windows; stochastic travel times; supply variability",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 44,
+      "cited_by_count": 8
+    },
+    "10.1016/j.trpro.2021.11.052": {
+      "doi": "10.1016/j.trpro.2021.11.052",
+      "openalex_id": "https://openalex.org/W4206674912",
+      "publication_year": 2021,
+      "country_codes": [
+        "CO",
+        "ES"
+      ],
+      "institution_names": [
+        "Universitat Oberta de Catalunya",
+        "Universidad de La Sabana"
+      ],
+      "oa_status": "diamond",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S2352146521008115/pdf",
+      "volume": "58",
+      "issue": "",
+      "pages": "385-392",
+      "keywords": "rich vehicle routing problem; agri-food supply chains; vehicle access restrictions; animal source foods",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 22,
+      "cited_by_count": 5
+    },
+    "10.1016/j.ejor.2020.11.009": {
+      "doi": "10.1016/j.ejor.2020.11.009",
+      "openalex_id": "https://openalex.org/W3103852614",
+      "publication_year": 2020,
+      "country_codes": [
+        "CN",
+        "DE"
+      ],
+      "institution_names": [
+        "Technical University of Munich",
+        "Otto-von-Guericke-Universität Magdeburg",
+        "Beijing Jiaotong University"
+      ],
+      "oa_status": "hybrid",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S0377221720309553/pdf",
+      "volume": "292",
+      "issue": "3",
+      "pages": "799-817",
+      "keywords": "capacitated vehicle routing problem; order assignment; problem typology; modeling framework",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 87,
+      "cited_by_count": 108
+    },
+    "10.1007/s00291-020-00609-6": {
+      "doi": "10.1007/s00291-020-00609-6",
+      "openalex_id": "https://openalex.org/W3103628881",
+      "publication_year": 2020,
+      "country_codes": [
+        "IR"
+      ],
+      "institution_names": [
+        "University of Tehran"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "43",
+      "issue": "1",
+      "pages": "155-188",
+      "keywords": "vaccine distribution; vehicle routing; SIR model; bi-objective optimization; disaster response; infectious disease control; priority groups; social costs",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 51,
+      "cited_by_count": 58
+    },
+    "10.1016/j.jtte.2020.08.003": {
+      "doi": "10.1016/j.jtte.2020.08.003",
+      "openalex_id": "https://openalex.org/W3095575172",
+      "publication_year": 2020,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "Nanjing Agricultural University"
+      ],
+      "oa_status": "diamond",
+      "oa_url": "https://www.sciencedirect.com/science/article/pii/S2095756420301434/pdf",
+      "volume": "8",
+      "issue": "2",
+      "pages": "196-208",
+      "keywords": "vehicle routing; split delivery; cold chain; vehicle assignment; delivery routing; infectious disease risk; response time (emergency services); improved genetic algorithm",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 50,
+      "cited_by_count": 39
+    },
+    "10.1108/k-10-2019-0652": {
+      "doi": "10.1108/k-10-2019-0652",
+      "openalex_id": "https://openalex.org/W3015939984",
+      "publication_year": 2020,
+      "country_codes": [
+        "IR"
+      ],
+      "institution_names": [
+        "Kharazmi University",
+        "Khatam University",
+        "University of Tehran",
+        "Islamic Azad University, Karaj"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "50",
+      "issue": "1",
+      "pages": "66-99",
+      "keywords": "location-inventory-routing problem; heterogeneous vehicles; multi-period planning; mixed-integer linear programming; livestock feed supply; refrigerated transportation; holding cost",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 44,
+      "cited_by_count": 34
+    },
+    "10.1109/access.2020.3025315": {
+      "doi": "10.1109/access.2020.3025315",
+      "openalex_id": "https://openalex.org/W3088857365",
+      "publication_year": 2020,
+      "country_codes": [
+        "CN"
+      ],
+      "institution_names": [
+        "Shandong University of Finance and Economics"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/8948470/09203880.pdf",
+      "volume": "8",
+      "issue": "",
+      "pages": "172808-172828",
+      "keywords": "dangerous goods transport; door-to-door delivery; hub-and-spoke networks; demand uncertainty; triangular fuzzy numbers; level of service; risk control; last-mile delivery",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 45,
+      "cited_by_count": 28
+    },
+    "10.1111/itor.12776": {
+      "doi": "10.1111/itor.12776",
+      "openalex_id": "https://openalex.org/W3003425327",
+      "publication_year": 2020,
+      "country_codes": [
+        "ES"
+      ],
+      "institution_names": [
+        "Universitat Oberta de Catalunya",
+        "Universitat Rovira i Virgili"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "27",
+      "issue": "6",
+      "pages": "2785-2816",
+      "keywords": "inventory routing problem; stochastic demand; simheuristic; multi-period optimization; online data; supply chain analytics",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 76,
+      "cited_by_count": 27
+    },
+    "10.1080/00207543.2020.1846219": {
+      "doi": "10.1080/00207543.2020.1846219",
+      "openalex_id": "https://openalex.org/W3110552510",
+      "publication_year": 2020,
+      "country_codes": [
+        "IN"
+      ],
+      "institution_names": [
+        "National Institute of Technology Calicut"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "60",
+      "issue": "3",
+      "pages": "912-941",
+      "keywords": "green vehicle routing problem; milk collection; dairy industry; green logistics; ant colony optimization; variable neighborhood search; hybrid metaheuristic; integer linear programming",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 82,
+      "cited_by_count": 25
+    },
+    "10.1371/journal.pone.0217974": {
+      "doi": "10.1371/journal.pone.0217974",
+      "openalex_id": "https://openalex.org/W2947759582",
+      "publication_year": 2019,
+      "country_codes": [
+        "CH"
+      ],
+      "institution_names": [
+        "University of Zurich",
+        "Swiss Federal Institute for Forest, Snow and Landscape Research",
+        "FHNW University of Applied Sciences and Arts Northwestern Switzerland",
+        "University of Bern"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0217974&type=printable",
+      "volume": "14",
+      "issue": "5",
+      "pages": "e0217974",
+      "keywords": "animal movement; infectious disease transmission; contact networks; network topology; dynamic networks; disease outbreak risk; livestock ownership; Switzerland",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 34,
+      "cited_by_count": 31
+    },
+    "10.1016/j.jclepro.2018.09.228": {
+      "doi": "10.1016/j.jclepro.2018.09.228",
+      "openalex_id": "https://openalex.org/W2893163390",
+      "publication_year": 2018,
+      "country_codes": [
+        "CO",
+        "FR"
+      ],
+      "institution_names": [
+        "Université de Technologie de Troyes",
+        "Universidad Nacional de Colombia",
+        "Universidad de Los Andes"
+      ],
+      "oa_status": "green",
+      "oa_url": "http://hdl.handle.net/1992/47076",
+      "volume": "206",
+      "issue": "",
+      "pages": "976-986",
+      "keywords": "dangerous goods transport; vehicle routing; bi-objective optimization; multi-objective optimization; transportation costs; epsilon-constraint method; Pareto front approximation; risk assessment",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 25,
+      "cited_by_count": 79
+    },
+    "10.1016/j.swevo.2018.02.002": {
+      "doi": "10.1016/j.swevo.2018.02.002",
+      "openalex_id": "https://openalex.org/W2794216476",
+      "publication_year": 2018,
+      "country_codes": [
+        "FR"
+      ],
+      "institution_names": [
+        "Centre National de la Recherche Scientifique",
+        "Institut national de recherche en sciences et technologies du numérique",
+        "Centre de Recherche en Informatique, Signal et Automatique de Lille",
+        "Laboratoire d'Informatique Fondamentale de Lille"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "40",
+      "issue": "",
+      "pages": "166-183",
+      "keywords": "triangular fuzzy numbers; vehicle routing; demand uncertainty",
+      "primary_topic": "Advanced Multi-Objective Optimization Algorithms",
+      "subfield": "Computational Theory and Mathematics",
+      "field": "Computer Science",
+      "referenced_works_count": 42,
+      "cited_by_count": 48
+    },
+    "10.1109/tem.2018.2832049": {
+      "doi": "10.1109/tem.2018.2832049",
+      "openalex_id": "https://openalex.org/W2807729037",
+      "publication_year": 2018,
+      "country_codes": [
+        "CN",
+        "US"
+      ],
+      "institution_names": [
+        "Xi'an Jiaotong University",
+        "University of Florida"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "66",
+      "issue": "3",
+      "pages": "429-442",
+      "keywords": "dangerous goods transport; vehicle routing; bi-objective optimization; transportation cost minimization; epsilon-constraint method; approximation algorithms",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 46,
+      "cited_by_count": 44
+    },
+    "10.1371/journal.pone.0193223": {
+      "doi": "10.1371/journal.pone.0193223",
+      "openalex_id": "https://openalex.org/W2793339804",
+      "publication_year": 2018,
+      "country_codes": [
+        "CA",
+        "SE"
+      ],
+      "institution_names": [
+        "Linköping University",
+        "University of Skövde",
+        "Forestry Research Institute of Sweden",
+        "Université Laval"
+      ],
+      "oa_status": "gold",
+      "oa_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0193223&type=printable",
+      "volume": "13",
+      "issue": "3",
+      "pages": "e0193223",
+      "keywords": "route optimization; animal welfare; cattle transport; vehicle routing; pickup and delivery; transport regulation; transportation costs; environmental impact",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 54,
+      "cited_by_count": 32
+    },
+    "10.1093/imaman/dpy010": {
+      "doi": "10.1093/imaman/dpy010",
+      "openalex_id": "https://openalex.org/W2885530059",
+      "publication_year": 2018,
+      "country_codes": [
+        "ES"
+      ],
+      "institution_names": [
+        "Universidade de Santiago de Compostela"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://minerva.usc.es/bitstreams/e7b9e1c1-a420-4fb6-9868-4a48cdf952f7/download",
+      "volume": "30",
+      "issue": "4",
+      "pages": "387-412",
+      "keywords": "vehicle routing; agricultural cooperatives; time windows; truck capacity; access restrictions; logistics optimization; insertion heuristic; simulated annealing",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 29,
+      "cited_by_count": 11
+    },
+    "10.1504/ijlsm.2018.092617": {
+      "doi": "10.1504/ijlsm.2018.092617",
+      "openalex_id": "https://openalex.org/W2808777902",
+      "publication_year": 2018,
+      "country_codes": [
+        "IR"
+      ],
+      "institution_names": [
+        "Golpayegan University of Engineering",
+        "Islamic Azad University",
+        "Islamic Azad University of Najafabad",
+        "Babol Noshirvani University of Technology"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "30",
+      "issue": "3",
+      "pages": "386",
+      "keywords": "rich vehicle routing problem; heterogeneous fleet; soft time windows; earliness and tardiness penalties; dairy supply chain; milk delivery; transportation cost minimization; mathematical programming model",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 0,
+      "cited_by_count": 3
+    },
+    "10.33133/jres-3-2018-178": {
+      "doi": "10.33133/jres-3-2018-178",
+      "openalex_id": "https://openalex.org/W4396237304",
+      "publication_year": 2018,
+      "country_codes": [
+        "ES"
+      ],
+      "institution_names": [
+        "Universidade de Santiago de Compostela",
+        "Universidade da Coruña"
+      ],
+      "oa_status": "bronze",
+      "oa_url": "https://revistas.uniagraria.edu.co/index.php/jres/article/download/178/167",
+      "volume": "3",
+      "issue": "",
+      "pages": "35-43",
+      "keywords": "spatial decision support system; animal feeding; logistics management; vehicle routing; consumption forecasting; production capacity; safety stock; supply chain management",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 9,
+      "cited_by_count": 0
+    },
+    "10.1109/tits.2017.2742600": {
+      "doi": "10.1109/tits.2017.2742600",
+      "openalex_id": "https://openalex.org/W2758268470",
+      "publication_year": 2017,
+      "country_codes": [
+        "CN",
+        "US"
+      ],
+      "institution_names": [
+        "Xi'an Jiaotong University",
+        "Northwestern Polytechnical University",
+        "DePaul University"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "19",
+      "issue": "6",
+      "pages": "1867-1879",
+      "keywords": "dangerous goods transport; vehicle routing; bi-objective optimization; transportation costs; epsilon-constraint method; approximation algorithms; approximation ratio; sensitivity analysis",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 47,
+      "cited_by_count": 60
+    },
+    "10.54846/jshap/978": {
+      "doi": "10.54846/jshap/978",
+      "openalex_id": "https://openalex.org/W2733891024",
+      "publication_year": 2017,
+      "country_codes": [
+        "CA"
+      ],
+      "institution_names": [
+        "University of Prince Edward Island"
+      ],
+      "oa_status": "bronze",
+      "oa_url": "https://www.aasv.org/shap/issues/v25n4/v25n4p183.pdf",
+      "volume": "25",
+      "issue": "4",
+      "pages": "183-193",
+      "keywords": "porcine reproductive and respiratory syndrome virus; pig transport; cleaning and disinfection; biosecurity; Bayesian modelling; disease spread",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 37,
+      "cited_by_count": 13
+    },
+    "10.12783/dtetr/apetc2017/11419": {
+      "doi": "10.12783/dtetr/apetc2017/11419",
+      "openalex_id": "https://openalex.org/W2682819902",
+      "publication_year": 2017,
+      "country_codes": [],
+      "institution_names": [],
+      "oa_status": "diamond",
+      "oa_url": "https://doi.org/10.12783/dtetr/apetc2017/11419",
+      "volume": "",
+      "issue": "apetc",
+      "pages": "",
+      "keywords": "dangerous goods transport; multimodal transport; route optimization; conditional value at risk; risk assessment; tail risk",
+      "primary_topic": "Risk and Safety Analysis",
+      "subfield": "Safety, Risk, Reliability and Quality",
+      "field": "Engineering",
+      "referenced_works_count": 3,
+      "cited_by_count": 1
+    },
+    "10.13164/ma.2017.08": {
+      "doi": "10.13164/ma.2017.08",
+      "openalex_id": "https://openalex.org/W2784053029",
+      "publication_year": 2017,
+      "country_codes": [],
+      "institution_names": [],
+      "oa_status": "bronze",
+      "oa_url": "https://doi.org/10.13164/ma.2017.08",
+      "volume": "6",
+      "issue": "2",
+      "pages": "127-141",
+      "keywords": "multi-depot vehicle routing problem; time windows; heterogeneous fleet; rolling horizon; salmon aquaculture; ship routing; fuel consumption reduction; seasonal demand",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 27,
+      "cited_by_count": 0
+    },
+    "10.1016/j.compag.2015.12.021": {
+      "doi": "10.1016/j.compag.2015.12.021",
+      "openalex_id": "https://openalex.org/W2234337246",
+      "publication_year": 2016,
+      "country_codes": [
+        "TH"
+      ],
+      "institution_names": [
+        "Khon Kaen University",
+        "Ubon Ratchathani University"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "121",
+      "issue": "",
+      "pages": "245-259",
+      "keywords": "vehicle routing; differential evolution; dairy factories; fuel costs",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 37,
+      "cited_by_count": 96
+    },
+    "10.17555/jvc.2016.10.33.5.278": {
+      "doi": "10.17555/jvc.2016.10.33.5.278",
+      "openalex_id": "https://openalex.org/W2563903165",
+      "publication_year": 2016,
+      "country_codes": [
+        "KR"
+      ],
+      "institution_names": [
+        "Kangwon National University"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "33",
+      "issue": "5",
+      "pages": "278-285",
+      "keywords": "social network topology; livestock movement; slaughterhouses; foot-and-mouth disease; disease transmission; vehicle motion; small-world networks; network vulnerability",
+      "primary_topic": "Animal Disease Management and Epidemiology",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 0,
+      "cited_by_count": 3
+    },
+    "10.1007/s10845-015-1055-3": {
+      "doi": "10.1007/s10845-015-1055-3",
+      "openalex_id": "https://openalex.org/W2063214129",
+      "publication_year": 2015,
+      "country_codes": [
+        "TH"
+      ],
+      "institution_names": [
+        "Khon Kaen University",
+        "Ubon Ratchathani University"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "28",
+      "issue": "6",
+      "pages": "1357-1376",
+      "keywords": "capacitated vehicle routing problem; pickup and delivery; differential evolution; poultry industry; customer classification; two-phase heuristic",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 32,
+      "cited_by_count": 68
+    },
+    "10.1016/j.ejor.2015.01.019": {
+      "doi": "10.1016/j.ejor.2015.01.019",
+      "openalex_id": "https://openalex.org/W2034271943",
+      "publication_year": 2015,
+      "country_codes": [
+        "BE"
+      ],
+      "institution_names": [
+        "University of Antwerp"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://repository.uantwerpen.be/docman/irua/a4bbeb/10726.pdf",
+      "volume": "244",
+      "issue": "1",
+      "pages": "129-140",
+      "keywords": "vehicle routing; cash-in-transit; dangerous goods transport; min-max formulation; capacitated vehicle routing problem; alternative solutions",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 32,
+      "cited_by_count": 49
+    },
+    "10.24048/ams3.no1.2014-85": {
+      "doi": "10.24048/ams3.no1.2014-85",
+      "openalex_id": "https://openalex.org/W2588904094",
+      "publication_year": 2014,
+      "country_codes": [
+        "NO"
+      ],
+      "institution_names": [
+        "Molde University College"
+      ],
+      "oa_status": "green",
+      "oa_url": "https://hdl.handle.net/11250/2470732",
+      "volume": "3",
+      "issue": "1",
+      "pages": "85-108",
+      "keywords": "milk collection; dairy distribution; clustering; tabu search; vehicle mix; collection frequency; vehicle utilization; transportation cost minimization",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 16,
+      "cited_by_count": 9
+    },
+    "10.1007/s10479-013-1465-6": {
+      "doi": "10.1007/s10479-013-1465-6",
+      "openalex_id": "https://openalex.org/W2093596418",
+      "publication_year": 2013,
+      "country_codes": [
+        "ES",
+        "MX"
+      ],
+      "institution_names": [
+        "Universitat de Lleida",
+        "Universidad Autónoma de Nuevo León",
+        "Universidad Pública de Navarra (UPNA)"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "219",
+      "issue": "1",
+      "pages": "5-23",
+      "keywords": "pork supply chain; supply chain efficiency; pig farming; vertical coordination; farm integration; piglet production; fattening pigs; supply chain management",
+      "primary_topic": "Livestock Farming and Management",
+      "subfield": "Animal Science and Zoology",
+      "field": "Agricultural and Biological Sciences",
+      "referenced_works_count": 69,
+      "cited_by_count": 65
+    },
+    "10.1016/j.cor.2009.09.014": {
+      "doi": "10.1016/j.cor.2009.09.014",
+      "openalex_id": "https://openalex.org/W2070595290",
+      "publication_year": 2009,
+      "country_codes": [
+        "CA",
+        "NO"
+      ],
+      "institution_names": [
+        "Molde University College",
+        "HEC Montréal",
+        "Group for Research in Decision Analysis"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "37",
+      "issue": "7",
+      "pages": "1308-1317",
+      "keywords": "rich vehicle routing problem; inventory constraints; column generation; meat industry; animal welfare; exact algorithms",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 14,
+      "cited_by_count": 96
+    },
+    "10.1016/j.cor.2007.02.021": {
+      "doi": "10.1016/j.cor.2007.02.021",
+      "openalex_id": "https://openalex.org/W2025355525",
+      "publication_year": 2007,
+      "country_codes": [
+        "NO"
+      ],
+      "institution_names": [
+        "Molde University College"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "35",
+      "issue": "10",
+      "pages": "3213-3229",
+      "keywords": "slaughterhouses; vehicle routing; inventory constraints; tabu search",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 17,
+      "cited_by_count": 91
+    },
+    "10.1016/j.ejor.2006.03.042": {
+      "doi": "10.1016/j.ejor.2006.03.042",
+      "openalex_id": "https://openalex.org/W2134374360",
+      "publication_year": 2006,
+      "country_codes": [
+        "NL"
+      ],
+      "institution_names": [
+        "Wageningen University & Research"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "180",
+      "issue": "2",
+      "pages": "754-769",
+      "keywords": "milk collection; dairy industry; special ordered sets; SOS1; decision support system; vehicle routing; milk supply and demand; continuous production",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 13,
+      "cited_by_count": 71
+    },
+    "10.1108/09600030610656459": {
+      "doi": "10.1108/09600030610656459",
+      "openalex_id": "https://openalex.org/W2137694079",
+      "publication_year": 2006,
+      "country_codes": [
+        "NO"
+      ],
+      "institution_names": [
+        "Molde University College"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "36",
+      "issue": "2",
+      "pages": "136-152",
+      "keywords": "live animal transport; vehicle routing; inventory management; mixed integer programming; animal welfare; transportation cost minimization; decision support system",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 11,
+      "cited_by_count": 63
+    },
+    "10.1016/j.ejor.2005.03.059": {
+      "doi": "10.1016/j.ejor.2005.03.059",
+      "openalex_id": "https://openalex.org/W2086803077",
+      "publication_year": 2005,
+      "country_codes": [
+        "GR"
+      ],
+      "institution_names": [
+        "Athens University of Economics and Business",
+        "National Technical University of Athens"
+      ],
+      "oa_status": "closed",
+      "oa_url": "",
+      "volume": "179",
+      "issue": "3",
+      "pages": "806-822",
+      "keywords": "vehicle routing; adaptive memory; metaheuristic optimization; dairy distribution; bi-objective optimization; distribution cost minimization; vehicle count minimization",
+      "primary_topic": "Vehicle Routing Optimization Methods",
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "referenced_works_count": 22,
+      "cited_by_count": 105
+    }
+  }
+}
