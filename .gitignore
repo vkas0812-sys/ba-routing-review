@@ -1,0 +1,28 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# LaTeX build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lot
+*.lof
+
+# macOS / editor noise
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Local PDFs (keep copyrighted publisher PDFs out of git unless OA/explicitly tracked)
+data/pdfs_local/
