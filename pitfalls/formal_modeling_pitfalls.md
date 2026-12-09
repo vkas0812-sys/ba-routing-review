@@ -1,5 +1,7 @@
 # Four Formal Structural Modeling Pitfalls in Biosecurity-Aware Routing
 
+> **Extended Manuscript Section & Numerical Verification:** Full derivations, Propositions 1–4, worked numerical counterexamples, and solver implications appear in [`manuscript/section4_formal_modeling_pitfalls.md`](../manuscript/section4_formal_modeling_pitfalls.md), with exact rational arithmetic assertions verified in [`scripts/verify_section3_4_theory.py`](../scripts/verify_section3_4_theory.py).
+
 This document specifies the **four recurring mathematical formulation pitfalls** critiqued in Section 4 of the review manuscript, together with minimal counterexamples and formal repairs (machine-checked in Lean 4 in companion repositories `vkas0812-sys/ba-vrp` and `vkas0812-sys/ba-lrp`).
 
 ---
