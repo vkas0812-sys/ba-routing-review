@@ -86,9 +86,11 @@
       "authors": "Nafiseh Shamsi Gamchi; S. Ali Torabi; Fariborz Jolai",
       "verified_summary": "Verified via RePEc/OR Spectrum (2021, OR Spectrum 43:155-188): Bi-objective VRP with refrigerated vehicles integrating an SIR epidemic model to minimize social epidemiological cost and routing cost via weighted augmented eps-constraint, optimal control & DP.",
       "coding_patch": {
+        "axis1_dynamics": "D2",
         "objectives_summary": "Bi-objective: Minimize SIR epidemiological social cost and refrigerated vehicle routing cost",
         "solution_method": "Weighted augmented epsilon-constraint + optimal control + dynamic programming",
-        "exact_or_approx": "exact"
+        "exact_or_approx": "exact",
+        "notes": "Role=CrossDomain_Risk_Benchmark; SIR population-level vaccine distribution (no vehicle fomite carryover rho or C&D wash -> D2 under Axis 1)"
       }
     },
     "10.1016/j.jclepro.2018.09.228": {
@@ -116,7 +118,7 @@
         "key_constraints_summary": "Heterogeneous compartments, collection-center tank separation, multi-route & tank cleaning",
         "solution_method": "5 Modified Differential Evolution heuristics (reincarnation & survival)",
         "exact_or_approx": "approx",
-        "notes": "Role=Livestock_Collection_VRP; tank cleaning cost is D0 dairy-hygiene sanitizing, not D3 infectious C&D"
+        "notes": "Role=Livestock_Collection_VRP; tank cleaning cost is D0 dairy-hygiene sanitizing, not D3/D4 infectious C&D"
       }
     },
     "10.1007/s10845-015-1055-3": {
