@@ -145,8 +145,9 @@ MASTER_FIELDNAMES = [
 
 NON_WAVE2_ALLOWED_REFS = {
     "ba_vrp_target", "ba_lrp_target", "ba-vrp", "ba-lrp",
-    "lai1992fuzzy", "liu2002expected", "zimmermann1978", "jimenez2007linear",
-    "miller1960integer", "solomon1987", "smarandache1998",
+    "lai1993possibilistic", "liu2002expected", "zimmermann1978", "jimenez2007linear",
+    "miller1960integer", "solomon1987", "desrochers1992", "jepsen2008subset",
+    "mavrotas2009effective", "page2021prisma",
 }
 
 
@@ -376,10 +377,20 @@ def audit_manuscripts(repo: Path, master_rows: list[dict[str, str]]) -> None:
     sec3_txt = sec3_path.read_text(encoding="utf-8")
     sec4_txt = sec4_path.read_text(encoding="utf-8")
 
-    # Verify every citekey-like backtick identifier `[a-z]+[0-9]{4}[a-z]+` exists in wave2_coded_studies or allowlist
+    # Verify every citekey-like backtick identifier `[a-z]+[0-9]{4}[a-z]+` exists in wave2_coded_studies or allowlist across section1..section6
     citekey_pat = re.compile(r"`([a-z]+[0-9]{4}[a-z]+)`")
-    for label, txt in (("section3", sec3_txt), ("section4", sec4_txt)):
-        found = set(citekey_pat.findall(txt))
+    section_files = [
+        ("section1", repo / "manuscript/section1_introduction.md"),
+        ("section2", repo / "manuscript/section2_prisma_and_bibliometrics.md"),
+        ("section3", sec3_path),
+        ("section4", sec4_path),
+        ("section5", repo / "manuscript/section5_algorithmic_synthesis.md"),
+        ("section6", repo / "manuscript/section6_emerging_markets_and_agenda.md"),
+    ]
+    for label, p in section_files:
+        if not p.exists():
+            continue
+        found = set(citekey_pat.findall(p.read_text(encoding="utf-8")))
         unknown = found - valid_refs
         assert not unknown, f"Unknown citekeys in {label}: {unknown}"
 

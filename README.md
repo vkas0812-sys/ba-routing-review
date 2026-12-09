@@ -52,9 +52,13 @@ ba-routing-review/
 │   └── prisma_wave1_report.md             # Wave-1 PRISMA accounting, Mermaid flow diagram & Wave-2 checklist
 ├── manuscript/
 │   ├── outline.md                         # 6-section Q1 Review & Tutorial manuscript blueprint
+│   ├── section1_introduction.md           # Section 1: Title, Abstract, Highlights, Positioning & RQs
+│   ├── section2_prisma_and_bibliometrics.md # Section 2: PRISMA 2020 protocol, ASF surge, silos & gap map
 │   ├── section2_bibliometrics_report.md   # Wave-2 enrichment audit, ASF surge, OR-vs-Vet silo & 4-axis gap report
 │   ├── section3_mathematical_taxonomy.md  # Section 3 unified notation, 4-axis mathematical derivations & 44-row master table
-│   └── section4_formal_modeling_pitfalls.md # Section 4 formal critique: 4 structural pitfalls, counterexamples & proofs
+│   ├── section4_formal_modeling_pitfalls.md # Section 4 formal critique: 4 structural pitfalls, counterexamples & proofs
+│   ├── section5_algorithmic_synthesis.md  # Section 5: exact Set-Partitioning, ESPPRC, SR cuts & Pareto frameworks
+│   └── section6_emerging_markets_and_agenda.md # Section 6: SEA hybrid 3F/smallholder contrast & OP1-OP7 agenda
 ├── data/
 │   ├── openalex_raw_corpus.csv            # Wave-1 OpenAlex harvest (n=207 deduplicated records)
 │   ├── prisma_screened_corpus.csv         # Audited Wave-1 PRISMA decisions (87 included / 120 excluded)
