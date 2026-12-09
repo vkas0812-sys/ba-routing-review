@@ -76,7 +76,18 @@ REGIONS = [
 AXIS1_ORDER = ["D0", "D1", "D2", "D3", "D4"]
 AXIS2_ORDER = ["N1", "N2", "N3", "N4", "N5"]
 AXIS3_ORDER = ["O0", "O1", "O2", "O3", "O4"]
-AXIS4_ORDER = ["U0", "U1", "U2", "U3", "U4"]
+AXIS4_ORDER = ["U0", "U1", "U2a", "U2b", "U2c"]
+
+U2_SUBTYPE_BY_CITEKEY = {
+    "sun2020fuzzy": "U2a",
+    "gholamian2021hybridization": "U2a",
+    "szmelterjarosz2021neutrosophic": "U2a",
+    "ghosh2023closed": "U2a",
+    "feyzli2025sustainable": "U2a",
+    "bahri2018generic": "U2c",
+    "zandieh2023comprehensive": "U2c",
+    "jiang2026multimodal": "U2c",
+}
 
 
 def set_pub_style() -> None:
@@ -399,12 +410,18 @@ def main() -> int:
         "D0: None\n(Cost / Logistics)",
         "D1: Static\nVisit-Order",
         "D2: Memoryless\nArc Risk",
-        "D3: Discrete\nClean / Dirty",
-        "D4: Continuous ρ\n+ Imperfect C&D",
+        "D3: Vehicle Carryover ρ\n+ Imperfect C&D",
+        "D4: Multi-Farm\nABM / SIR Dynamics",
     ]
     solver_order = ["exact", "both", "approx", "N/A"]
     n_unspec_solver = sum(1 for r in primary_studies if r["exact_or_approx"] not in solver_order)
     n_unspec_arch = sum(1 for r in primary_studies if r["axis2_architecture"] not in AXIS2_ORDER)
+
+    def resolve_col_val(r: dict[str, str], col: str) -> str:
+        if col == "axis4_subregime":
+            u_raw = r["axis4_uncertainty"]
+            return U2_SUBTYPE_BY_CITEKEY.get(r["citekey"], u_raw) if u_raw == "U2" else u_raw
+        return r[col]
 
     def build_panel_matrices(col: str, col_vals: list[str]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         tot = np.zeros((len(AXIS1_ORDER), len(col_vals)), dtype=int)
@@ -413,7 +430,7 @@ def main() -> int:
         for is_v, bucket in ((False, or_studies), (True, vet_studies)):
             for r in bucket:
                 d_val = r["axis1_dynamics"]
-                c_val = r[col]
+                c_val = resolve_col_val(r, col)
                 if d_val in AXIS1_ORDER and c_val in col_vals:
                     ri = AXIS1_ORDER.index(d_val)
                     cj = col_vals.index(c_val)
@@ -429,7 +446,7 @@ def main() -> int:
             "title": "(a) Axis 1 × Axis 2: Network & Facility Architecture",
             "col": "axis2_architecture",
             "vals": AXIS2_ORDER,
-            "xlabels": ["N1\n1-Depot\nVRP", "N2\nMulti-Dep\n/ Period", "N3\nFixed\nC&D / Disp", "N4\nEndog.\nLRP", "N5\n2-Echelon\n/ Downtime"],
+            "xlabels": ["N1\n1-Depot\nVRP", "N2\nMulti-Dep\n/ Period", "N3\nFixed\nC&D / Disp", "N4\nEndog.\nLRP", "N5\n2-Echelon\n/ CLSC"],
             "gaps": [
                 (3, 3, 1, 2, "GAP 1\nC&D LRP", "#C62828"),
                 (4, 3, 1, 2, "GAP 3\n2-Ech/Down.", "#C62828"),
@@ -446,22 +463,18 @@ def main() -> int:
             "vals": solver_order,
             "xlabels": ["Exact\n(MILP / B&P)", "Exact +\nApprox", "Approx /\nABM-Sim", "Empirical /\nNon-Opt"],
             "gaps": [
-                (0, 3, 2, 2, "GAP 2: Exact / Branch-and-Price\n(0 studies across D3–D4)", "#C62828"),
+                (0, 3, 2, 1, "GAP 2: D3 × Exact / B&P\n(0 studies)", "#C62828"),
             ],
-            "note": (
-                "All 83 primary studies classified by solver paradigm"
-                if n_unspec_solver == 0
-                else f"Excludes {n_unspec_solver} D0/D2 studies with solver = unspecified_in_abstract"
-            ),
+            "note": f"1 D4 Exact study is gamchi2020novel (SIR vaccine, no C&D); excludes {n_unspec_solver} D0/D2 unspec.",
         },
         {
-            "title": "(c) Axis 1 × Axis 4: Uncertainty & Defuzzification Paradigm",
-            "col": "axis4_uncertainty",
+            "title": "(c) Axis 1 × Axis 4: Uncertainty & Defuzzification Sub-Regime",
+            "col": "axis4_subregime",
             "vals": AXIS4_ORDER,
-            "xlabels": ["U0\nDeterm.", "U1\nStoch. /\nRobust", "U2\nFuzzy\nAvg-Pre", "U3\nFuzzy α-Cut\n+ Audit", "U4\nIn-Solver\nFuzzy"],
+            "xlabels": ["U0\nDeterm.", "U1\nStoch. /\nRobust", "U2a\nFuzzy\nAvg-Pre", "U2b\nFuzzy α-Cut\n+ Audit", "U2c\nIn-Solver\nFuzzy"],
             "gaps": [
                 (1, 3, 1, 2, "GAP 4*\n0 OR Stoch.", "#D84315"),
-                (2, 3, 3, 2, "GAP 5: Epistemic Fuzzy / Neutrosophic\n(0 studies across D3–D4)", "#C62828"),
+                (2, 3, 3, 2, "GAP 5: Epistemic Fuzzy / Neutrosophic\n(0 studies across D3–D4; U2b = 0 overall)", "#C62828"),
             ],
             "note": "*GAP 4: D3–D4 × U1 has 8 Vet-Epi Monte Carlo sims but 0 OR stochastic optimization models",
         },
@@ -532,8 +545,11 @@ def main() -> int:
                 sub_color = "#E3F2FD" if dark_bg else "#546E7A"
                 if t_val == 0:
                     if (ri, cj) in gap_badge_cells:
-                        y_off = ri - 0.16 if ri == 3 else ri + 0.22
-                        ax.text(cj, y_off, "0", ha="center", va="center", fontsize=10.2, color="#C62828", alpha=0.45, fontweight="bold")
+                        if any(y0 == ri and h == 1 and x0 <= cj < x0 + w for (x0, y0, w, h, _, _) in p["gaps"]):
+                            pass  # Single-row centered badge covers the row cleanly without colliding with '0'
+                        else:
+                            y_off = ri - 0.16 if ri == 3 else ri + 0.22
+                            ax.text(cj, y_off, "0", ha="center", va="center", fontsize=10.2, color="#C62828", alpha=0.45, fontweight="bold")
                     else:
                         ax.text(cj, ri, "0", ha="center", va="center", fontsize=10.2, color="#B0BEC5")
                 else:
@@ -590,12 +606,12 @@ def main() -> int:
         0.04, 0.018,
         "Five Community-Wide Open Research Gaps (Red/Orange Dashed Regions):   "
         "GAP 1: D3/D4 × N4 (Endogenous C&D LRP = 0)   |   "
-        "GAP 2: D3/D4 × Exact / Branch-and-Price = 0   |   "
+        "GAP 2: D3 × Exact / Branch-and-Price = 0   |   "
         "GAP 3: D3/D4 × N5 (2-Echelon / Multi-Period & 24–72h Downtime = 0)\n"
         "GAP 4*: D3/D4 × U1 (0 OR Spatially Correlated Stochastic Opt; 8 Vet-Sim only)   |   "
-        "GAP 5: D3/D4 × U2–U4 (Epistemic Fuzzy / Neutrosophic = 0)   |   "
-        "Source: taxonomy/wave2_coded_studies.csv (aligned with taxonomy/four_axis_schema.md)",
-        fontsize=8.2, color="#263238",
+        "GAP 5: D3/D4 × U2a–U2c (Epistemic Fuzzy / Neutrosophic = 0; U2b = 0 overall)   |   "
+        "Source: taxonomy/wave2_coded_studies.csv (harmonized four_axis_schema.md)",
+        fontsize=8.1, color="#263238",
         bbox=dict(boxstyle="round,pad=0.45", facecolor="#F8FAFC", edgecolor="#CFD8DC", linewidth=0.9),
     )
 
@@ -622,13 +638,13 @@ def main() -> int:
     n_or_o2_u2 = sum(1 for r in or_studies if r["axis3_risk_obj"] == "O2" and r["axis4_uncertainty"] == "U2")
     n_all_d34_n4 = sum(1 for r in primary_studies if r["axis1_dynamics"] in ("D3", "D4") and r["axis2_architecture"] == "N4")
     n_all_d34_n5 = sum(1 for r in primary_studies if r["axis1_dynamics"] in ("D3", "D4") and r["axis2_architecture"] == "N5")
-    n_all_d34_exact = sum(1 for r in primary_studies if r["axis1_dynamics"] in ("D3", "D4") and r["exact_or_approx"] in ("exact", "both"))
+    n_all_d3_exact = sum(1 for r in primary_studies if r["axis1_dynamics"] == "D3" and r["exact_or_approx"] in ("exact", "both"))
     n_or_d34_u1 = sum(1 for r in or_studies if r["axis1_dynamics"] in ("D3", "D4") and r["axis4_uncertainty"] == "U1")
     n_vet_d34_u1 = sum(1 for r in vet_studies if r["axis1_dynamics"] in ("D3", "D4") and r["axis4_uncertainty"] == "U1")
-    n_all_d34_u234 = sum(1 for r in primary_studies if r["axis1_dynamics"] in ("D3", "D4") and r["axis4_uncertainty"] in ("U2", "U3", "U4"))
-    n_all_d4_o2_u234 = sum(
+    n_all_d34_u2 = sum(1 for r in primary_studies if r["axis1_dynamics"] in ("D3", "D4") and r["axis4_uncertainty"] == "U2")
+    n_all_d3_o2_u2 = sum(
         1 for r in primary_studies
-        if r["axis1_dynamics"] == "D4" and r["axis3_risk_obj"] == "O2" and r["axis4_uncertainty"] in ("U2", "U3", "U4")
+        if r["axis1_dynamics"] == "D3" and r["axis3_risk_obj"] == "O2" and r["axis4_uncertainty"] == "U2"
     )
     o2_keys = sorted(r["citekey"] for r in or_studies if r["axis3_risk_obj"] == "O2")
     n_total_full_text = sum(1 for r in coded if r["verified_level"] == "full_text")
@@ -636,7 +652,7 @@ def main() -> int:
     n_feed = len(core_feed)
     feed_d0 = sum(1 for r in core_feed if r["axis1_dynamics"] == "D0")
     feed_d1 = sum(1 for r in core_feed if r["axis1_dynamics"] == "D1")
-    feed_d34 = sum(1 for r in core_feed if r["axis1_dynamics"] in ("D3", "D4"))
+    feed_d3 = sum(1 for r in core_feed if r["axis1_dynamics"] == "D3")
     feed_cd = sum(1 for r in core_feed if r["cd_wash"] == "yes")
     feed_o0 = sum(1 for r in core_feed if r["axis3_risk_obj"] == "O0")
     feed_vsmall = sum(1 for r in core_feed if r["road_access_vsmall"].startswith("yes"))
@@ -695,7 +711,7 @@ def main() -> int:
 
     md.extend([
         "",
-        f"- **Quantitative Silo Finding:** Per [`taxonomy/four_axis_schema.md`](../taxonomy/four_axis_schema.md) (`D3` = discrete clean/dirty vehicle state; `D4` = continuous path-dependent carryover $\\rho \\in [0,1]$ with imperfect C&D $\\delta_h > 0$), **`{n_vet_d34}/{n_all_d34}` (`{100*n_vet_d34/n_all_d34:.1f}%`)** of all `D3–D4` vehicle-contamination and C&D studies reside exclusively inside `Veterinary & Animal Science` (led by *Preventive Veterinary Medicine* and *Transboundary and Emerging Diseases*) using agent-based or network simulations rather than mathematical VRP/LRP solvers. Conversely, **`{n_or_d0 + n_or_d12}/{n_or}` (`{100*(n_or_d0 + n_or_d12)/n_or:.1f}%`)** of mathematical VRP/LRP optimization studies (`OR / IE / CS` + `Sustainability`) remain confined to `D0–D2` (`D0 = {n_or_d0}`, `D1–D2 = {n_or_d12}`, including `gamchi2020novel` which couples population-level SIR vaccine demand rather than vehicle fomite carryover), **`{n_or_d34}/{n_or}`** model `D3` discrete or `D4` continuous path-dependent contamination memory (`rho` with `delta_h > 0`), and `1/65` (`sethanan2016differential`) prices fixed `D0` dairy-tank sanitizing cost without infectious risk propagation.",
+        f"- **Quantitative Silo Finding:** Under the harmonized four-axis schema (`D3` = path-dependent vehicle carryover $\\rho \\in [0,1]$ with imperfect C&D $\\delta_w > 0$; `D4` = coupled multi-farm/population ABM or SIR outbreak dynamics), **`{n_vet_d34}/{n_all_d34}` (`{100*n_vet_d34/n_all_d34:.1f}%`)** of all `D3–D4` contamination-carryover and epidemic-network studies reside inside `Veterinary & Animal Science` (led by *Preventive Veterinary Medicine* and *Transboundary and Emerging Diseases*) using agent-based or empirical network models rather than mathematical VRP/LRP solvers. Conversely, **`{n_or_d0 + n_or_d12}/{n_or}` (`{100*(n_or_d0 + n_or_d12)/n_or:.1f}%`)** of mathematical VRP/LRP optimization studies (`OR / IE / CS` + `Sustainability`) remain confined to `D0–D2` (`D0 = {n_or_d0}`, `D1–D2 = {n_or_d12}`), only `{n_or_d4}/{n_or}` (`gamchi2020novel`, population SIR vaccine VRP without C&D) touches `D4`, **`{n_or_d3}/{n_or}`** model `D3` vehicle-level contamination carryover (`rho` with `delta_w > 0`), and `1/65` (`sethanan2016differential`) prices fixed `D0` dairy-tank sanitizing cost without infectious risk propagation.",
         "- **Top Contributing Journals:** " + ", ".join(f"*{j}* (`{c}`)" for j, c in top_journals[:8]) + ".",
         "- **Geographic & Emerging-Market Skew:** `Asia-Pacific` (`29`, `33.3%`), `Multi-Region` (`23`, `26.4%`), `Europe` (`19`, `21.8%`), `North America` (`13`, `14.9%`), `Latin America & MENA` (`3`, `3.4%`). Crucially, European bulk-silo VRP studies (`Spain`, `Norway`) lead feed routing and static `D1` tiers (`raba2022digital`, `tordecilla2021agile`, `guitian2019routing`), whereas Southeast Asian feed VRP (`Thailand`, `Indonesia`: `buttayothee2026sustainability`, `sessomboon2025multi`, `sessomboon2024pickup`, `sriwana2022design`) focuses heavily on backhauling and 3PL rentals (`3PL/backhaul`) but completely omits biosecurity and C&D despite high endemic ASF incidence (`gebhardt2021sampling` / *tbed.14335* in Vietnam).",
         "",
@@ -716,7 +732,7 @@ def main() -> int:
 
     md.extend([
         "",
-        f"**Core Feed VRP Aggregate Takeaways (`n = {n_feed}`):** `{feed_d0}/{n_feed}` (`{100*feed_d0/n_feed:.1f}%`) omit biosecurity completely (`D0`); only `{feed_d1}/{n_feed}` (`raba2022digital`, `tordecilla2021agile`) enforce static visit ordering (`D1`); **`{feed_d34}/{n_feed}`** model path-dependent contamination carryover (`D3–D4`); **`{feed_cd}/{n_feed}`** model C&D wash stations (`cd_wash = yes`); **`{feed_o0}/{n_feed}` (`100%`)** optimize purely economic objectives (`O0`); and **`{feed_vsmall}/{n_feed}`** model rural road-width truck restrictions (`road_access_vsmall`).",
+        f"**Core Feed VRP Aggregate Takeaways (`n = {n_feed}`):** `{feed_d0}/{n_feed}` (`{100*feed_d0/n_feed:.1f}%`) omit biosecurity completely (`D0`); only `{feed_d1}/{n_feed}` (`raba2022digital`, `tordecilla2021agile`) enforce static visit ordering (`D1`); **`{feed_d3}/{n_feed}`** model `D3` vehicle contamination carryover (`rho` + imperfect C&D); **`{feed_cd}/{n_feed}`** model C&D wash stations (`cd_wash = yes`); **`{feed_o0}/{n_feed}` (`100%`)** optimize purely economic objectives (`O0`); and **`{feed_vsmall}/{n_feed}`** model rural road-width truck restrictions (`road_access_vsmall`).",
         "",
         "---",
         "",
@@ -724,13 +740,13 @@ def main() -> int:
         "",
         "![4-Axis Community Research Gap Heatmap](../figures/fig3_four_axis_gap_heatmap.png)",
         "",
-        f"- **OR Baseline Distribution (`n = {n_or}`):** `D0 = {n_or_d0}`, `D1–D2 = {n_or_d12}`, `D3 = {n_or_d3}`, `D4 = {n_or_d4}`; Min-Max bottleneck risk `O2 = {n_or_o2}` (" + ", ".join(f"`{k}`" for k in o2_keys) + f"; **`{n_or_o2_u2}`** pair `O2` with `U2` fuzzy modeling in `N5` (`gholamian2021hybridization`), while **`0`** pair `O1–O3` with `D3–D4`).",
+        f"- **OR Baseline Distribution (`n = {n_or}`):** `D0 = {n_or_d0}`, `D1–D2 = {n_or_d12}`, `D3 = {n_or_d3}`, `D4 = {n_or_d4}` (`gamchi2020novel` SIR vaccine VRP); Min-Max bottleneck risk `O2 = {n_or_o2}` (" + ", ".join(f"`{k}`" for k in o2_keys) + f"; **`{n_or_o2_u2}`** pair `O2` with `U2a` fuzzy modeling in `N5` (`gholamian2021hybridization`), while **`0`** pair `O1–O3` with `D3–D4`).",
         "- **Five Community-Wide Open Research Gaps Below the `D2 | D3` Epidemiological Frontier:**",
         f"  1. **`GAP 1` (`D3/D4 × N4` — Endogenous C&D Location-Routing):** **`{n_all_d34_n4}`** studies across all `83` primary papers.",
-        f"  2. **`GAP 2` (`D3/D4 × Exact / Branch-and-Price`):** **`{n_all_d34_exact}`** studies across all `83` primary papers (all `12` `D3–D4` studies rely on Vet-Epi simulation or empirical analysis).",
+        f"  2. **`GAP 2` (`D3 × Exact / Branch-and-Price`):** **`{n_all_d3_exact}`** studies across all `83` primary papers (the sole `D4` exact paper is `gamchi2020novel`, a non-C&D vaccine SIR-VRP).",
         f"  3. **`GAP 3` (`D3/D4 × N5` — Two-Echelon Transfer Hubs & Multi-Period 24–72h Downtime):** **`{n_all_d34_n5}`** studies across all `83` primary papers.",
         f"  4. **`GAP 4*` (`D3/D4 × U1` — Spatially Correlated Stochastic OR Optimization):** **`{n_or_d34_u1}`** OR optimization studies (versus `{n_vet_d34_u1}` Vet-Epi Monte Carlo simulations).",
-        f"  5. **`GAP 5` (`D3/D4 × U2–U4` — Epistemic Fuzzy / Neutrosophic Biosecurity Routing):** **`{n_all_d34_u234}`** studies across all `83` primary papers (and **`{n_all_d4_o2_u234}`** in the `D4 × O2 × U2–U4` intersection).",
+        f"  5. **`GAP 5` (`D3/D4 × U2a–U2c` — Epistemic Fuzzy / Neutrosophic Biosecurity Routing):** **`{n_all_d34_u2}`** studies across all `83` primary papers (`U2b` conservative $\\alpha$-cut + ex-post audit = `0/83` overall, and **`{n_all_d3_o2_u2}`** in `D3 × O2 × U2`).",
         "",
         "---",
         "",
@@ -747,9 +763,9 @@ def main() -> int:
     (repo / "manuscript/section2_bibliometrics_report.md").write_text(md_text, encoding="utf-8")
     print(
         f"Generated 4 CSVs, 6 figure files (PDF+PNG), and section2_bibliometrics_report.md "
-        f"(n=87, OR={n_or}, Vet={n_vet}, O2={n_or_o2}, OR_D34={n_or_d34}, "
-        f"GAP1={n_all_d34_n4}, GAP2={n_all_d34_exact}, GAP3={n_all_d34_n5}, "
-        f"GAP4_OR={n_or_d34_u1}, GAP5={n_all_d34_u234})"
+        f"(n=87, OR={n_or}, Vet={n_vet}, O2={n_or_o2}, OR_D3={n_or_d3}, OR_D4={n_or_d4}, "
+        f"GAP1={n_all_d34_n4}, GAP2={n_all_d3_exact}, GAP3={n_all_d34_n5}, "
+        f"GAP4_OR={n_or_d34_u1}, GAP5={n_all_d34_u2})"
     )
     return 0
 

@@ -86,11 +86,10 @@
       "authors": "Nafiseh Shamsi Gamchi; S. Ali Torabi; Fariborz Jolai",
       "verified_summary": "Verified via RePEc/OR Spectrum (2021, OR Spectrum 43:155-188): Bi-objective VRP with refrigerated vehicles integrating an SIR epidemic model to minimize social epidemiological cost and routing cost via weighted augmented eps-constraint, optimal control & DP.",
       "coding_patch": {
-        "axis1_dynamics": "D2",
         "objectives_summary": "Bi-objective: Minimize SIR epidemiological social cost and refrigerated vehicle routing cost",
         "solution_method": "Weighted augmented epsilon-constraint + optimal control + dynamic programming",
         "exact_or_approx": "exact",
-        "notes": "Role=CrossDomain_Risk_Benchmark; SIR population-level vaccine distribution (no vehicle fomite carryover rho or C&D wash -> D2 under Axis 1)"
+        "notes": "Role=CrossDomain_Risk_Benchmark; D4 population-level SIR vaccine routing (no D3 vehicle fomite carryover rho or C&D wash)"
       }
     },
     "10.1016/j.jclepro.2018.09.228": {
