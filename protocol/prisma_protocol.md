@@ -46,8 +46,20 @@
 ### 3.2 Web of Science (`TS=`)
 Mirror Queries `S1–S4` replacing `TITLE-ABS-KEY(...)` with `TS=(...)` and restricting `PY=(2005-2026)`, Document Type = `Article` or `Review`, Language = `English`.
 
-### 3.3 OpenAlex (Automated Reproducible Baseline)
-Automated via [`scripts/fetch_openalex_corpus.py`](../scripts/fetch_openalex_corpus.py) using `title_and_abstract.search` filters mirroring `S1–S4`, deduplicating on normalized DOI + lowercase title.
+### 3.3 OpenAlex (Automated Reproducible Wave-1 Baseline)
+Automated via [`scripts/fetch_openalex_corpus.py`](../scripts/fetch_openalex_corpus.py) using OpenAlex polite-pool (`?mailto=`) with `0.6s` request pacing, `HTTP 429/5xx` exponential backoff, `publication_year` bounds, `type:article|review`, deduplication on normalized DOI + lowercase alphanumeric title, and exact PRISMA identification accounting logged to `data/prisma_identification_log.json`.
+
+Exact calibrated `STREAM_FILTERS` (`S1–S4`) + Seed/Snowball (`S0`):
+- **`S1_Feed_VRP`** (`publication_year:2005-2026`, `type:article|review`):
+  `title_and_abstract.search:("animal feed" OR "livestock feed" OR "livestock feeding" OR "poultry feed" OR "swine feed" OR "pig feed" OR "fish feed" OR "compound feed" OR "bulk feed" OR "feed mill" OR "feed delivery" OR "feed distribution")` AND `("vehicle routing" OR "location-routing" OR "inventory routing" OR "production routing" OR "multi-compartment" OR "routing problem" OR "delivery routes")`
+- **`S2_Livestock_Routing`** (`publication_year:2005-2026`, `type:article|review`):
+  `title_and_abstract.search:("livestock" OR "swine" OR "pig" OR "pigs" OR "poultry" OR "broiler" OR "cattle" OR "dairy" OR "slaughterhouse" OR "carcass")` AND `("vehicle routing" OR "location-routing" OR "inventory routing" OR "multi-compartment vehicle")`
+- **`S3_Vet_Epi_CD`** (`publication_year:2010-2026`, `type:article|review`):
+  `title_and_abstract.search:("swine" OR "pig" OR "livestock" OR "poultry" OR "animal feed")` AND `("cleaning and disinfection" OR "truck wash" OR "vehicle movement" OR "vehicle movements" OR "feed truck" OR "animal transport")` AND `("rerouting" OR "routing" OR "contact network" OR "between-farm")` AND `("biosecurity" OR "transmission" OR "african swine fever" OR "prrsv" OR "pedv" OR "foot-and-mouth")`
+- **`S4_CrossDomain_Risk`** (`publication_year:2015-2026`, `type:article|review`):
+  `title_and_abstract.search:("medical waste" OR "infectious waste" OR "infectious risk" OR "healthcare waste" OR "hazardous material" OR "hazmat" OR "epidemic" OR "closed-loop")` AND `("vehicle routing" OR "location-routing" OR "routing optimization")` AND `("infectious risk" OR "min-max" OR "constraint method" OR "neutrosophic" OR "hesitant fuzzy" OR "branch-and-price" OR "column generation" OR "cvar")`
+- **`S0_Seed_Snowball`** (`--seed-bib references/seed_references.bib`, `--snowball-limit 35`):
+  Resolves all 19 verified BibTeX seed DOIs (with graceful BibTeX metadata fallback if any niche DOI returns `404` in OpenAlex) plus round-robin top-cited forward-citing `article|review` works (`cites:<id>`) from the 4 anchor DOIs (`10.1287/inte.2021.1110`, `10.1016/j.cor.2009.09.014`, `10.1093/imaman/dpy010`, `10.1016/j.prevetmed.2024.106168`).
 
 ---
 

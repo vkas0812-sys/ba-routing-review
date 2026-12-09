@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-09T04:01:34.762487+00:00",
+  "email": "sonvka31@mp.hcmiu.edu.vn",
+  "per_page": 100,
+  "max_pages": 3,
+  "seed_bib": "/Users/vkas/.gemini/antigravity/brain/67cb5c7f-46af-49db-8478-cbd4f1c31336/scratch/ba-routing-review/references/seed_references.bib",
+  "snowball_limit": 35,
+  "stream_filters": {
+    "S1_Feed_VRP": "title_and_abstract.search:(\"animal feed\" OR \"livestock feed\" OR \"livestock feeding\" OR \"poultry feed\" OR \"swine feed\" OR \"pig feed\" OR \"fish feed\" OR \"compound feed\" OR \"bulk feed\" OR \"feed mill\" OR \"feed delivery\" OR \"feed distribution\"),title_and_abstract.search:(\"vehicle routing\" OR \"location-routing\" OR \"inventory routing\" OR \"production routing\" OR \"multi-compartment\" OR \"routing problem\" OR \"delivery routes\"),publication_year:2005-2026,type:article|review",
+    "S2_Livestock_Routing": "title_and_abstract.search:(\"livestock\" OR \"swine\" OR \"pig\" OR \"pigs\" OR \"poultry\" OR \"broiler\" OR \"cattle\" OR \"dairy\" OR \"slaughterhouse\" OR \"carcass\"),title_and_abstract.search:(\"vehicle routing\" OR \"location-routing\" OR \"inventory routing\" OR \"multi-compartment vehicle\"),publication_year:2005-2026,type:article|review",
+    "S3_Vet_Epi_CD": "title_and_abstract.search:(\"swine\" OR \"pig\" OR \"livestock\" OR \"poultry\" OR \"animal feed\"),title_and_abstract.search:(\"cleaning and disinfection\" OR \"truck wash\" OR \"vehicle movement\" OR \"vehicle movements\" OR \"feed truck\" OR \"animal transport\"),title_and_abstract.search:(\"rerouting\" OR \"routing\" OR \"contact network\" OR \"between-farm\"),title_and_abstract.search:(\"biosecurity\" OR \"transmission\" OR \"african swine fever\" OR \"prrsv\" OR \"pedv\" OR \"foot-and-mouth\"),publication_year:2010-2026,type:article|review",
+    "S4_CrossDomain_Risk": "title_and_abstract.search:(\"medical waste\" OR \"infectious waste\" OR \"infectious risk\" OR \"healthcare waste\" OR \"hazardous material\" OR \"hazmat\" OR \"epidemic\" OR \"closed-loop\"),title_and_abstract.search:(\"vehicle routing\" OR \"location-routing\" OR \"routing optimization\"),title_and_abstract.search:(\"infectious risk\" OR \"min-max\" OR \"constraint method\" OR \"neutrosophic\" OR \"hesitant fuzzy\" OR \"branch-and-price\" OR \"column generation\" OR \"cvar\"),publication_year:2015-2026,type:article|review"
+  },
+  "db_streams_meta_count": {
+    "S1_Feed_VRP": 25,
+    "S2_Livestock_Routing": 75,
+    "S3_Vet_Epi_CD": 42,
+    "S4_CrossDomain_Risk": 29
+  },
+  "forward_anchors": {
+    "10.1287/inte.2021.1110": {
+      "openalex_id": "https://openalex.org/W4200590814",
+      "total_citing_in_openalex": 22,
+      "fetched_candidates": 22,
+      "sampled": 9
+    },
+    "10.1016/j.cor.2009.09.014": {
+      "openalex_id": "https://openalex.org/W2070595290",
+      "total_citing_in_openalex": 56,
+      "fetched_candidates": 25,
+      "sampled": 9
+    },
+    "10.1093/imaman/dpy010": {
+      "openalex_id": "https://openalex.org/W2885530059",
+      "total_citing_in_openalex": 8,
+      "fetched_candidates": 8,
+      "sampled": 8
+    },
+    "10.1016/j.prevetmed.2024.106168": {
+      "openalex_id": "https://openalex.org/W4392499871",
+      "total_citing_in_openalex": 24,
+      "fetched_candidates": 24,
+      "sampled": 9
+    }
+  },
+  "bibtex_fallback_dois": [],
+  "counts": {
+    "db_streams_raw": {
+      "S1_Feed_VRP": 25,
+      "S2_Livestock_Routing": 75,
+      "S3_Vet_Epi_CD": 42,
+      "S4_CrossDomain_Risk": 29
+    },
+    "db_raw": 171,
+    "seed_raw": 19,
+    "snowball_raw": 35,
+    "seed_snowball_raw": 54,
+    "total_raw": 225,
+    "duplicates_removed": 18,
+    "total_unique": 207
+  }
+}
