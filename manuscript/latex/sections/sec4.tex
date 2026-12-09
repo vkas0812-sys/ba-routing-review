@@ -1,0 +1,158 @@
+\section{Structural Modeling Critique: Four Formal Formulation Pitfalls}
+\label{sec:pitfalls}
+
+Extending standard OR vehicle routing or cross-domain hazmat models ($D0$--$D2$, $N1$--$N4$, $O0$--$O1$, $U0$--$U2a$) to biosecurity-aware livestock and animal-feed logistics ($D3$, $O2$, $U2b$) introduces structural pitfalls that standard solver diagnostics cannot detect. When an integer program compiles and solves to zero MIP optimality gap, silent structural defects in the \emph{objective functional}, \emph{contamination state operator}, \emph{uncertainty crispification direction}, or \emph{subtour-elimination graph topology} can still produce routes that mathematically certify ``optimal safety'' while causing catastrophic farm infections in deployment.
+
+Below we formalize four recurring mathematical formulation pitfalls identified across the Wave-2 bridge, pairing each with a minimal worked numerical counterexample (verified deterministically to exact rational precision in \texttt{scripts/verify\_section3\_4\_theory.py}), a self-contained Proposition and formal repair, and algorithmic implications for exact Branch-and-Price and heuristic solvers. All four repair theorems have also been independently machine-checked in Lean~4 within companion repositories \texttt{ba-vrp} and \texttt{ba-lrp}. Figure~\ref{fig:pitfall_map} maps all four failure modes to their structural repairs.
+
+\begin{figure}[htbp]
+\centering
+\scriptsize
+\begin{tikzpicture}[
+  node distance=4.5mm and 5.5mm,
+  box/.style={draw, rounded corners=2pt, align=left, inner sep=4pt, text width=4.3cm},
+  naive/.style={box, fill=red!6},
+  fail/.style={box, fill=orange!8},
+  rep/.style={box, fill=green!7},
+  arr/.style={-{Stealth[scale=0.8]}, semithick}
+]
+\node[naive] (p1n) {\textbf{Pitfall 1:} Additive risk $\min \sum R_{ij}$ ($O1$)};
+\node[fail, right=of p1n] (p1f) {Masks $72.00$ GGP spike inside $78.156 < 80.00$ sum};
+\node[rep, right=of p1f] (p1r) {Min--Max bottleneck $\Omega \le \varepsilon$ + $O(1)$ ESPPRC pruning};
+
+\node[naive, below=of p1n] (p2n) {\textbf{Pitfall 2:} Reset or convex average $\rho$ state};
+\node[fail, right=of p2n] (p2f) {Clean farm cuts $\rho$ by $47.1\%$--$94.1\%$ (green washing)};
+\node[rep, right=of p2f] (p2r) {Monotone algebraic sum $\rho \oplus s = s + (1-s)\rho$};
+
+\node[naive, below=of p2n] (p3n) {\textbf{Pitfall 3:} Upper $\alpha$-cut on wash efficacy $\tilde{e}_w$};
+\node[fail, right=of p3n] (p3f) {Optimistic $\delta=0.09$ gives $7.20$ vs.\ true $19.20$ ($2.67\times$)};
+\node[rep, right=of p3f] (p3r) {Dual residual $\tilde{\delta}_w = 1 - \tilde{e}_w$ + 3-pt TFN audit};
+
+\node[naive, below=of p3n] (p4n) {\textbf{Pitfall 4:} Single-node MTZ on shared wash $w$};
+\node[fail, right=of p4n] (p4f) {Walk $w \to F_2 \to F_3 \to w$ yields impossible $u_w \ge u_w + 3$};
+\node[rep, right=of p4f] (p4r) {Slot copies $w^{(m)}$ or Set-Partitioning ESPPRC columns};
+
+\foreach \i in {1,2,3,4} {
+  \draw[arr] (p\i n) -- (p\i f);
+  \draw[arr] (p\i f) -- (p\i r);
+}
+\end{tikzpicture}
+\caption{Summary causal chain across the four formal modeling pitfalls, silent failure mechanisms, and repaired exact representations.}
+\label{fig:pitfall_map}
+\end{figure}
+
+\subsection{Pitfall 1: Additive Risk Masking (Sum-vs-Max Catastrophe Failure)}
+\label{sec:pitfall1}
+
+Nearly every risk-minimizing OR routing model in Streams~3 and~4 ($13/83$ primary studies classify as $O1$, e.g., \citealp{sun2020fuzzy,zhou2021half,govindan2022green,zhang2023routing,liu2024route,feyzli2025sustainable,foroutan2025gis}) aggregates edge or node risk linearly across the fleet:
+\begin{equation}
+\min \; Z_{\text{risk}}^{\text{sum}}(x) = \sum_{k \in \mathcal{K}} \sum_{j \in \mathcal{F}} R_j\bigl(\rho^{\text{arr}}_{jk}\bigr) \qquad (\text{$O1$ additive objective}). \label{eq:o1_sum}
+\end{equation}
+Additive risk assumes perfect compensatory substitutability: an extra 50 units of viral exposure at one high-value breeding farm can be offset by saving 51 units across three low-priority legs. While mathematically natural in industrial hazmat, viral incursion into a clean GGP nucleus sow farm triggers non-compensatory 100\% depopulation and downstream pyramid collapse.
+
+\paragraph{Worked Numerical Counterexample}
+Consider 1 truck serving 4 farms from depot $0$ with uniform per-leg transit survival $e^{-\lambda d} = 0.90$, starting clean ($\rho^{\text{dep}}_0 = 0$): farm $F_1$ is an infected finisher ($s_1 = 0.80$, $\nu_1 = 5$), farm $F_2$ is a clean GGP nucleus sow farm ($s_2 = 0$, $\nu_2 = 100$), and farms $F_3, F_4$ are clean commercial finishers ($s_3 = s_4 = 0$, $\nu_3 = \nu_4 = 5$).
+\begin{itemize}
+\item \textbf{Unwashed Masked Route $P_{\text{mask}} = (0 \to F_1 \to F_2 \to F_3 \to F_4 \to 0)$:} $R_{F_1}=0$ ($\rho^{\text{dep}}_{F_1}=0.80$); at $F_2$, $\rho^{\text{arr}}_{F_2}=0.72 \implies R_{F_2}=100(0.72)=\mathbf{72.00}$ (catastrophic GGP incursion); at $F_3$, $\rho^{\text{arr}}_{F_3}=0.648 \implies R_{F_3}=3.24$; at $F_4$, $\rho^{\text{arr}}_{F_4}=0.5832 \implies R_{F_4}=2.916$. Thus $Z_{\text{risk}}^{\text{sum}}(P_{\text{mask}}) = \mathbf{78.156}$, while $\Omega(P_{\text{mask}}) = \mathbf{72.00}$.
+\item \textbf{Risk-Balanced Schedule $P_{\text{safe}}$} (split fleet or washed sequencing incurring $R_j = 20.00$ across all 4 stops): $Z_{\text{risk}}^{\text{sum}}(P_{\text{safe}}) = 4 \times 20.00 = \mathbf{80.00}$, while $\Omega(P_{\text{safe}}) = \mathbf{20.00}$.
+\end{itemize}
+Because $Z_{\text{risk}}^{\text{sum}}(P_{\text{mask}}) = 78.156 < 80.00 = Z_{\text{risk}}^{\text{sum}}(P_{\text{safe}})$ yet $\Omega(P_{\text{mask}}) = 72.00 = 3.60 \times \Omega(P_{\text{safe}})$, any $O1$ solver strictly rejects $P_{\text{safe}}$ in favor of concentrating $92.1\%$ of fleet risk onto $F_2$.
+
+\begin{proposition}[Non-Compensatory Min--Max Bottleneck Repair]
+Let $c(P_{\text{mask}}) = c(P_{\text{safe}})$ denote equal logistics costs. Then: (i) there exists a biosecurity threshold $\varepsilon \in [\Omega(P_{\text{safe}}), \Omega(P_{\text{mask}}))$ for which $P_{\text{safe}}$ is feasible while $P_{\text{mask}}$ is infeasible under the bottleneck objective $O2$ ($\min \Omega = \max_j R_j(\rho^{\text{arr}}_j)$ subject to $\Omega \le \varepsilon$); and (ii) for any additive objective~\eqref{eq:o1_sum}, minimizing $Z_{\text{risk}}^{\text{sum}}$ admits instances of size $n=4$ whose chosen schedule violates any catastrophe cap $\varepsilon < 72.00$ achieved by $P_{\text{safe}}$.
+\end{proposition}
+\begin{proof}
+Setting $\varepsilon = \Omega(P_{\text{safe}}) = 20.00$ yields $\max_j R_j(P_{\text{safe}}) = 20.00 \le \varepsilon$, whereas $R_{F_2}(P_{\text{mask}}) = 72.00 > \varepsilon$. Part~(ii) holds constructively via the 4-farm instance above, where $Z_{\text{risk}}^{\text{sum}}(P_{\text{mask}}) = 78.156 < 80.00 = Z_{\text{risk}}^{\text{sum}}(P_{\text{safe}})$ despite $\Omega(P_{\text{mask}}) = 72.00$.
+\end{proof}
+
+\begin{remark}[Mitigating ``Tyranny of the Max'' via Lexicographic Tie-Breaking]
+A pure Min--Max objective $O2$ guards against single-arc catastrophes but can become indifferent among non-bottleneck legs whenever one unavoidable red-farm transition pins $\Omega$: for instance, two plans with peaks $35.0$ and remaining legs $(1,1,1)$ versus $(34.9,34.9,34.9)$ share identical $\Omega = 35.0$ despite sharply different cumulative outbreak probabilities $1 - \prod_e (1 - p_e)$. In deployment, $O2$ should serve as the primary catastrophe ceiling ($\Omega \le \varepsilon$), optionally coupled with a small lexicographic secondary term $\epsilon_{\text{lex}} \sum_j R_j$ (or log-survival $-\sum_e \ln(1 - p_e)$) to compress residual tail risk across non-bottleneck legs.
+\end{remark}
+
+Only $5/83$ primary studies \citep{talarico2015kdissimilar,wang2017biobjective,zhang2018biobjective,gholamian2021hybridization,wang2023routing} enforce $O2$ minimax risk. Beyond preventing masking, $O2$ enables exact $O(1)$ label pruning inside ESPPRC pricing whenever $R_j(\rho^{\text{arr}}_j) > \varepsilon$.
+
+\subsection{Pitfall 2: Non-Monotone ``Green-Farm Washing'' Bug}
+\label{sec:pitfall2}
+
+Practitioners extending static arc risk ($D2$) to sequential routes frequently adopt either a \emph{memoryless last-node reset} $\rho^{\text{dep}}_j = s_j$ or a \emph{convex moving average} $\rho^{\text{dep}}_j = \theta \rho^{\text{arr}}_j + (1-\theta) s_j$ with $\theta \in (0,1)$. Both violate physical monotonicity whenever a contaminated truck visits a clean (``green'') farm with $s_j < \rho^{\text{arr}}_j$. A closely related static-model defect---\emph{direct-arc depot-ban laundering}---forbids only direct returns $x_{i,0} = 0$ from high-risk farms $i \in \mathcal{F}_{\text{high}}$ to depot $0$, allowing a contaminated truck to return unwashed simply by inserting a clean farm ($0 \to F_{\text{red}} \to F_{\text{green}} \to 0$) unless an inductive binary dirty-state flag $z_k \in \{0,1\}$ propagates across non-wash stops (machine-checked in \texttt{ba-vrp} Lean~4 Theorems~3--4).
+
+\paragraph{Worked Numerical Counterexample}
+Consider 1 truck ($\lambda = 0$) from depot $0$ serving Red Farm $F_1$ ($s_1 = 0.85$), Green Farm $F_2$ ($s_2 = 0.05$, $\nu_2 = 10$), and GGP Sow Farm $F_3$ ($s_3 = 0$, $\nu_3 = 100$) under cap $\varepsilon = 50.0$, with a C\&D station $w$ offering $\delta_w = 0.10$ ($90\%$ removal) at detour cost $+15$. After $F_1$, $\rho^{\text{arr}}_{F_2} = 0.85$.
+\begin{itemize}
+\item \textbf{Memoryless Reset ($\rho^{\text{dep}}_j = s_j$):} Routing $0 \to F_1 \to F_2 \to F_3$ sets $\rho^{\text{dep}}_{F_2} = \mathbf{0.05}$ (a spurious $94.1\%$ drop), making $R_{F_3} = 100(0.05) = 5.0 \le 50.0$ with zero wash detour.
+\item \textbf{Convex Combination ($\theta = 0.5$):} Passing $F_2$ sets $\rho^{\text{dep}}_{F_2} = 0.5(0.85) + 0.5(0.05) = \mathbf{0.45} < 0.85$, giving $R_{F_3} = \mathbf{45.00} \le 50.0$---an artificial $47.1\%$ viral decay solely from visiting a clean farm, enticing the optimizer to skip C\&D station $w$.
+\item \textbf{Repaired Algebraic-Sum Operator~\eqref{eq:hybrid_update}:} Skipping $w$ produces $\rho^{\text{dep}}_{F_2} = 0.05 + 0.95(0.85) = \mathbf{0.8575} \implies R_{F_3} = \mathbf{85.75} > 50.0$ (infeasible). Detouring via $w$ ($0 \to F_1 \to w \to F_2 \to F_3$) is forced: $\rho^{\text{dep}}_w = 0.10(0.85) = \mathbf{0.085}$, $R_{F_2} = 0.85$, $\rho^{\text{dep}}_{F_2} = 0.05 + 0.95(0.085) = \mathbf{0.13075}$, and $R_{F_3} = \mathbf{13.075} \le 50.0$.
+\end{itemize}
+
+\begin{proposition}[Monotone Invariance Under Algebraic-Sum Carryover]
+(i) Under $\rho^{\text{dep}}_j = \theta \rho^{\text{arr}}_j + (1-\theta)s_j$ with $\theta \in [0,1)$, $\rho^{\text{dep}}_j < \rho^{\text{arr}}_j$ holds strictly whenever $s_j < \rho^{\text{arr}}_j$. (ii) Conversely, under the probabilistic-sum $t$-conorm repair $\rho^{\text{dep}}_j = s_j + (1 - s_j)\rho^{\text{arr}}_j$, for all $\rho^{\text{arr}}_j, s_j \in [0,1]$:
+\begin{equation}
+\max\bigl(\rho^{\text{arr}}_j,\; s_j\bigr) \le \rho^{\text{dep}}_j \le 1,
+\end{equation}
+with equality $\rho^{\text{dep}}_j = \rho^{\text{arr}}_j$ iff $s_j = 0$ or $\rho^{\text{arr}}_j = 1$. Thus only transit decay ($\lambda > 0$) or physical washing ($\delta_w < 1$) reduces $\rho$.
+\end{proposition}
+\begin{proof}
+For (i), $\rho^{\text{dep}}_j - \rho^{\text{arr}}_j = (1-\theta)(s_j - \rho^{\text{arr}}_j) < 0$. For (ii), $\rho^{\text{dep}}_j - \rho^{\text{arr}}_j = s_j(1 - \rho^{\text{arr}}_j) \ge 0$, $\rho^{\text{dep}}_j - s_j = \rho^{\text{arr}}_j(1 - s_j) \ge 0$, and $1 - \rho^{\text{dep}}_j = (1 - s_j)(1 - \rho^{\text{arr}}_j) \ge 0$.
+\end{proof}
+
+Because $\rho^{\text{dep}}_j$ is non-decreasing across farm visits, arrival load $\rho^{\text{arr}}(P_1) \le \rho^{\text{arr}}(P_2)$ forms a valid monotone ESPPRC dominance resource.
+
+\subsection{Pitfall 3: Right \texorpdfstring{$\alpha$}{alpha}-Cut Sign-Reversal Trap on C\&D Effectiveness}
+\label{sec:pitfall3}
+
+When translating Triangular Fuzzy Numbers $\tilde{z} = (z^L, z^M, z^R)$ from SVNS judgments into conservative deterministic inputs ($U2b$), hazard and cost parameters use the upper $\alpha$-cut $U_\alpha(\tilde{z}) = z^R - \alpha(z^R - z^M)$ \citep{zimmermann1978,lai1993possibilistic}. However, veterinary trials \citep{thakur2017modelling,parker2025evaluation,bolo2025decontamination} report \emph{removal efficiency} $\tilde{e}_w \in [0,1]$ rather than residual passage $\tilde{\delta}_w = 1 - \tilde{e}_w$. Uniformly applying $U_\alpha(\cdot)$ to $\tilde{e}_w$ reverses the inequality direction.
+
+\paragraph{Worked Numerical Counterexample}
+Suppose C\&D station $w$ has TFN disinfection efficiency $\tilde{e}_w = (0.70, 0.85, 0.95)$ evaluated at confidence $\alpha = 0.40$, with arrival load $\rho^{\text{arr}}_w = 0.80$, downstream farm $\nu_j = 100$, and risk threshold $\varepsilon = 16.0$.
+\begin{itemize}
+\item \textbf{Naive Uniform Right $\alpha$-Cut on $\tilde{e}_w$:} $e_w^{\text{naive}} = U_{0.40}(\tilde{e}_w) = 0.95 - 0.40(0.95 - 0.85) = \mathbf{0.91} \implies \delta_w^{\text{naive}} = 1 - 0.91 = \mathbf{0.09}$, giving $R_j^{\text{naive}} = 100(0.09)(0.80) = \mathbf{7.20} \le 16.0$ (falsely feasible!).
+\item \textbf{Formal Dual Residual Repair ($\tilde{\delta}_w = 1 - \tilde{e}_w$):} Endpoint reversal yields $\tilde{\delta}_w = (0.05, 0.15, 0.30)$, so $\delta_w^{\text{true}}(\alpha) = U_{0.40}(\tilde{\delta}_w) = 0.30 - 0.40(0.30 - 0.15) = \mathbf{0.24} = 1 - L_{0.40}(\tilde{e}_w)$. True conservative risk is $R_j^{\text{true}} = 100(0.24)(0.80) = \mathbf{19.20} > 16.0$---meaning the sign-reversed cut underestimated conservative exposure by $19.20/7.20 = \mathbf{8/3 \approx 2.67\times}$! Ex-post replay at $[L_0, M, U_0] = [0.05, 0.15, 0.30]$ further exposes the spread $[\Omega_L, \Omega_M, \Omega_R] = [\mathbf{4.00, 12.00, 24.00}]$.
+\end{itemize}
+
+\begin{proposition}[Duality of Conservative $\alpha$-Cuts Under Antitone Transformations]
+Let $\tilde{e}_w = (e_w^L, e_w^M, e_w^R) \subseteq [0,1]$ and $\tilde{\delta}_w = 1 - \tilde{e}_w = (1 - e_w^R, 1 - e_w^M, 1 - e_w^L)$. Since path risk is increasing in $\delta_w$ and antitone in $e_w$, for every $\alpha \in [0,1)$ with $e_w^L < e_w^R$: (1) $U_\alpha(\tilde{\delta}_w) = 1 - L_\alpha(\tilde{e}_w)$; and (2) $1 - U_\alpha(\tilde{e}_w) = L_\alpha(\tilde{\delta}_w) \le \delta_w^M < U_\alpha(\tilde{\delta}_w)$.
+\end{proposition}
+\begin{proof}
+From~\eqref{eq:alpha_cut}, $U_\alpha(\tilde{\delta}_w) = (1-e_w^L) - \alpha\bigl((1-e_w^L)-(1-e_w^M)\bigr) = 1 - \bigl(e_w^L + \alpha(e_w^M - e_w^L)\bigr) = 1 - L_\alpha(\tilde{e}_w)$, while $U_\alpha(\tilde{\delta}_w) - L_\alpha(\tilde{\delta}_w) = (1-\alpha)(e_w^R - e_w^L) > 0$.
+\end{proof}
+
+\subsection{Pitfall 4: Single-Node MTZ Subtour Collapse Under Shared C\&D Stations}
+\label{sec:pitfall4}
+
+Compact VRP/LRP MILPs routinely enforce subtour elimination over vertices $\mathcal{V} = \mathcal{D} \cup \mathcal{F} \cup \mathcal{W}$ via single-node Miller--Tucker--Zemlin (MTZ) inequalities \citep{miller1960integer}:
+\begin{equation}
+u_v \ge u_u + 1 - M(1 - x_{uv}) \qquad \forall (u,v) \in (\mathcal{F} \cup \mathcal{W})^2,\; u \neq v. \label{eq:mtz}
+\end{equation}
+Representing each C\&D station $w \in \mathcal{W}$ as a single vertex implicitly limits it to at most one visit across a route.
+
+\paragraph{Worked Numerical Counterexample}
+Consider 1 truck ($\lambda=0$) serving 4 time-windowed farms \citep{solomon1987} with uniform arc travel $\tau_{uv}=1$, farm service $\mathrm{serv}_f = 0$, C\&D wash duration $\mathrm{serv}_w = 1$, and one C\&D station $w$ ($\delta_w = 0.05$, cap $\varepsilon = 10.0$): $F_1$ ($[1,2], s_1=0.90, \nu_1=5$), $F_2$ ($[4,5], s_2=0, \nu_2=100$), $F_3$ ($[5,6], s_3=0.90, \nu_3=5$), $F_4$ ($[8,9], s_4=0, \nu_4=100$). The unique biosecure schedule revisiting $w$ twice is $r^* = (0 \to F_1 \to w \to F_2 \to F_3 \to w \to F_4 \to 0)$: departing $0$ at $t_0=0$ produces exact arrival timestamps $t_{F_1}=1 \in [1,2] \to t_{w,1}=2$ (wash $+1$, dep $3$) $\to t_{F_2}=4 \in [4,5] \to t_{F_3}=5 \in [5,6] \to t_{w,2}=6$ (wash $+1$, dep $7$) $\to t_{F_4}=8 \in [8,9] \to t_{\text{end}}=9$, satisfying every window! First wash yields $\rho^{\text{dep}}_{w,1} = 0.045 \implies R_{F_2} = \mathbf{4.50} \le 10$; $F_3$ yields $\rho^{\text{dep}}_{F_3} = 0.90 + 0.10(0.045) = \mathbf{0.9045}$; second wash yields $\rho^{\text{dep}}_{w,2} = 0.045225 \implies R_{F_4} = \mathbf{4.5225} \le 10$ (whereas skipping either wash gives $90.0 > 10$). Yet along the sub-walk $w \to F_2 \to F_3 \to w$, Equation~\eqref{eq:mtz} forces $u_{F_2} \ge u_w+1$, $u_{F_3} \ge u_{F_2}+1$, and $u_w \ge u_{F_3}+1 \implies u_w \ge u_w + 3$ (empty feasible set!).
+
+\begin{proposition}[Impossibility of Single-Node MTZ and Exact Reformulation Repairs]
+In any compact MILP enforcing~\eqref{eq:mtz} over $\mathcal{F} \cup \mathcal{W}$: (a) any feasible walk revisiting $w \in \mathcal{W}$ induces contradiction $u_w \ge u_w + L$ ($L \ge 2$); (b) both (i) virtual wash-slot replication $\mathcal{W}_w^{\text{slot}} = \{w^{(1)}, \dots, w^{(\mathrm{ws\_cap}_w)}\}$ in operational MILPs and (ii) Set-Partitioning / ESPPRC route-column reformulation tracking multiplicity $b_{wr} \in \mathbb{Z}_{\ge 0}$ eliminate the collapse without loss of optimality.
+\end{proposition}
+\begin{proof}
+Summing~\eqref{eq:mtz} around the $L$-arc sub-walk $(w=v_0, \dots, v_L=w)$ telescopes to $u_w \ge u_w + L$. Slot expansion renders visited sequences vertex-elementary ($u_{v_t} = t$), while Set-Partitioning delegates revisit tracking to ESPPRC label transitions inside column pricing~\eqref{eq:wash_cap}.
+\end{proof}
+
+\subsection{Diagnostic Synthesis Across the Four Pitfalls}
+\label{sec:pitfalls_table}
+
+Table~\ref{tab:pitfalls} summarizes all four modeling pitfalls, verified failure magnitudes, closed-form repairs, and algorithmic implications for Section~\ref{sec:algorithms}.
+
+\begin{table}[htbp]
+\centering
+\caption{Unified diagnostic summary of the four structural modeling pitfalls.}
+\label{tab:pitfalls}
+\scriptsize
+\begin{tabular}{p{2.3cm}p{2.7cm}p{3.0cm}p{2.8cm}p{2.9cm}}
+\toprule
+Pitfall & Naive Pattern & Verified Failure & Formal Repair & Solver Consequence \\
+\midrule
+1. Additive Risk Masking & $O1$ sum $\min \sum R_{ij} x_{ij}$ & Masked sum $78.156 < 80.00$ hides $72.00$ GGP spike ($3.60\times$) & $O2$ Min--Max bottleneck $\Omega \le \varepsilon$ (Prop.~1) & $O(1)$ ESPPRC label pruning; no $\theta$-distortion \\
+2. Green-Farm Washing & Reset $\rho=s_j$ or convex $\theta\rho + (1-\theta)s_j$ & Clean farm cuts $\rho$ by $47.1\%$ ($0.45$) or $94.1\%$ ($0.05$) vs.\ $0.8575$ & Algebraic sum $s_j + (1-s_j)\rho$ (Prop.~2) & Monotone ESPPRC resource dominance restored \\
+3. $\alpha$-Cut Sign Reversal & Upper $U_\alpha(\cdot)$ applied to wash efficacy $\tilde{e}_w$ & Naive $\delta=0.09 \implies 7.20$ vs.\ true $\delta=0.24 \implies 19.20$ ($2.67\times$) & Dual residual $\tilde{\delta}_w = 1-\tilde{e}_w$, $U_\alpha(\tilde{\delta}_w)=1-L_\alpha(\tilde{e}_w)$ (Prop.~3) & Crisp linear pricing + fast 3-pt ex-post envelope \\
+4. Single-Node MTZ Collapse & Arc-flow MTZ~\eqref{eq:mtz} on single wash node $w$ & Walk $w \to F_2 \to F_3 \to w$ yields $u_w \ge u_w + 3$ (infeasible) & Slot copies $w^{(m)}$ or ESPPRC columns $b_{wr}$ (Prop.~4) & Motivates Set-Partitioning / Branch-and-Price \\
+\bottomrule
+\end{tabular}
+\end{table}

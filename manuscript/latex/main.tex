@@ -1,0 +1,73 @@
+\documentclass[preprint,3p,11pt,authoryear]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{hyperref}
+
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\journal{Computers and Electronics in Agriculture}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Biosecurity-Aware Vehicle Routing and Location-Routing in Livestock and Feed Supply Chains: A Systematic Review, Unified Mathematical Taxonomy, and Structural Modeling Critique}
+
+\author[iu]{Vuong Kha Anh Son\corref{cor1}}
+\cortext[cor1]{Corresponding author. Repository: \url{https://github.com/vkas0812-sys/ba-routing-review}}
+\affiliation[iu]{organization={Department of Industrial and Systems Engineering, International University -- Vietnam National University Ho Chi Minh City},
+  city={Ho Chi Minh City},
+  country={Vietnam}}
+
+\begin{abstract}
+Transboundary animal diseases such as African Swine Fever (ASF) and Highly Pathogenic Avian Influenza spread rapidly along agricultural transport networks when feed-delivery trucks, live-animal haulers, and farm-collection fleets visit premises of heterogeneous health status without intermediate cleaning and disinfection (C\&D). Despite a 6.93-fold post-2018 surge in annual research output across feed routing, livestock logistics, infectious-risk routing, and veterinary epidemiology (72/87 studies in 2018--2026), operations research (OR) and veterinary science remain isolated behind a methodological wall. Following PRISMA 2020 across 207 deduplicated records (87 included: 83 primary studies and 4 prior reviews), this systematic review synthesizes 65 OR optimization models and 18 veterinary epidemiology studies under a unified four-axis mathematical taxonomy: infection dynamics ($D0$--$D4$), network architecture ($N1$--$N5$), risk objectives ($O0$--$O4$), and epistemic or stochastic uncertainty ($U0$--$U2$). Quantitative bibliometric mapping proves a structural void: 12/13 (92.3\%) $D3$--$D4$ contamination-carryover and epidemic-network studies---and 6/6 (100.0\%) path-dependent vehicle-carryover and C\&D models ($D3$)---sit inside veterinary simulation venues, whereas 64/65 (98.5\%) OR optimization studies remain confined to $D0$--$D2$ memoryless or static proximity models (1/65 couples macroscopic $D4$ SIR vaccine demand without C\&D, 0/65 model $D3$ continuous vehicle carryover $\rho \in [0, 1]$ with imperfect disinfection $\delta_w > 0$, and 13/13 core feed VRP studies omit C\&D stations). We isolate and prove four structural formulation pitfalls---Min-Sum risk masking of catastrophic spikes, non-monotone green-farm washing under convex or reset updates, right $\alpha$-cut sign reversal on disinfection efficiency, and single-node Miller--Tucker--Zemlin (MTZ) collapse under repeated wash visits---providing closed-form algebraic repairs and worked rational counterexamples. Finally, we synthesize exact Set-Partitioning, Elementary Shortest Path Problem with Resource Constraints (ESPPRC), Subset-Row cuts, and $\varepsilon$-constraint algorithms, and establish a seven-point research agenda (\texttt{OP1--OP7}) tailored to hybrid three-tier 3F/smallholder supply chains in Southeast Asia and Vietnam.
+\end{abstract}
+
+\begin{highlights}
+\item PRISMA 2020 review (n = 87) bridging livestock VRP/LRP and veterinary epidemiology
+\item Post-2018 ASF emergence triggered a 6.93x annual surge (82.8\% of corpus, 2018-2026)
+\item Four-axis mathematical taxonomy (D, N, O, U) unifies 42 flagship models + 2 targets
+\item 100\% of D3 path-memory C\&D studies sit in vet venues; 0/65 in OR optimization
+\item Four formal modeling pitfalls proved via rational counterexamples and exact repairs
+\end{highlights}
+
+\begin{keyword}
+biosecurity vehicle routing \sep location-routing problem \sep animal feed supply chain \sep contamination memory \sep cleaning and disinfection \sep exact Pareto optimization
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/sec1}
+\input{sections/sec2}
+\input{sections/sec3}
+\input{sections/sec4}
+\input{sections/sec5}
+\input{sections/sec6}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../../references/review_bibliography}
+
+\end{document}
