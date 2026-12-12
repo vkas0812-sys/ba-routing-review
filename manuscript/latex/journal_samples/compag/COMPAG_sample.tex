@@ -1,0 +1,71 @@
+\documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,pdflscape,graphicx,array,multirow,xcolor,microtype}
+\usepackage[section]{placeins}
+\extrafloats{100}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\journal{Computers and Electronics in Agriculture}
+
+\begin{document}
+\begin{frontmatter}
+\title{Biosecurity-Aware Vehicle Routing and Location-Routing in Livestock and Animal-Feed Supply Chains: A PRISMA Systematic Review, Computational Taxonomy, and Structural Critique}
+\author[iu]{Vuong Kha Anh Son\corref{cor1}}
+\cortext[cor1]{Corresponding author. GitHub repository: \url{https://github.com/vkas0812-sys/ba-routing-review}}
+\affiliation[iu]{organization={Department of Industrial and Systems Engineering, International University -- Vietnam National University Ho Chi Minh City}, city={Ho Chi Minh City}, country={Vietnam}}
+
+\begin{abstract}
+Transboundary livestock pathogens such as African Swine Fever and Highly Pathogenic Avian Influenza spread rapidly across agricultural supply chains when bulk feed trucks, live-animal haulers, and collection fleets travel between farms without validated cleaning and disinfection (C\&D). Despite a 6.93-fold annual research surge after 2018 (72/87 studies in 2018--2026), computational agriculture and veterinary epidemiology remain isolated across indexing ontologies. Following PRISMA 2020 across 207 deduplicated records (87 included: 83 primary studies and 4 prior reviews), this review synthesizes 65 operations research optimization formulations and 18 veterinary transmission studies under a unified four-axis taxonomy covering infection dynamics (D0--D4), network architecture (N1--N5), risk objectives (O0--O4), and uncertainty handling (U0--U2). Quantitative metadata auditing confirms a severe translational gap: 12/13 (92.3\%) path-memory and outbreak-coupled studies---including 6/6 (100\%) vehicle-carryover and C\&D models (D3)---appear solely in veterinary journals, whereas 64/65 (98.5\%) computational routing papers remain restricted to memoryless or static models and 13/13 feed routing models omit C\&D entirely. We formally prove and repair four structural formulation pitfalls---Min-Sum masking, green-farm washing, alpha-cut sign reversal, and MTZ revisit collapse---and synthesize exact Set-Partitioning, Subset-Row cuts, and seven emerging-market agritech research priorities (OP1--OP7).
+\end{abstract}
+
+\begin{highlights}
+\item PRISMA review (n=87) links feed routing and vet models
+\item Post-2018 ASF wave drove 6.93x annual research growth
+\item 100\% of D3 wash carryover models sit in vet journals
+\item Four routing pitfalls proved via rational benchmarks
+\item D-N-O-U framework guides exact Branch-and-Price VRP
+\end{highlights}
+
+\begin{keyword}
+precision livestock logistics \sep vehicle routing problem \sep location-routing problem \sep contamination carryover \sep cleaning and disinfection \sep Branch-and-Price
+\end{keyword}
+\end{frontmatter}
+
+\begin{figure*}[t!]
+\centering
+\fbox{\includegraphics[width=0.92\textwidth]{../../../../figures/graphical_abstract.pdf}}
+\par\vspace{0.4em}
+\begin{minipage}{0.92\textwidth}\footnotesize\textit{Graphical Abstract prepared to Elsevier \textit{Computers and Electronics in Agriculture} submission specifications ($\ge 300$~DPI, 5:2 wide format). Complete 18 supplemental analytical plates and 14 deep bibliometric CSV datasets are archived in Online Supplementary Appendix~S1.}\end{minipage}
+\end{figure*}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Vuong Kha Anh Son:} Conceptualization, Methodology, Formal analysis, Software, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data Availability Statement}
+All PRISMA 2020 screening logs ($n = 207$), Wave-2 metadata ($n = 87$), BibTeX entries ($97/97$ DOIs), deep bibliometric tables, and figure generation scripts are openly archived at \url{https://github.com/vkas0812-sys/ba-routing-review}.
+
+\section*{Declaration of Generative AI Use}
+Generative AI coding assistants were used exclusively to accelerate reproducible Python/LaTeX pipeline scripting and automated verification; all mathematical proofs, PRISMA decisions, and taxonomic coding were audited and verified deterministically by the author.
+
+\nocite{*}
+\bibliographystyle{elsarticle-harv}
+\bibliography{../review_bibliography_clean}
+\end{document}

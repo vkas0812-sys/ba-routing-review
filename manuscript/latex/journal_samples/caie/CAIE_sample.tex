@@ -1,0 +1,68 @@
+\documentclass[final,3p,times,11pt,authoryear]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,pdflscape,graphicx,array,multirow,xcolor,microtype}
+\usepackage[section]{placeins}
+\extrafloats{100}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+\hypersetup{colorlinks=true,linkcolor=cyan!45!black,citecolor=cyan!45!black,urlcolor=blue!60!black}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\journal{Computers \& Industrial Engineering}
+
+\begin{document}
+\begin{frontmatter}
+\title{Decision-Support Models for Biosecurity-Aware Vehicle Routing and Location-Routing in Livestock and Feed Supply Chains: A PRISMA Systematic Review, Taxonomy, and Structural Critique}
+\author[iu]{Vuong Kha Anh Son\corref{cor1}}
+\cortext[cor1]{Corresponding author. GitHub: \url{https://github.com/vkas0812-sys/ba-routing-review}}
+\affiliation[iu]{organization={Department of Industrial and Systems Engineering, International University -- Vietnam National University Ho Chi Minh City}, city={Ho Chi Minh City}, country={Vietnam}}
+
+\begin{abstract}
+Biosecurity failures during bulk feed delivery, live-animal collection, and multi-farm routing accelerate transboundary animal epidemics unless industrial logistics optimization explicitly accounts for fomite contamination carryover and vehicle cleaning and disinfection (C\&D). Although optimization research across agricultural and infectious-risk routing grew 6.93-fold per year after 2018 (72/87 works in 2018--2026), industrial engineering models and veterinary epidemiological models remain disconnected across disciplinary venues. Applying PRISMA 2020 across 207 deduplicated records (87 included: 65 operations research models, 18 veterinary studies, and 4 prior reviews), this review introduces a unified four-axis mathematical classification schema spanning contamination dynamics (D0--D4), network architecture (N1--N5), risk functionals (O0--O4), and epistemic or stochastic uncertainty regimes (U0--U2). Quantitative cross-tabulation establishes that all 6/6 vehicle-carryover C\&D models (D3) reside in veterinary science while 64/65 optimization models remain limited to static or memoryless formulations; all 13/13 feed-routing papers optimize economic costs without C\&D facilities despite reporting cost reductions up to 49.85\%. Furthermore, naive attempts to embed C\&D into compact routing MILPs fail through four structural pitfalls proven via rational counterexamples---additive risk masking, green-farm washing, alpha-cut sign reversal, and MTZ cycle infeasibility. We benchmark compact-MILP scale ceilings (20--55 vertices) against Set-Partitioning, Subset-Row cuts, and Neutrosophic decision-support architectures, concluding with seven industrial engineering research directions (OP1--OP7).
+\end{abstract}
+
+\begin{highlights}
+\item Systematic PRISMA review of 87 biosecure feed, livestock, and risk VRP/LRP models
+\item Quantifies 6.93x post-2018 surge and zero-coverage D3 vehicle-carryover gap in OR
+\item Evaluates 13 industrial feed VRP KPIs (-18.5\% to -49.9\%) lacking sanitation resets
+\item Proves 4 mathematical modeling flaws in sum risk, green resets, alpha-cuts, and MTZ
+\item Synthesizes exact Set-Partitioning, Neutrosophic U2b, and scalability ceilings
+\end{highlights}
+
+\begin{keyword}
+vehicle routing problem \sep location-routing \sep industrial decision support \sep contamination memory \sep neutrosophic optimization \sep Branch-and-Price
+\end{keyword}
+\end{frontmatter}
+
+\begin{figure}[htbp]
+\centering
+\fbox{\includegraphics[width=0.94\textwidth]{../../../../figures/graphical_abstract.pdf}}
+\par\vspace{0.4em}
+\begin{minipage}{0.94\textwidth}\footnotesize\textit{Graphical Abstract for \textit{Computers \& Industrial Engineering} submission ($\ge 300$~DPI). Online Supplementary Appendix~S1 archives the remaining 18 analytical plates and 14 bibliometric CSVs.}\end{minipage}
+\end{figure}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Vuong Kha Anh Son:} Conceptualization, Methodology, Software, Formal analysis, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data Availability Statement}
+The coded corpus, bibliometric summary CSVs, verification scripts, and BibTeX database are publicly accessible at \url{https://github.com/vkas0812-sys/ba-routing-review}.
+
+\nocite{*}
+\bibliographystyle{cas-model2-names}
+\bibliography{../review_bibliography_clean}
+\end{document}

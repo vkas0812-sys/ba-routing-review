@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,pdflscape,graphicx,array,multirow,xcolor,microtype,setspace,fancyhdr,titlesec}
+\usepackage[section]{placeins}
+\extrafloats{100}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[authoryear,round]{natbib}
+\usepackage{har2nat}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+
+\definecolor{WileyNavy}{HTML}{003A70}
+\definecolor{WileySlate}{HTML}{F1F5F9}
+\hypersetup{colorlinks=true,linkcolor=WileyNavy,citecolor=WileyNavy,urlcolor=WileyNavy}
+\titleformat{\section}{\large\bfseries\color{WileyNavy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{WileyNavy}}{\thesubsection}{0.6em}{}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{WileyNavy}\textbf{International Transactions in Operational Research} \,|\, Invited / Survey Format Sample}
+\rhead{\small\itshape Vuong (2026)}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+
+\begin{document}
+\thispagestyle{empty}
+
+\noindent{\colorbox{WileyNavy}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\color{white}\small\bfseries INTERNATIONAL TRANSACTIONS IN OPERATIONAL RESEARCH \hfill REVIEW ARTICLE (WILEY HARVARD SAMPLE)}}}
+\vspace{0.8em}
+
+\noindent{\LARGE\bfseries\color{WileyNavy} Biosecurity-Aware Vehicle Routing and Location-Routing in Livestock and Feed Supply Chains: A Unified Mathematical Taxonomy and Modeling Critique}
+\vspace{0.6em}
+
+\noindent\textbf{Vuong Kha Anh Son\textsuperscript{1,*}}\\
+{\small\textsuperscript{1}Department of Industrial and Systems Engineering, International University -- Vietnam National University Ho Chi Minh City, Vietnam.\\
+\textsuperscript{*}Correspondence: \url{https://github.com/vkas0812-sys/ba-routing-review}}
+\vspace{0.6em}
+
+\noindent\fcolorbox{WileyNavy}{WileySlate}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{Abstract:} We present a PRISMA 2020 systematic review and structural critique of biosecurity-aware vehicle routing (VRP) and location-routing (LRP) across livestock, animal-feed, and infectious-risk supply chains. Synthesizing 87 peer-reviewed studies (65 operations research models, 18 veterinary epidemiology studies, 4 prior reviews) through a unified four-axis grammar---infection dynamics ($D0$--$D4$), network architecture ($N1$--$N5$), risk functionals ($O0$--$O4$), and epistemic uncertainty ($U0$--$U2$)---we prove an acute disciplinary void: 6/6 vehicle-carryover models with imperfect truck cleaning and disinfection ($D3$) sit exclusively in veterinary science, while 0/65 OR optimization models capture continuous fomite carryover. We formally diagnose four modeling pitfalls---additive Min-Sum risk masking, non-monotone green-farm washing, right $\alpha$-cut sign reversal, and MTZ cycle collapse under repeated station washes---and unify exact Set-Partitioning, Elementary Shortest Path Pricing (ESPPRC), Subset-Row inequalities, and Min-Max $\varepsilon$-constraint Pareto frameworks around seven open OR problems.\\[0.5em]
+\textbf{Keywords:} vehicle routing problem; location-routing; biosecurity carryover; cleaning and disinfection; Min--Max bottleneck risk; neutrosophic $\alpha$-cut; Branch-and-Price; Subset-Row cuts; livestock supply chain.
+}}
+
+\onehalfspacing
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+
+\section*{Conflict of Interest Statement}
+The author declares no conflicts of interest.
+
+\section*{Data Availability Statement}
+All PRISMA records, taxonomy CSV matrices, verification scripts, and BibTeX DOIs supporting this survey are openly available in the companion GitHub repository (\url{https://github.com/vkas0812-sys/ba-routing-review}).
+
+\nocite{*}
+\bibliographystyle{agsm}
+\bibliography{../review_bibliography_clean}
+\end{document}
