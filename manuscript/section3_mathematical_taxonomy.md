@@ -84,6 +84,10 @@ Axis 2 captures depot multiplicity and intermediate facility decisions (`N1 = 45
 
 ![Geometric Network Echelons and Continuous D3 Trajectory](../figures/fig4_network_d3_trajectory.png)
 
+Across physical planning horizons, these network echelons interlock cleanly across three spatial scales (`Macro 300 km -> Meso 40 km -> Micro 50 m`): national port-to-mill grain allocation (`N2`) sizes regional fleet demand, district-level `2E-BA-LRP` decisions (`N3/N4/N5`) place C&D wash stations ($y_w$) and split `V_large` vs. `V_small` routes under $O2$ risk caps, and farm-gate Line-of-Separation airlocks, external silo fill pipes, and isolated 4-compartment tankers govern operational $\delta_w$ and $\rho(t)$ at the meter scale.
+
+![Three-Scale Nested Biosecurity Supply Chain Architecture](../figures/fig29_multiscale_biosecurity_zoom.png)
+
 ---
 
 ## 3.3 Axis 3 — Risk Functional & Multi-Objective Structure (`O0–O4`)

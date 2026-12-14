@@ -299,6 +299,9 @@ def main() -> int:
         "fig25_algorithm_family_evolution_matrix.pdf",
         "fig26_espprc_dominance_and_sr_polyhedral.pdf",
         "fig27_sea_policy_intervention_simulation.pdf",
+        "fig28_macro_tonnage_leverage_sankey.pdf",
+        "fig29_multiscale_biosecurity_zoom.pdf",
+        "fig30_interprovincial_multimill_network.pdf",
     ]
     all_sec_tex = "\n".join(tex_secs.values())
     ga_pdf = repo / "figures/graphical_abstract.pdf"
@@ -418,6 +421,9 @@ def main() -> int:
         "fig25_algorithm_family_evolution_matrix.pdf": ["Compact MILP", "D3* = 0 Everywhere"],
         "fig26_espprc_dominance_and_sr_polyhedral.pdf": ["Sum = 1.5 > 1", "TC-Exact"],
         "fig27_sea_policy_intervention_simulation.pdf": ["69.1", "0.33"],
+        "fig28_macro_tonnage_leverage_sankey.pdf": ["1.00M TON/YR", "GGP+GP 68%", "SH + Return 82%"],
+        "fig29_multiscale_biosecurity_zoom.pdf": ["SCALE 1: MACRO", "LINE OF SEPARATION", "C1 | C2 | C3 | C4"],
+        "fig30_interprovincial_multimill_network.pdf": ["PROVINCE A", "350+ km", "34 Farm Clusters"],
     }
     deep_figs_ok = all(
         all(tok in _pdf_text(repo / "figures" / fname) for tok in toks)

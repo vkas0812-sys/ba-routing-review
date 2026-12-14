@@ -1,0 +1,83 @@
+\section{Emerging-Market Biosecurity Operations and Future Research Agenda}
+\label{sec:agenda}
+
+\subsection{Structural Mismatch: Western Silo VRPs vs.\ Southeast Asian Hybrid Chains}
+\label{sec:agenda_contrast}
+
+Quantitative geographic profiling (Section~\ref{sec:prisma_silos}) reveals an acute geographic disconnect between where biosecurity models are built and where endemic livestock diseases inflict the sharpest disruption. Although Asia-Pacific contributes the largest regional slice of the corpus (29/87 studies, 33.3\%, led by Thailand, Indonesia, and China), 12/18 (66.7\%) empirical \texttt{Vet\_Epi\_CD\_Calib} studies originate in North America, and 6/13 (46.2\%) \texttt{Core\_Feed\_VRP} studies come from Western Europe (Spain and Norway). Meanwhile, Southeast Asian feed VRPs \citep{buttayothee2026sustainability,sessomboon2025multi,sessomboon2024pickup,sriwana2022design} all score $(D0, O0)$---carrying zero biosecurity constraints despite endemic ASF prevalence \citep{gebhardt2021sampling,yoo2021dynamics}. Table~\ref{tab:sea_contrast} details five structural failures when projecting Western silo assumptions onto hybrid three-tier 3F (Feed--Farm--Food) and smallholder chains.
+
+\begin{table}[htbp]
+\centering
+\caption{Contrast between Western industrial silo routing and Southeast Asian hybrid 3F/smallholder chains.}
+\label{tab:sea_contrast}
+\scriptsize
+\begin{tabular}{p{2.3cm}p{3.6cm}p{3.9cm}p{3.7cm}}
+\toprule
+Dimension & Western Silo Benchmark & SEA / Vietnam 3F + Smallholder Reality & Required \texttt{BA-VRP} / \texttt{BA-LRP} Feature \\
+\midrule
+Packaging \& Loading & 100\% pneumatic bulk-silo tankers \citep{raba2022digital,guitian2019routing} & Coexisting corporate bulk silos + 25--50 kg bagged flatbed trucks \citep{sriwana2022design,sessomboon2025multi} & Dual bulk-compartment + bagged-SKU limits; unloading dwell fomite penalty \\
+Road Access Tiers & Paved rural lanes; isolated axle limits \citep{guitian2019routing} & Narrow alleys, weak village bridges, monsoon dykes barring heavy trucks & Strict fleet-eligibility sets $\mathcal{K}_j \subseteq \mathcal{K}$ (\texttt{V\_small}) \& $N5$ cross-docks \citep{gholamian2021hybridization} \\
+Chain Governance & Integrated cooperatives sharing $D1$ tiers \citep{raba2022digital} & Corporate 3F nuclei interleaved with independent smallholders ($10$--$100$ head) & Cross-ownership asymmetry safeguarding \texttt{GGP/GP} nuclei after smallholder stops \\
+C\&D Density & Company-owned wash bays \citep{galvis2025mitigating,parker2025evaluation} & Scarce public washes; variable roadside spraying ($\tilde{e}_w \ll 0.90$) & Endogenous C\&D siting ($N4$) + bay queues~\eqref{eq:wash_cap} + dual $\tilde{\delta}_w$ \\
+Observability & Dense GPS \& PCR logs \citep{galvis2026multinetwork,galvis2024role} & Delayed outbreak alerts \& informal spot traders & Epistemic SVNS/TFN ($U2b$) with ex-post TFN envelope audits \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Scaling these emerging-market requirements to an inter-provincial livestock corridor spanning $350+\text{ km}$ (Figure~\ref{fig:interprovincial_network}) demonstrates how multi-regional supply infrastructure---\,$2$ grain ports, $4$ feed mills (\texttt{M1--M4}), $6$ candidate C\&D bays ($4$ active \texttt{W1*--W4*}), $4$ perimeter two-echelon bag hubs (\texttt{H1--H4}), $2$ veterinary quarantine checkpoints, $3$ regional abattoirs, and $34$ tiered farm clusters---must coordinate to decouple endemic river-delta smallholder hotspots from protected northern \texttt{GGP/GP} breeding sanctuaries.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../../../figures/fig30_interprovincial_multimill_network.pdf}
+\caption{Large-scale three-province inter-regional livestock and feed biosecurity network ($40+$ spatial nodes across $350+\text{ km}$), illustrating how provincial veterinary checkpoints, opened C\&D bays (\texttt{W1*--W4*}), and perimeter two-echelon cross-docks (\texttt{H1--H4}) decouple southern delta ASF hotspots from northern \texttt{GGP} breeding sanctuaries.}
+\label{fig:interprovincial_network}
+\end{figure}
+
+\subsection{Seven Open Research Problems (\texttt{OP1--OP7})}
+\label{sec:agenda_ops}
+
+Synthesizing empirical gaps \texttt{GAP~1--5}, formal pitfalls (Section~\ref{sec:pitfalls}), and Southeast Asian constraints (Table~\ref{tab:sea_contrast}), Figure~\ref{fig:sea_agenda} and Table~\ref{tab:agenda} map a structured seven-problem research agenda (\texttt{OP1--OP7}) directly onto emerging-market operational bottlenecks.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../../../figures/fig7_sea_hybrid_3f_agenda.pdf}
+\caption{Operational mismatch between Western industrial bulk-silo routing and Southeast Asian hybrid 3F plus smallholder networks, mapping open research frontiers \texttt{OP1--OP7} directly onto physical supply-chain interfaces.}
+\label{fig:sea_agenda}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Priority research agenda (\texttt{OP1--OP7}) for biosecurity-aware routing and C\&D location-routing.}
+\label{tab:agenda}
+\scriptsize
+\begin{tabular}{p{1.0cm}p{3.2cm}p{1.9cm}p{3.6cm}p{3.7cm}}
+\toprule
+ID & Frontier & Gap Anchor & Core Modeling Challenge & Target Methodology \\
+\midrule
+\texttt{OP1} & Path-Memory \texttt{BA-VRP} ($D3 \times N3 \times O2$) & \texttt{GAP~2, 5} (0/83) & Continuous carryover $\rho \in [0,1]$, Min--Max risk cap $\varepsilon$, \texttt{V\_small}, multi-compartment silos without MTZ collapse & \texttt{A2-Profile} / \texttt{A2-CG-SR} Set-Partitioning + ESPPRC + \texttt{SR(S)} cuts \citep{jepsen2008subset} + exact $\varepsilon$-sweep \\
+\texttt{OP2} & Endogenous C\&D \texttt{BA-LRP} ($D3 \times N4 \times O2$) & \texttt{GAP~1} (0/83) & Joint wash siting ($y_w \in \{0,1\}$, throughput $\kappa_w$) and shift routes through repeatable wash visits & Multi-echelon Branch-and-Price \citep{hassanpour2023infectious} + disaggregated wash-cover linking cuts \\
+\texttt{OP3} & Vet-Epi $\leftrightarrow$ OR Calibration Loop & $D2 \mid D3$ Silo & Converting PCR/swab log-reduction trials \citep{parker2025evaluation,urbaniec2025disinfection,bolo2025decontamination} into $\tilde{\delta}_w$ priors & Bayesian--neutrosophic calibration pipelines sharing open $\alpha$-cut wash tables \\
+\texttt{OP4} & Two-Echelon ($N5$) Bag-Transfer Hubs & \texttt{GAP~3} (0/83) & Decoupling clean highway bulk tankers (\texttt{V\_large}) from village-level \texttt{V\_small} peddlers via perimeter cross-docks & 2E-\texttt{BA-LRP} trading hub CAPEX against sharp $\rho$ cuts at \texttt{GGP/GP} farms \\
+\texttt{OP5} & Multi-Period 24--72 h Downtime IRP & $N2 + D3/D4$ & Coupling veterinary quarantine downtime after Red-zone stops \citep{galvis2025mitigating} with silo inventory \citep{bjelland2025maritime,raba2020reactive} & Biosecure Inventory-Routing sizing buffer feed silos for fleet shocks \\
+\texttt{OP6} & Hybrid 3F + Live-Pig + 3PL Coordination & SEA Hybrid & Managing unwashed 3PL spot rentals \citep{buttayothee2026sustainability,sessomboon2024pickup} shared across smallholders & Mechanism design + shared C\&D ledger penalties enforcing wash compliance \\
+\texttt{OP7} & Open \texttt{Vietnam-SEA} + \texttt{Solomon-BA} Benchmarks & Reproducibility & Bridging closed cooperative logs \citep{raba2022digital} with reproducible testbeds & Open C++/Python/Lean-4 benchmark suites extending \citet{solomon1987} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Quantitative Policy Tradeoff Simulation on Hybrid 3F--Smallholder Networks}
+\label{sec:agenda_policy_sim}
+
+Evaluating Equations~(1)--(3) and $O2$ bottleneck risk over a canonical 10-node Southeast Asian hybrid \texttt{3F}--smallholder cluster ($1$ feed mill, $1$ \texttt{GGP} nucleus $\nu = 100, s = 0$, $2$ \texttt{GP/PS} multipliers $\nu = 40, s = 0.05$, $6$ \texttt{V\_small}-restricted smallholders $\nu = 10, s_{\mathrm{SH}} \in [0.20, 0.90]$, $1$ C\&D station $\delta_w = 0.08$, and $1$ perimeter bag-transfer hub) quantifies why operational interventions must co-evolve with biosecurity dynamics (Figure~\ref{fig:sea_policy_sim}). At baseline shedding $s_{\mathrm{SH}} = 0.60$, economic cost minimization (\texttt{P0}, $\text{Cost}=100$) triggers severe nucleus risk ($\mathrm{GGP}=69.14$, $\mathrm{GP}=30.24$), while static $D1$ ordering without C\&D resets (\texttt{P1}, $\text{Cost}=126$) still passes $\mathrm{GGP}=56.16$ across shifts. Enforcing $D3$ path-dependent C\&D inside \texttt{BA-VRP} (\texttt{P2}, \texttt{OP1}, $\text{Cost}=148$) cuts nucleus arrival risk by $90.3\%$ ($6.74$), yet once village shedding exceeds $s_{\mathrm{SH}} > 0.33$, direct-entry trucks breach a strict cap $\varepsilon = 5.0$. Combining endogenous C\&D siting with two-echelon perimeter bag-transfer cross-docking (\texttt{P3}, \texttt{OP2}+\texttt{OP4}, $\text{Cost}=164$) structurally isolates the nucleus ($\mathrm{GGP}=0.36$, $-99.5\%$ relative to \texttt{P0}) independently of endemic prevalence.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../../../figures/fig27_sea_policy_intervention_simulation.pdf}
+\caption{Exact tier-specific arrival risk versus logistics cost across four hybrid \texttt{3F}--smallholder policies ($s_{\mathrm{SH}} = 0.60, \delta_w = 0.08$) and outbreak prevalence sensitivity across $s_{\mathrm{SH}} \in [0.20, 0.90]$.}
+\label{fig:sea_policy_sim}
+\end{figure}
+
+\subsection{Concluding Synthesis}
+\label{sec:agenda_conclusion}
+
+Transport-mediated epidemic control in livestock and feed supply chains is constrained not primarily by solver speed, but by a structural translation gap. Veterinary scientists quantify imperfect C\&D attenuation and fomite carryover ($D3$--$D4$), while operations researchers possess mature multi-compartment routing, Branch-and-Price, Subset-Row cuts, Min--Max $\varepsilon$-constraint sweeps, and neutrosophic modeling ($N1$--$N5$, $O2$, $U2$). Uniting both fields under a shared $D \times N \times O \times U$ grammar, eliminating four subtle formulation pitfalls, and anchoring future optimization models (\texttt{OP1--OP7}) in emerging-market infrastructure converts vehicle routing into an actionable frontline barrier against transboundary animal disease.

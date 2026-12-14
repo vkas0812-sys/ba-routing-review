@@ -1,0 +1,62 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The Transport-Mediated Biosecurity Paradox}
+\label{sec:intro_paradox}
+
+Modern intensive livestock and aquaculture production relies on tightly synchronized logistics connecting feed mills, breeding pyramids (Great-Grandparent \texttt{GGP} $\to$ Grandparent \texttt{GP} $\to$ Parent Stock \texttt{PS} $\to$ commercial grower/finisher farms), slaughterhouses, and rendering plants. Within this network, vehicles act simultaneously as indispensable economic lifelines and high-efficiency mechanical vectors \citep{galvis2022modelling,galvis2024role,sykes2025identifying}. Feed trucks routinely serve 4--12 geographically clustered farms per shift across mixed herd ownership, carrying dust, fecal matter, and manure-borne pathogens on wheels, undercarriages, cab interiors, and pneumatic auger hoses.
+
+Following the 2018 panzootic emergence of African Swine Fever Virus (ASFV) across China, Southeast Asia, and Eastern Europe \citep{gebhardt2021sampling,yoo2021dynamics}, veterinary contact-network studies established that shared transport vehicles rival direct pig movements as primary drivers of between-farm transmission \citep{galvis2022modelling,sykes2022estimating,martinez2025truck}. Cleaning and disinfection (C\&D) protocols---comprising dry cleaning, detergent wash, thermal drying, and chemical sanitization at dedicated truck washes---can depress pathogen load by $70\%$--$99.9\%$, yet field trials confirm that real-world C\&D is \emph{imperfect} ($\delta_w \in (0, 1)$, \citealp{thakur2017modelling,parker2025evaluation,urbaniec2025disinfection,bolo2025decontamination}), sensitive to organic matter soiling, ambient temperature, and driver dwell-time compliance \citep{galvis2025mitigating}.
+
+Yet when farm managers turn to vehicle routing optimization to cut freight spend \citep{celikdin2023fleet,sriwana2022design,sessomboon2025multi}, classical cost-minimizing Vehicle Routing Problems (VRPs) pack spatially adjacent farms onto the same route regardless of epidemiological risk---maximizing contact between infected (Red/Amber) and na\"ive high-value breeding (Green) premises. Conversely, epidemiological Agent-Based Models (ABMs) simulate detailed within-route fomite decay and C\&D interventions \citep{galvis2025mitigating,martinez2025truck} over fixed observed GPS trajectories \citep{yoo2021transmission,galvis2026multinetwork}, without jointly optimizing fleet dispatch, multi-compartment feed loading, or wash-station siting ($N4$ LRP). This disconnect leaves practitioners without mathematically sound, biosecurity-aware routing tools. At macro supply-chain scale (Figure~\ref{fig:macro_sankey_leverage}), high-value \texttt{GGP/GP} breeding nuclei consume only $8\%$ of annual regional feed tonnage yet concentrate $68\%$ of genetic loss exposure, whereas fragmented smallholder and unwashed return-trailer streams generate $82\%$ of endemic mechanical fomite shedding.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../../../figures/fig28_macro_tonnage_leverage_sankey.pdf}
+\caption{Macro five-stage proportional feed-to-market tonnage flow map ($1.00\text{M ton/yr}$ benchmark) contrasted with the biosecurity leverage paradox separating tonnage share ($8\%$ \texttt{GGP/GP}), genetic loss exposure ($68\%$), and endemic fomite shedding ($82\%$).}
+\label{fig:macro_sankey_leverage}
+\end{figure}
+
+\subsection{Positioning Against Prior Literature Reviews (2014--2026)}
+\label{sec:intro_positioning}
+
+No existing systematic review bridges mathematical VRP/LRP formulation, veterinary fomite-memory calibration, and truck-wash facility siting. Four peer-reviewed surveys surround adjacent facets of the problem \citep{rodriguez2014operations,ostermeier2020multicompartment,cislaghi2023live,bublik2026optimisation}, as positioned in Table~\ref{tab:prior_reviews}.
+
+\begin{table}[htbp]
+\centering
+\caption{Positioning of this review against prior adjacent surveys (2014--2026).}
+\label{tab:prior_reviews}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{2.0cm}p{1.9cm}p{2.2cm}p{1.2cm}cc p{1.1cm} p{2.5cm}}
+\toprule
+Survey Study & Venue & Scope & Dyn. & LRP & Risk & Pitfalls & Limitation \\
+\midrule
+\citet{rodriguez2014operations} & \textit{Ann.\ OR} (2014) & Pork chains ($>12$ yr; pre-ASF) & $D0$ only & No & No & No & Predates ASF fomite physics \& MCVRP. \\
+\citet{ostermeier2020multicompartment} & \textit{EJOR} (2021) & MCVRP (fuel, waste, feed) & $D0$ seg. & Depot & $O0$ & No & Ignores chassis carryover \& C\&D wash. \\
+\citet{cislaghi2023live} & \textit{Rev.\ UFSM} (2023) & Live-animal logistics & Qual. & No & No & No & Lacks MILP, B\&P, \& Pareto theory. \\
+\citet{bublik2026optimisation} & \textit{Agr.\ Econ.} (2026) & Crop/agri transport ($63$ papers) & $D0$ only & Hub & $O0$ & No & Misses feed silos, C\&D, \& risk caps. \\
+\textbf{This Review} & Target: \textit{AGSY} (2026) & 87 PRISMA ($13+25+18+27+4$) & $D0$--$D4$ & $N1$--$N5$ & $O0$--$O4$ & \textbf{4 proved} & First OR--epi taxonomy \& SEA agenda. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rather than compiling a narrow descriptive summary solely of animal-feed papers (13 studies, insufficient on its own for theoretical synthesis), this review unifies four interlocking research streams: (1) core animal and aquaculture feed routing (\texttt{Core\_\allowbreak Feed\_\allowbreak VRP}); (2) broader livestock, live-animal, raw-milk, and agro-industrial multi-compartment VRPs (\texttt{Livestock\_\allowbreak Collection\_\allowbreak VRP}); (3) quantitative veterinary epidemiology and truck-wash decontamination studies (\texttt{Vet\_\allowbreak Epi\_\allowbreak CD\_\allowbreak Calib}); and (4) methodological benchmarks from hazmat and infectious-waste VRP/LRP (\texttt{CrossDomain\_\allowbreak Risk\_\allowbreak Benchmark}).
+
+\subsection{Research Questions and Core Contributions}
+\label{sec:intro_rqs}
+
+This review investigates four explicit research questions (\texttt{RQ1--RQ4}):
+\begin{itemize}
+\item \textbf{\texttt{RQ1} (Bibliometric \& Epistemic Silo Diagnosis):} How have publications across feed routing, livestock routing, infectious-risk routing, and veterinary epidemiology evolved around the 2018 ASF panzootic, and what quantitative discontinuities separate OR solvers from veterinary epidemiology models?
+\item \textbf{\texttt{RQ2} (Unified Mathematical Taxonomy):} What unified multi-axis algebraic formulation classifies path-dependent fomite carryover, C\&D network architectures, risk aggregation operators, and epistemic neutrosophic/fuzzy uncertainty across both communities?
+\item \textbf{\texttt{RQ3} (Structural Modeling Critique \& Algorithmic Synthesis):} Which subtle mathematical pitfalls break na\"ive combinations of existing VRP/LRP/fuzzy constraints when imperfect C\&D is introduced, and which exact vs.\ metaheuristic solution paradigms (Set-Partitioning, ESPPRC, Subset-Row cuts, $\varepsilon$-constraint) remain valid after repair?
+\item \textbf{\texttt{RQ4} (Emerging-Market Adaptation):} Why do European bulk-silo VRP models fail directly in Southeast Asian and Vietnamese hybrid 3F (Feed--Farm--Food) plus smallholder supply chains, and what actionable research agenda resolves this deployment gap?
+\end{itemize}
+
+Across Sections~\ref{sec:prisma}--\ref{sec:agenda}, this paper delivers five contributions: (1) a reproducible PRISMA 2020 bibliometric audit (207 deduplicated records $\to$ 87 included) exposing a 6.93x post-ASF surge and a disciplinary divide placing 12/13 (92.3\%) $D3$--$D4$ studies---and 6/6 (100\%) $D3$ vehicle-carryover models---inside veterinary venues versus 0/65 OR $D3$ models; (2) a unified four-axis mathematical taxonomy ($D \times N \times O \times U$) harmonizing 42 flagship studies plus two target formulations (\texttt{BA-VRP} and \texttt{BA-LRP}); (3) four formal modeling pitfalls with rational counterexamples and algebraic proofs; (4) an exact-vs.-metaheuristic solver synthesis across 65 OR models explaining why nonlinear $\rho$ carryover favors Set-Partitioning/ESPPRC Column Generation \citep{desrochers1992,jepsen2008subset} with exact $\varepsilon$-constraint / AUGMECON scans \citep{mavrotas2009effective}; and (5) a seven-problem agenda (\texttt{OP1--OP7}) tailored to emerging livestock economies.
+
+\subsection{Organization of the Paper}
+\label{sec:intro_roadmap}
+
+Section~\ref{sec:prisma} presents the PRISMA 2020 protocol, metadata provenance, temporal surge, and gap map. Section~\ref{sec:taxonomy} formalizes the unified $D \times N \times O \times U$ mathematical taxonomy and 44-row master classification table. Section~\ref{sec:pitfalls} proves and repairs the four structural modeling pitfalls. Section~\ref{sec:algorithms} synthesizes exact vs.\ approximate solver architectures across the 65 OR studies. Section~\ref{sec:agenda} contrasts Western vs.\ Southeast Asian infrastructure and establishes problems \texttt{OP1--OP7}.

@@ -1,0 +1,138 @@
+\section{Unified Four-Axis Mathematical Taxonomy}
+\label{sec:taxonomy}
+
+\subsection{Unified Graph, Fleet, and Dual Decision Notation}
+\label{sec:taxonomy_notation}
+
+Every primary study in the Wave-2 corpus ($n_{\text{primary}} = 83$: $65$ OR/optimization formulations across Streams~1, 2, and~4 plus $18$ veterinary transport-risk and C\&D models in Stream~3; excluding $4$ prior reviews) maps uniquely onto four orthogonal axes: (1) Contamination Dynamics ($D0$--$D4$), (2) Network Architecture ($N1$--$N5$), (3) Risk Objectives ($O0$--$O4$), and (4) Uncertainty Regimes ($U0$--$U2$, with sub-regimes $U2a/U2b/U2c$).
+
+Let $\mathcal{G} = (\mathcal{V}, \mathcal{A})$ denote a directed biosecure logistics network with vertex partition $\mathcal{V} = \mathcal{D} \cup \mathcal{F} \cup \mathcal{W}$, where $\mathcal{D}$ denotes feed mills or collection depots, $\mathcal{F} = \{1, \dots, n\}$ denotes farms or waste generators, and $\mathcal{W}$ denotes fixed or candidate C\&D truck washes, transfer hubs, or disposal stations. A heterogeneous fleet $k \in \mathcal{K}$ carries capacities $Q_k$, compartment sets $c \in \mathcal{C}_k$ \citep{guitian2019routing,tordecilla2021agile,raba2022digital}, and narrow-lane restrictions forbidding heavy vehicles on smallholder farms $i \in \mathcal{F}_{\text{small}} \subset \mathcal{F}$ (\texttt{V\_small}). Each node $i \in \mathcal{F}$ has demand $q_i \ge 0$, time window $[a_i, b_i]$, shedding intensity $s_i \in [0, 1]$, and vulnerability weight $\nu_i \ge 0$. Table~\ref{tab:notation} unifies arc-flow MILP and Set-Partitioning / ESPPRC notation \citep{oppen2010exact,hassanpour2023infectious}.
+
+\begin{table}[htbp]
+\centering
+\caption{Unified bi-formulation mathematical notation dictionary across Streams 1--4.}
+\label{tab:notation}
+\scriptsize
+\begin{tabular}{p{3.0cm}p{2.2cm}p{8.2cm}}
+\toprule
+Symbol & Domain / Type & Taxonomic Interpretation \\
+\midrule
+$\mathcal{D}, \mathcal{F}, \mathcal{W}$ & Vertex sets & Depots/feed mills ($\mathcal{D}$), farms/waste nodes ($\mathcal{F}$), fixed or candidate C\&D/transfer stations ($\mathcal{W}$). \\
+$\mathcal{K}, \mathcal{F}_{\text{small}}$ & Fleet & Fleet $k \in \mathcal{K}$ with capacities $Q_k$; narrow-road subset $\mathcal{F}_{\text{small}} \subset \mathcal{F}$ barring heavy trucks. \\
+$s_j \in [0,1],\; \nu_j \ge 0$ & Biosecurity data & On-farm shedding/infectivity intensity $s_j$ and herd/nucleus vulnerability weight $\nu_j$. \\
+$\rho^{\text{arr}}_{jk}, \rho^{\text{dep}}_{jk} \in [0,1]$ & Continuous state & Vehicle $k$ surface contamination load upon arrival at and departure from node $j$ ($D3$). \\
+$\lambda \ge 0,\; \delta_w \in [0,1)$ & Decay \& wash & En-route exponential decay $\lambda$ ($e^{-\lambda d_{ij}}$); residual passage $\delta_w = 1 - e_w$ after C\&D at $w \in \mathcal{W}$. \\
+$x_{ijk} \in \{0,1\}$ & Arc-flow var.\ & Equals $1$ iff vehicle $k$ traverses $(i,j) \in \mathcal{A}$ in compact arc-flow MILP ($N1$--$N5$). \\
+$y_w \in \{0,1\}$ / $\bar{y}_w$ & Facility state & Exogenous parameter $\bar{y}_w$ ($N3$ VRP) vs.\ endogenous opening variable $y_w$ with fixed cost $f_w$ and bay capacity $\kappa_w$ ($N4$ LRP). \\
+$u_{ik} \ge 0,\; t_{ik}$ & Schedule state & MTZ order/load label $u_{ik}$ and service start timestamp $t_{ik} \in [a_i, b_i]$. \\
+$r \in \mathcal{R},\; \lambda_r \in \{0,1\}$ & Column var.\ & Feasible route column with farm incidence $a_{ir} \in \{0,1\}$, wash multiplicity $b_{wr} \in \mathbb{Z}_{\ge 0}$, cost $c_r$, and bottleneck peak $\Omega_r$. \\
+$\Omega,\; \varepsilon$ & Bottleneck risk & System peak exposure $\Omega = \max_e R_e$ bounded by $\varepsilon$-constraint $\Omega \le \varepsilon$ ($O2$). \\
+$\tilde{z} = (z^L, z^M, z^R)$ & Epistemic TFN & Triangular Fuzzy Number elicited from SVNS $\langle T,I,F \rangle$ with $\alpha$-cut bounds $[L_\alpha(\tilde{z}), U_\alpha(\tilde{z})]$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Axis 1: Contamination and Transmission Dynamics (\texorpdfstring{$D0$--$D4$}{D0-D4})}
+\label{sec:taxonomy_d}
+
+Across $n_{\text{primary}} = 83$, $45/65$ OR studies sit at $D0$, $19/65$ sit at $D1$--$D2$ ($2$ $D1$, $17$ $D2$), $1/65$ reaches $D4$ \citep{gamchi2020novel}, and $0/65$ formulate $D3$; conversely, $12/18$ veterinary studies operate at $D3$ ($6$) or $D4$ ($6$):
+\begin{itemize}
+\item \textbf{Tier $D0$ (Pathogen-Agnostic, 50/83: 45 OR, 5 Vet):} Minimizes logistics cost, fleet size, outsourcing, or emissions without pathogen state \citep{sessomboon2025multi,buttayothee2026sustainability,brekke2022fish,bjelland2025maritime}. While \citet{sethanan2016differential} prices tank sanitizing cost, it does not attenuate farm-to-farm pathogen carryover ($\delta_w \rho$).
+\item \textbf{Tier $D1$ (Static Visit-Order Precedence, 2/83: 2 OR, 0 Vet):} Enforces ascending health tiers $g_i \le g_j$ whenever $x_{ijk}=1$ \citep{tordecilla2021agile,raba2022digital}. Purely ordinal and unable to insert mid-route C\&D stops, $D1$ conflicts easily with tight time windows $[a_i, b_i]$.
+\item \textbf{Tier $D2$ (Memoryless Edge/Load Risk, 18/83: 17 OR, 1 Vet):} Evaluates local arc risk $R_{ij}^{\text{D2}} = p_{ij}(t_i)\psi(L_{ij})\mathrm{Pop}_{ij}$ \citep{wang2017biobjective,zhang2018biobjective,wang2023routing,feyzli2025sustainable,jiang2026multimodal,foroutan2025gis}. Satisfying Markov independence, $D2$ cannot represent persistent fomite contamination on empty feed trucks returning from infected farms.
+\item \textbf{Tier $D3$ (Path-Dependent Carryover \& Imperfect C\&D, 6/83: 0 OR, 6 Vet):} Tracks continuous surface load $\rho \in [0, 1]$ along route $r = (v_0, v_1, \dots, v_m, v_{m+1})$ under transit decay, farm exposure, and hybrid algebraic-sum / multiplicative C\&D updates:
+\begin{align}
+\rho^{\text{arr}}_j &= e^{-\lambda d_{ij}}\, \rho^{\text{dep}}_i, \qquad \lambda \ge 0, \label{eq:transit_decay}\\
+R_j\bigl(\rho^{\text{arr}}_j\bigr) &= \nu_j\, \rho^{\text{arr}}_j, \label{eq:farm_risk}\\
+\rho^{\text{dep}}_v &=
+\begin{cases}
+\rho^{\text{arr}}_v \oplus s_v = s_v + (1 - s_v)\,\rho^{\text{arr}}_v, & v \in \mathcal{F} \text{ (farm visit)}, \\
+\delta_v \, \rho^{\text{arr}}_v, & v \in \mathcal{W} \text{ (C\&D visit)},
+\end{cases} \label{eq:hybrid_update}
+\end{align}
+where distance-based decay $e^{-\lambda d_{ij}}$ represents the constant-speed operational approximation to time/temperature/UV inactivation, with return closure $\rho^{\text{arr}}_{v_{m+1}} \le z^{\max}$. Equation~\eqref{eq:hybrid_update} preserves unit-interval invariance ($\rho^{\text{dep}}_v \in [0,1]$), strict farm monotonicity, farm-chain associativity, and wash non-commutativity \citep{thakur2017modelling,sterchi2019pig,gebhardt2021sampling,parker2025evaluation,urbaniec2025disinfection,bolo2025decontamination}.
+\item \textbf{Tier $D4$ (Coupled Multi-Farm Outbreak Simulation, 7/83: 1 OR, 6 Vet):} Couples vehicle contacts with SEIR/ABM multi-week epidemic spread \citep{galvis2022modelling,sykes2022estimating,galvis2024role,martinez2025truck,galvis2025mitigating,sykes2025identifying} or embeds a macroscopic SIR ODE curve inside vaccine routing \citep{gamchi2020novel}. While proving C\&D plus rerouting cuts contacts by up to $100\%$ \citep{galvis2025mitigating}, stochastic feedback precludes exact daily optimization without decoupling single-shift $D3$ vehicle risk from multi-period $D4$ herd dynamics.
+\end{itemize}
+
+\subsection{Axis 2: Network Architecture (\texorpdfstring{$N1$--$N5$}{N1-N5}) and Axis 3: Risk Functional (\texorpdfstring{$O0$--$O4$}{O0-O4})}
+\label{sec:taxonomy_no}
+
+Axis~2 spans Single-Depot VRPs ($N1$: 45/83 [37 OR, 8 Vet], e.g., \citealp{guitian2019routing,oppen2010exact,gheisariha2023scheduling}), Multi-Depot/IRP networks ($N2$: 9/83 [9 OR, 0 Vet], e.g., \citealp{raba2022digital,brekke2022fish,bjelland2025maritime,buttayothee2026sustainability}), Fixed-Station Facility VRPs ($N3$: 12/83 [2 OR, 10 Vet], e.g., \citealp{wang2023routing,worasan2022multiproduct,galvis2025mitigating}), Endogenous Location-Routing ($N4$: 15/83 [15 OR, 0 Vet], e.g., \citealp{rahbari2021novel,hassanpour2023infectious,feyzli2025sustainable,jiang2026multimodal}), and Multi-Echelon Closed-Loop Reverse Networks ($N5$: 2/83 [2 OR, 0 Vet], \citealp{gholamian2021hybridization,ghosh2023closed}). In Set-Partitioning notation, $N3$ vs.\ $N4$ wash-bay capacity links route wash multiplicities $b_{wr} \in \mathbb{Z}_{\ge 0}$ via
+\begin{equation}
+\sum_{r \in \mathcal{R}} b_{wr}\, \lambda_r \le \kappa_w \, y_w \qquad \forall w \in \mathcal{W}, \label{eq:wash_cap}
+\end{equation}
+with fixed $y_w = \bar{y}_w$ under $N3$ versus binary siting $y_w \in \{0,1\}$ (incurring capital cost $f_w y_w$) under $N4$.
+
+Axis~3 partitions objectives into Economic/Green ($O0$: 43/83 [43 OR, 0 Vet]), Additive Exposure Sum ($O1$: 13/83 [12 OR, 1 Vet], \citealp{sun2020fuzzy,feyzli2025sustainable,foroutan2025gis}), Catastrophe-Avoiding Min--Max Bottleneck ($O2$: 5/83 [5 OR, 0 Vet], \citealp{talarico2015kdissimilar,wang2017biobjective,zhang2018biobjective,gholamian2021hybridization,wang2023routing}), Tail CVaR/Possibility ($O3$: 4/83 [4 OR, 0 Vet], \citealp{liu2017routing,jiang2020integrated,liu2026timedependent,jiang2026multimodal}), and Joint Outbreak Size/Connectivity ($O4$: 18/83 [1 OR, 17 Vet], \citealp{galvis2025mitigating,martinez2025truck,gamchi2020novel}). Crucially, formulating the Min--Max bottleneck objective
+\begin{equation}
+\min \;\Omega \qquad \text{s.t.}\quad R_e\bigl(\rho^{\text{arr}}_e\bigr) \le \Omega \qquad \forall e \in \bigcup_{r:\lambda_r=1} r \label{eq:minmax_obj}
+\end{equation}
+under an $\varepsilon$-constraint cap $\Omega \le \varepsilon$ decouples risk column-by-column: each column $r \in \mathcal{R}$ is admissible iff $\Omega_r \le \varepsilon$, adding \emph{zero} continuous risk constraints to the Set-Partitioning Master LP and enabling exact $O(1)$ label pruning inside ESPPRC pricing. Figure~\ref{fig:network_d3} illustrates the geometric separation across $N3$, $N4$, and $N5$ alongside the continuous $D3$ contamination trajectory~\eqref{eq:transit_decay}--\eqref{eq:hybrid_update}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../../../figures/fig4_network_d3_trajectory.pdf}
+\caption{(a) Geometric network echelons comparing fixed-station \texttt{BA-VRP} ($N3$), endogenous C\&D location-routing \texttt{BA-LRP} ($N4$), and two-echelon bag-transfer cross-docking ($N5$); (b) continuous path-dependent $D3$ surface pathogen load $\rho(t) \in [0,1]$ under exponential decay and imperfect washing ($\delta_w > 0$).}
+\label{fig:network_d3}
+\end{figure}
+
+Across physical decision horizons, these echelons interlock cleanly across three nested spatial scales (Figure~\ref{fig:multiscale_zoom}): national port-to-mill sourcing ($N2$, Macro $100$--$500\text{ km}$) sizes multi-mill fleet flows, district-level \texttt{2E-BA-LRP} optimization ($N3/N4/N5$, Meso $10$--$50\text{ km}$) sites C\&D stations $y_w$ and separates \texttt{V\_large} vs.\ \texttt{V\_small} tours, and farm-gate Line-of-Separation airlocks with external silo fill pipes and isolated multi-compartment tankers realize $\delta_w$ and fomite monitoring $\rho(t)$ at the $5$--$50\text{ m}$ operational gate.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../../../figures/fig29_multiscale_biosecurity_zoom.pdf}
+\caption{Three-scale nested biosecurity supply chain architecture connecting Macro port-to-mill sourcing ($100$--$500\text{ km}$), Meso district \texttt{2E-BA-LRP} network separation ($10$--$50\text{ km}$), and Micro farm-gate Line-of-Separation airlocks plus four-compartment tanker swab points ($5$--$50\text{ m}$).}
+\label{fig:multiscale_zoom}
+\end{figure}
+
+\subsection{Axis 4: Uncertainty and Defuzzification Paradigms (\texorpdfstring{$U0$--$U2$}{U0-U2})}
+\label{sec:taxonomy_u}
+
+Axis~4 spans Deterministic ($U0$: 59/83 [50 OR, 9 Vet]), Stochastic/Scenario/Robust ($U1$: 16/83 [7 OR, 9 Vet]), and Epistemic Fuzzy/Neutrosophic ($U2$: 8/83 [8 OR, 0 Vet]). When epidemiological field data are sparse, expert elicitation yields Single-Valued Neutrosophic Sets $\langle T, I, F \rangle \in [0,1]^3$ \citep{szmelterjarosz2021neutrosophic,ghosh2023closed}, projected onto Triangular Fuzzy Numbers $\tilde{z} = (z^L, z^M, z^R)$ with lower/upper $\alpha$-cuts ($\alpha \in [0,1]$):
+\begin{equation}
+L_\alpha(\tilde{z}) = z^L + \alpha(z^M - z^L), \qquad U_\alpha(\tilde{z}) = z^R - \alpha(z^R - z^M). \label{eq:alpha_cut}
+\end{equation}
+As classified in Table~\ref{tab:u2_subregimes}, the 8 $U2$ studies split across $U2a$ expected-value pre-defuzzification \citep{jimenez2007linear,ghosh2023closed} and $U2c$ in-solver fuzzy search \citep{lai1993possibilistic,liu2002expected,bahri2018generic}, whereas conservative dual $\alpha$-cut pre-crispification with ex-post TFN envelope auditing ($U2b$) remains absent ($0/8$).
+
+\begin{table}[htbp]
+\centering
+\caption{Mathematical sub-regimes within fuzzy and neutrosophic optimization ($U2$, $n = 8$).}
+\label{tab:u2_subregimes}
+\scriptsize
+\begin{tabular}{p{2.3cm}p{4.3cm}p{3.9cm}p{3.0cm}}
+\toprule
+Sub-Regime & Crispification Operator & Worst-Case Tail Protection & Wave-2 Studies (Count) \\
+\midrule
+$U2a$ (Expected Pre-Defuzz) & Collapses $\tilde{z}$ via $(z^L+2z^M+z^R)/4$ or $(z^L+4z^M+z^R)/6$ \citep{jimenez2007linear,ghosh2023closed} & Non-conservative: averages out catastrophic right-tail modes under high indeterminacy $I$. & 5/8 \citep{sun2020fuzzy,gholamian2021hybridization,szmelterjarosz2021neutrosophic,ghosh2023closed,feyzli2025sustainable} \\
+$U2b$ ($\alpha$-Cut + Ex-Post Audit) & Dual $U_\alpha(\tilde{\delta}_w) = 1 - L_\alpha(\tilde{e}_w)$ prior to exact B\&P, then 3-pt replay $[\Omega_L, \Omega_M, \Omega_R]$ & Conservative \& linear-dual compatible; exposes epistemic spread without heuristic tuning. & 0/8 prior (Targets: \texttt{BA-VRP}, \texttt{BA-LRP}) \\
+$U2c$ (In-Solver Fuzzy) & Retains fuzzy dominance/rules inside search \citep{lai1993possibilistic,liu2002expected,bahri2018generic} & Heuristic dominance only; incompatible with linear duals in exact Branch-and-Price. & 3/8 \citep{bahri2018generic,zandieh2023comprehensive,jiang2026multimodal} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Master Four-Axis Classification Table (\texorpdfstring{$n = 44$}{n = 44})}
+\label{sec:taxonomy_master}
+
+Table~\ref{tab:master44} compiles all 13 \texttt{Core\_Feed\_VRP} papers alongside 29 flagship Stream~2--4 benchmarks ($42$ Wave-2 verified studies) and the two target formulations \texttt{BA-VRP} and \texttt{BA-LRP} ($44$ rows, synchronized 1-to-1 with \texttt{taxonomy/master\_classification\_table.csv}). Cross-stream synthesis confirms that while operational MCVRP features ($N1$--$N5$, $U2a$) are mature in OR and continuous $D3/D4$ C\&D mechanics are quantified in veterinary epidemiology, zero literature formulations unite $D3 + N3/N4 + O2 + U2b$ alongside smallholder road-access bans (\texttt{V\_small}).
+
+\input{table_master_44_sample}
+
+\subsection{Multi-Era Taxonomic Shift, Feature Orthogonality, Core Feed KPIs, and Alluvial Flow}
+\label{sec:taxonomy_deep_dynamics}
+
+Stratifying the $83$ primary studies across Pre-ASF ($2005\text{--}2017$, $n = 14$), ASF-Shock ($2018\text{--}2021$, $n = 25$), and Recent ($2022\text{--}2026$, $n = 44$) eras shows asymmetric methodological adoption (Supplementary Fig.~S-16). Network complexity evolved rapidly ($N3$ expanded from $7.1\%$ and $4.0\%$ to $22.7\%$, and $N4$ LRP expanded from $7.1\%$ to $20.5\%$, shrinking single-echelon $N1$ from $78.6\%$ to $38.6\%$), while stochastic uncertainty ($U1$) rose to $27.3\%$ ($12/44$). Yet $D3$ carryover stagnated around $7\%$ ($7.1\% \to 8.0\% \to 6.8\%$, $100\%$ veterinary), and Min--Max bottleneck risk ($O2$) shrank in relative share ($14.3\% \to 8.0\% \to 2.3\%$) as additive exposure sums ($O1$) grew to $20.5\%$.
+
+
+
+Pairwise $6 \times 6$ feature co-occurrence analysis ($n = 83$; Supplementary Fig.~S-17) exposes hard structural zero intersections around sanitization: despite mature OR clustering among \texttt{MD}, \texttt{HF}, \texttt{MC} ($\text{MC} \subseteq \text{HF}$ at $8/8 = 100\%$), and \texttt{TW} (\texttt{MD} $\cap$ \texttt{HF} $= 11$, Jaccard $28\%$; \texttt{HF} $\cap$ \texttt{TW} $= 11$, Jaccard $24\%$), \texttt{C\&D Wash} ($n = 10$) exhibits zero overlap with multi-depot routing (\texttt{MD} $\cap$ \texttt{C\&D} $= 0$), time windows (\texttt{TW} $\cap$ \texttt{C\&D} $= 0$), split deliveries (\texttt{SD} $\cap$ \texttt{C\&D} $= 0$), and narrow-road bans (\texttt{V\_small} $\cap$ \texttt{C\&D} $= 0/42$ in Table~\ref{tab:master44}). Within the $13$ \texttt{Core\_Feed\_VRP} studies (Supplementary Fig.~S-18), empirical economic optimization achieves major savings ($-49.85\%$ cost in \citealp{sriwana2022design}, $-38.1\%$ in \citealp{sessomboon2025multi}, $-30.0\%$ distance and $60\% \to 95\%$ fill rate in \citealp{branda2017downstream}, $-22.64\%$ spend in \citealp{buttayothee2026sustainability}, $-18.5\%$ in \citealp{sessomboon2024pickup}), yet all $13$ maintain $0/13$ C\&D stops. Mapping every primary study across all five columns in an alluvial diagram (Figure~\ref{fig:alluvial_4axes}) visually isolates the empty $(D3 \times N3/N4 \times O2 \times U2b)$ target corridor ($0/83$).
+
+
+
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../../../figures/fig19_four_axis_alluvial_ribbons.pdf}
+\caption{Multi-axis alluvial flow across all $83$ primary studies, tracing the disjoint disciplinary trajectories of OR optimization ($n = 65$) and veterinary epidemiology ($n = 18$) around the empty target corridor.}
+\label{fig:alluvial_4axes}
+\end{figure}

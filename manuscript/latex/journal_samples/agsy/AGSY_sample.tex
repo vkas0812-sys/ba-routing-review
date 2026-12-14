@@ -1,0 +1,63 @@
+\documentclass[review,1p,11pt,authoryear]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,pdflscape,graphicx,array,multirow,xcolor,microtype,lineno}
+\usepackage[section]{placeins}
+\extrafloats{100}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+\hypersetup{colorlinks=true,linkcolor=green!45!black,citecolor=green!45!black,urlcolor=blue!55!black}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\journal{Agricultural Systems}
+
+\begin{document}
+\begin{frontmatter}
+\title{Socio-Technical Silos and Biosecurity Failures in Livestock and Feed Transport Systems: A PRISMA Systematic Review, Multi-Scale Taxonomy, and Policy Agenda}
+\author[iu]{Vuong Kha Anh Son\corref{cor1}}
+\cortext[cor1]{Corresponding author. Repository: \url{https://github.com/vkas0812-sys/ba-routing-review}}
+\affiliation[iu]{organization={Department of Industrial and Systems Engineering, International University -- Vietnam National University Ho Chi Minh City}, city={Ho Chi Minh City}, country={Vietnam}}
+
+\begin{abstract}
+\textbf{CONTEXT:} Transboundary livestock diseases such as African Swine Fever spread across regional farm-to-feed systems when bulk tankers and live-animal haulers visit heterogeneous biosecurity tiers without validated cleaning and disinfection (C\&D). Despite an epidemic shock that drove a 6.93-fold post-2018 publication surge, systems-level feed optimization and veterinary epidemiology remain institutionally isolated. \textbf{OBJECTIVE:} Synthesize how livestock logistics models interact with path-dependent pathogen carryover, and isolate structural modeling barriers across farm, fleet, and regional infrastructure scales. \textbf{METHODS:} Following PRISMA 2020 across 207 deduplicated records, we classify 87 included articles (65 operations research models, 18 veterinary studies, 4 prior reviews) along a unified four-axis grammar: infection dynamics (D0--D4), network echelons (N1--N5), risk functionals (O0--O4), and uncertainty (U0--U2), validated with exact rational proofs and a hybrid Southeast Asian smallholder simulation. \textbf{RESULTS AND CONCLUSIONS:} Only 1/65 optimization models reaches macro-level disease coupling and 0/65 captures continuous D3 vehicle carryover with imperfect C\&D, whereas 12/13 (92.3\%) D3--D4 models sit exclusively in veterinary outlets. Furthermore, naive formulations exhibit four formal pitfalls---additive risk masking, green-farm washing, alpha-cut sign reversal, and MTZ revisit collapse. \textbf{SIGNIFICANCE:} Transitioning emerging-market hybrid 3F--smallholder livestock chains toward resilient biosecurity requires integrating C\&D facility siting, two-echelon perimeter bag-transfer cross-docks, and exact Set-Partitioning solvers.
+\end{abstract}
+
+\begin{highlights}
+\item PRISMA review (n=87) bridges livestock feed logistics and farm biosecurity systems
+\item Post-2018 ASF wave spurred 6.93x annual growth yet 92.3\% of D3-D4 sits in vet silos
+\item 100\% of feed routing papers omit truck cleaning and disinfection (C\&D) dynamics
+\item Four modeling flaws destabilize naive biosecure routing unless algebraically repaired
+\item Policy simulation favors two-echelon perimeter bag hubs for hybrid SEA chains
+\end{highlights}
+
+\begin{keyword}
+agricultural systems modeling \sep livestock biosecurity \sep animal feed supply chain \sep African Swine Fever \sep smallholder value chains \sep two-echelon logistics \sep truck disinfection
+\end{keyword}
+\end{frontmatter}
+
+\linenumbers
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Vuong Kha Anh Son:} Conceptualization, Methodology, Formal analysis, Data curation, Software, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of Competing Interest}
+The author declares no competing financial interests or personal relationships affecting this study.
+
+\section*{Data Availability Statement}
+The complete PRISMA dataset, bibliometric CSV tables, and reproducible pipeline are publicly available at \url{https://github.com/vkas0812-sys/ba-routing-review}.
+
+\nocite{*}
+\bibliographystyle{elsarticle-harv}
+\bibliography{../review_bibliography_clean}
+\end{document}

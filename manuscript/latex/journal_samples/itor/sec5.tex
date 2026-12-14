@@ -1,0 +1,95 @@
+\section{Algorithmic Synthesis: Exact Solvers, Column Generation, and Pareto Frameworks}
+\label{sec:algorithms}
+
+\subsection{Solver Landscape Across the 65 OR Optimization Studies}
+\label{sec:algo_landscape}
+
+Across the 65 primary OR optimization studies (13 \texttt{Core\_\allowbreak Feed\_\allowbreak VRP} + 25 \texttt{Livestock\_\allowbreak Collection\_\allowbreak VRP} + 27 \texttt{CrossDomain\_\allowbreak Risk\_\allowbreak Benchmark}), Table~\ref{tab:solver_dist} classifies algorithmic paradigms verified in \texttt{taxonomy/\allowbreak wave2\_\allowbreak coded\_\allowbreak studies.csv}.
+
+\begin{table}[htbp]
+\centering
+\caption{Distribution of solution paradigms across primary OR optimization studies ($n = 65$).}
+\label{tab:solver_dist}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{2.7cm} r r r r r p{4.8cm}}
+\toprule
+Solver Classification & Feed (13) & Livestk (25) & Cross (27) & Total (65) & Share & Characteristic Mechanisms \\
+\midrule
+\texttt{exact} (Global / Exact Pareto) & 1 & 9 & 9 & \textbf{19} & 29.2\% & MILP \citep{sessomboon2024pickup,yldrm2026heterogeneous,louati2021mixed}; B\&P \citep{oppen2010exact,hassanpour2023infectious}; AUGMECON \citep{rowley2025homehealthcare,govindan2022green} \\
+\texttt{both} (Exact Small + Heuristic) & 2 & 3 & 9 & \textbf{14} & 21.5\% & $\varepsilon$-MIP + NSGA-II/split/ALNS/ILS \citep{wang2023routing,wang2017biobjective,zhang2023routing,feyzli2025sustainable,brekke2022fish} \\
+\texttt{approx} (Heuristic / Metaheuristic) & 10 & 12 & 6 & \textbf{28} & 43.1\% & Biased-randomized savings \citep{raba2022digital,tordecilla2021agile,raba2020reactive}; ALNS/VNS \citep{celikdin2023fleet,gheisariha2023scheduling}; DE/PSO/GWO \citep{buttayothee2026sustainability,sessomboon2025multi}; TOPSIS \citep{ghosh2023closed} \\
+\texttt{unspecified\_\allowbreak in\_\allowbreak abstract} & 0 & 1 & 3 & \textbf{4} & 6.2\% & Formulation without named solver \citep{dorcheh2023greenhouse,cui2025hazardous,hassanpour2021timedependent,liu2017routing} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three structural patterns govern solver choice in Table~\ref{tab:solver_dist}: (1) Core feed routing relies predominantly on metaheuristics (10/13 = 76.9\% \texttt{approx}-only, 0/13 using Column Generation) due to real-world multi-compartment fleet sizes up to 325 farm bins \citep{raba2022digital}; (2) exact Column Generation / Branch-and-Price appears in only 2/65 OR studies \citep{oppen2010exact,hassanpour2023infectious} following Dantzig--Wolfe route decomposition \citep{desrochers1992}; and (3) exact multi-objective $\varepsilon$-constraint (13 studies) and AUGMECON (4 studies, \citealp{mavrotas2009effective}) concentrate heavily in cross-domain infectious-waste and hazmat models (18/27 \texttt{exact} or \texttt{both}).
+
+\subsection{Why Compact Arc-Flow MILPs Collapse Under \texorpdfstring{$D3$}{D3} Memory and Repeatable Washes}
+\label{sec:algo_milp_collapse}
+
+Under Pitfalls~1--4, compact arc-flow MILPs ($x_{ijk} \in \{0,1\}$) suffer three compounding failures once continuous vehicle contamination memory ($D3$), imperfect C\&D ($\delta_w > 0$), and Min--Max risk ($O2$) co-occur: (i) Big-$M$ linearization of $\rho_j \ge 1 - (1-\rho_i)(1-s_j) - M(1-x_{ijk})$ and wash reset $\delta_w \rho_i$ across slot-replicated stations weakens LP relaxations toward zero; (ii) epigraph variable $\theta$ for $O2$ splits fractional contamination evenly across routes, stalling cutting-plane separation \citep{miller1960integer}; and (iii) repeated wash stops break single-node MTZ constraints unless quadratically expanded.
+
+By contrast, reformulating the master problem as a route-based \textbf{Set-Partitioning Master Problem (RMP)}---where each feasible elementary column $r \in \mathcal{R}$ stores its pre-evaluated bottleneck peak $\Omega_r = \max_{j \in V(r)} R_j(\rho^{\text{arr}}_j(r))$ and exact wash multiplicity $b_{wr}$---eliminates 100\% of Big-$M$ contamination constraints from the master LP.
+
+\subsection{Set-Partitioning, ESPPRC Pricing, Subset-Row Cuts, and Pareto Sweeps}
+\label{sec:algo_bp_pareto}
+
+Table~\ref{tab:algo_blueprint} and Figure~\ref{fig:algo_bp_pareto} contrast compact MILPs against exhaustive route-profile enumeration (\texttt{A2-Profile} + \texttt{TC-Exact}, \texttt{BA-VRP}) and Column Generation with Subset-Row cuts (\texttt{A2-CG-SR}, \texttt{BA-LRP}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../../../../figures/fig6_algorithmic_bp_pareto.pdf}
+\caption{(a) Distribution of exact vs.\ approximate solution engines across all $65$ primary OR studies; (b) Big-$M$-free Set-Partitioning (\texttt{A2-CG-SR}) decomposition between linear RMP and monotone $D3$ ESPPRC pricing; (c) exact $\varepsilon$-constraint capture of non-convex wash-trigger Pareto points missed by weighted scalarizations.}
+\label{fig:algo_bp_pareto}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Algorithmic blueprint: compact MILP vs.\ exhaustive \texttt{A2-Profile} (\texttt{TC-Exact}) vs.\ Set-Partitioning Branch-and-Price (\texttt{A2-CG-SR}).}
+\label{tab:algo_blueprint}
+\scriptsize
+\begin{tabular}{p{2.7cm}p{3.4cm}p{3.5cm}p{3.9cm}}
+\toprule
+Dimension & Compact Arc MILP ($O2+D3$) & \texttt{A2-Profile} + \texttt{TC-Exact} (\texttt{BA-VRP}) & Branch-and-Price \texttt{A2-CG-SR} (\texttt{BA-LRP}) \\
+\midrule
+State $\rho$ \& wash $\delta_w$ & Big-$M$ arc linearization + slot copies; weak LP & Exact pruned elementary columns with recursive $\rho, \delta_w$ & Nonlinear ESPPRC label recursion; zero Big-$M$ in RMP \\
+Bottleneck ($O2$) & Coupled continuous epigraph $\theta$ (\texttt{A1}) & Sorted route peak $\Omega_r \le \varepsilon$ oracle & Master column admissibility $\Omega_r \le \varepsilon$ \\
+Valid cuts / pruning & Standard MTZ (Pitfall~4 unless copied) & \texttt{TC-Exact} time/horizon label pruning & Subset-Row inequalities \citep{jepsen2008subset} ($|S|=3$) \\
+Anchors & \citet{wang2023routing} (\texttt{A1}, $n \le 55$), \citet{yldrm2026heterogeneous} & Companion \texttt{ba-vrp} (\texttt{A2-Profile}, \texttt{A2-Beam-VRP}, \texttt{XSH-n20-k4}) & \citet{desrochers1992,oppen2010exact,jepsen2008subset,hassanpour2023infectious}; \texttt{ba-lrp} (\texttt{A2-CG-SR}, \texttt{A2-CG-Beam}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three algorithmic properties govern exactness:
+\begin{enumerate}
+\item \textbf{Monotone ESPPRC Dominance and \texttt{TC-Exact} Pruning:} By Proposition~2, monotone algebraic-sum carryover ensures partial label dominance $\rho(P_1) \le \rho(P_2)$ remains valid across clean and dirty farm suffixes, while \texttt{TC-Exact} prunes subpaths whose minimum detour through a required C\&D stop exceeds route horizon $T_{\max}$ or cap $\varepsilon$.
+\item \textbf{Subset-Row Inequalities:} Adding rank-1 Chv\'atal--Gomory Subset-Row cuts \citep{jepsen2008subset} on high-risk farm triplets $S \subset \mathcal{F}$ ($|S|=3$),
+\begin{equation}
+\sum_{r \in \mathcal{R}} \left\lfloor \frac{|V(r) \cap S|}{2} \right\rfloor \lambda_r \le 1, \label{eq:sr_cut}
+\end{equation}
+tightens integer gaps when tracked via non-robust parity state bits inside ESPPRC pricing.
+\item \textbf{Standard (\texttt{A0}) \& Weighted (\texttt{A1}) $\varepsilon$-Constraint vs.\ \texttt{A2-Profile} / \texttt{A2-CG-SR}:} Unlike weighted scalarizations that miss non-convex discrete facility/wash Pareto steps, $\varepsilon$-constraint minimization of logistics cost subject to $\Omega \le \varepsilon$ recovers the Pareto frontier without scalarization gaps. Naive standard $\varepsilon$-constraint (\texttt{A0}) admits weakly dominated solutions unless repaired via AUGMECON/AUGMECON2 \citep{mavrotas2009effective,govindan2022green,luo2022collaborative}, while weighted \texttt{A1} \citep{wang2023routing} distorts $\theta$ scaling. Filtering columns on $\Omega_r \le \varepsilon$ inside exact \texttt{A2-Profile} and \texttt{A2-CG-SR}---paired with beam search (\texttt{A2-Beam-VRP}, \texttt{A2-CG-Beam}) or ALNS/NSGA-II \citep{brekke2022fish,celikdin2023fleet} above $n > 50$---combines strict Pareto exactness with industrial scale.
+\end{enumerate}
+
+\subsection{Machine-Verified Formulations}
+\label{sec:algo_verify}
+
+Embedding rational counterexamples in automated regression scripts (\texttt{verify\_\allowbreak section3\_\allowbreak 4\_\allowbreak theory.py}) alongside Lean~4 formal invariance proofs ensures $\rho \in [0,1]$, $\alpha$-cut antitone duality, and acyclic wash-layer properties hold unconditionally before solver engineering begins.
+
+\subsection{Empirical Instance-Scale Ceilings, Method-Family Evolution, and Polyhedral Pricing Mechanics}
+\label{sec:algo_scales_families}
+
+Stratifying explicit dataset sizes reported across the $83$ primary studies confirms a sharp tractability ceiling for compact formulations alongside widespread scale-reporting omissions (Supplementary Fig.~S-24). Among $14$ corpus records stating unambiguous node or site totals, pure exact OR benchmarks cluster at $2\text{--}19$ nodes \citep{govindan2022green,szmelterjarosz2021neutrosophic} and hybrid exact+metaheuristic benchmarks hit MILP cutoffs near $20\text{--}55$ vertices within adapted Solomon $11\text{--}101$ testbeds \citep{wang2023routing}, whereas metaheuristics and simheuristics scale to $100\text{--}325$ nodes \citep{bula2018biobjective,branda2017downstream,raba2022digital} and veterinary network models cover $455\text{--}6{,}363$ swine farms \citep{prezioso2024network,galvis2024role}. Fully $57/83$ studies omit vertex counts in abstracts, underscoring \texttt{OP7}. Across all $65$ OR papers segmented into eight method families (Supplementary Fig.~S-25), \texttt{Compact MILP} ($20$), \texttt{Exact $\varepsilon$-Constraint/AUGMECON} ($15$), and \texttt{Swarm/Physics} ($11$) dominate while \texttt{Exact B\&P/Column Gen.} appears in only $2/65$ studies \citep{oppen2010exact,hassanpour2023infectious}---and all eight families record $0$ models at $D3$. Geometrically (Figure~\ref{fig:espprc_polyhedral}), rank-1 \texttt{SR(S)} inequalities~\eqref{eq:sr_cut} slice off fractional 3-farm vertices ($0.5+0.5+0.5=1.5 > 1$) in \texttt{A2-CG-SR}, while nested Proposition~2 $\rho$-dominance, $O2$ cap fathoming ($\nu_j \rho_j^{\mathrm{arr}} > \varepsilon$), and \texttt{TC-Exact} compartment dominance prune exponential ESPPRC states as $\varepsilon$ tightens.
+
+
+
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../../../figures/fig26_espprc_dominance_and_sr_polyhedral.pdf}
+\caption{Polyhedral Chv\'atal--Gomory Subset-Row separation on a fractional 3-farm triplet cycle and nested ESPPRC pricing dominance under tightening bottleneck risk cap $\varepsilon$.}
+\label{fig:espprc_polyhedral}
+\end{figure}
