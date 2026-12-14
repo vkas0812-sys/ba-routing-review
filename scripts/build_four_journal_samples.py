@@ -45,6 +45,9 @@ FIG_SUPP_LABELS = {
     "fig:algo_families": "S-25",
     "fig:espprc_polyhedral": "S-26",
     "fig:sea_policy_sim": "S-27",
+    "fig:macro_sankey_leverage": "S-28",
+    "fig:multiscale_zoom": "S-29",
+    "fig:interprovincial_network": "S-30",
 }
 
 
@@ -168,15 +171,18 @@ def build_journals(repo: Path) -> dict[str, Path]:
     assert compag_abs_wc <= 250, f"COMPAG abstract {compag_abs_wc} > 250 words"
 
     compag_keep = {
+        "fig:macro_sankey_leverage",
         "fig:prisma_flow",
         "fig:temporal_surge",
         "fig:gap_heatmap",
         "fig:openalex_ontology",
         "fig:network_d3",
+        "fig:multiscale_zoom",
         "fig:constraint_cooccurrence",
         "fig:pitfall_map",
         "fig:pitfalls_quant",
         "fig:algo_bp_pareto",
+        "fig:interprovincial_network",
         "fig:sea_policy_sim",
     }
     for i in range(1, 7):
@@ -295,6 +301,7 @@ Generative AI coding assistants were used exclusively to accelerate reproducible
     assert agsy_abs_wc <= 250, f"AGSY abstract {agsy_abs_wc} > 250 words"
 
     agsy_keep = {
+        "fig:macro_sankey_leverage",
         "fig:prisma_flow",
         "fig:temporal_surge",
         "fig:venue_divide",
@@ -302,7 +309,9 @@ Generative AI coding assistants were used exclusively to accelerate reproducible
         "fig:country_schools",
         "fig:commodity_species",
         "fig:network_d3",
+        "fig:multiscale_zoom",
         "fig:alluvial_4axes",
+        "fig:interprovincial_network",
         "fig:sea_agenda",
         "fig:sea_policy_sim",
     }
@@ -397,9 +406,11 @@ The complete PRISMA dataset, bibliometric CSV tables, and reproducible pipeline 
     assert itor_abs_wc <= 150, f"ITOR abstract {itor_abs_wc} > 150 words"
 
     itor_keep = {
+        "fig:macro_sankey_leverage",
         "fig:prisma_flow",
         "fig:gap_heatmap",
         "fig:network_d3",
+        "fig:multiscale_zoom",
         "fig:pitfall_map",
         "fig:pitfalls_quant",
         "fig:d3_phase",
@@ -408,6 +419,7 @@ The complete PRISMA dataset, bibliometric CSV tables, and reproducible pipeline 
         "fig:pitfall4_scaling",
         "fig:algo_bp_pareto",
         "fig:espprc_polyhedral",
+        "fig:interprovincial_network",
     }
     for i in range(1, 7):
         (itor_dir / f"sec{i}.tex").write_text(
@@ -528,15 +540,18 @@ All PRISMA records, taxonomy CSV matrices, verification scripts, and BibTeX DOIs
     assert 200 <= caie_abs_wc <= 250, f"CAIE abstract {caie_abs_wc} outside [200, 250]"
 
     caie_keep = {
+        "fig:macro_sankey_leverage",
         "fig:prisma_flow",
         "fig:temporal_surge",
         "fig:gap_heatmap",
         "fig:constraint_cooccurrence",
         "fig:core_feed_13",
         "fig:network_d3",
+        "fig:multiscale_zoom",
         "fig:pitfalls_quant",
         "fig:algo_bp_pareto",
         "fig:instance_scales",
+        "fig:interprovincial_network",
         "fig:sea_agenda",
     }
     for i in range(1, 7):
